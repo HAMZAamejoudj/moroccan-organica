@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { supabase } from '@/lib/supabase';
 import { deleteFileFromStorage } from '@/lib/delete-storage-file';
 import { getValidImageUrl } from '@/lib/utils';
+import { sanitizeSlug } from '@/lib/slug';
 import { revalidatePath, revalidateTag, unstable_cache } from 'next/cache';
 import { CACHE_TAGS } from '@/lib/cache-tags';
 import {
@@ -354,7 +355,7 @@ export async function createProduct(input: CreateProductInput): Promise<{ succes
           h1: t.h1 || t.name,
           description: t.description || null,
           details: t.details || null,
-          slug: t.slug,
+          slug: sanitizeSlug(t.slug) || t.slug.trim(),
           metaTitle: t.metaTitle || null,
           metaDesc: t.metaDesc || null,
           keywords: t.keywords || null,
@@ -449,7 +450,7 @@ export async function updateProduct(
           h1: t.h1 || t.name,
           description: t.description || null,
           details: t.details || null,
-          slug: t.slug,
+          slug: sanitizeSlug(t.slug) || t.slug.trim(),
           metaTitle: t.metaTitle || null,
           metaDesc: t.metaDesc || null,
           keywords: t.keywords || null,

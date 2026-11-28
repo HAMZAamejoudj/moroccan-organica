@@ -59,7 +59,7 @@ const copy = {
         price: "Price",
         certification: "Certification",
         fulfillment: "Fulfillment",
-        fulfillmentValue: "Ships within 4-9 business days",
+        fulfillmentValue: "Ships within 3-7 business days",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToShop: "Back to shop",
         viewDetails: "View Details",
@@ -79,7 +79,7 @@ const copy = {
         price: "السعر",
         certification: "الشهادات",
         fulfillment: "التجهيز والشحن",
-        fulfillmentValue: "الشحن خلال 4 - 9 أيام عمل",
+        fulfillmentValue: "الشحن خلال 3 - 7 أيام عمل",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToShop: "الرجوع للمتجر",
         viewDetails: "عرض التفاصيل",
@@ -99,7 +99,7 @@ const copy = {
         price: "Prix",
         certification: "Certification",
         fulfillment: "Expédition",
-        fulfillmentValue: "Expédié sous 4 à 9 jours ouvrés",
+        fulfillmentValue: "Expédié sous 3 à 7 jours ouvrés",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToShop: "Retour à la boutique",
         viewDetails: "Voir les détails",
@@ -295,7 +295,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
 
 
     return (
-        <main dir={isRTL ? "rtl" : "ltr"} className="container-main py-16 md:py-24 space-y-16">
+        <main dir={isRTL ? "rtl" : "ltr"} className="container-main pt-24 md:pt-28 pb-16 space-y-12">
             {/* Product + Breadcrumb Structured Data */}
             <Script
                 id="product-schema"
@@ -315,24 +315,32 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
                             availability: product.isAvailable,
                         }),
                         breadcrumbSchema([
-                            { name: isRTL ? "الصفحة الرئيسية" : "Home", url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
+                            { name: isRTL ? "الصفحة الرئيسية" : lang === 'fr' ? "Accueil" : "Home", url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
                             { name: t.breadcrumbHome, url: `https://www.moroccanorganica.com${getLocalizedHref('/shop', lang)}` },
                             { name: localizedName }
                         ])
                     )
                 }}
             />
-            <nav className="text-sm text-muted-foreground">
-                <div className="flex items-center gap-2">
-                    <Link href={getLocalizedHref('/shop', lang)} className="hover:text-emerald-700">
-                        {t.breadcrumbHome}
-                    </Link>
-                    <span>/</span>
-                    <span className="text-foreground">{localizedName}</span>
-                </div>
+            <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+                <ol className="flex flex-wrap items-center gap-2">
+                    <li>
+                        <Link href={getLocalizedHref('/', lang)} className="hover:text-emerald-700 transition-colors">
+                            {isRTL ? "الصفحة الرئيسية" : lang === 'fr' ? "Accueil" : "Home"}
+                        </Link>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                        <Link href={getLocalizedHref('/shop', lang)} className="hover:text-emerald-700 transition-colors">
+                            {t.breadcrumbHome}
+                        </Link>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li className="text-foreground font-medium" aria-current="page">{localizedName}</li>
+                </ol>
             </nav>
 
-            <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <section className="grid gap-8 lg:gap-12 lg:grid-cols-2 items-start">
                 <ProductImageGallery images={galleryImages} alt={localizedName} />
 
                 <div className="flex flex-col gap-6">

@@ -32,11 +32,11 @@ export function organizationSchema() {
         "url": BASE_URL,
         "logo": {
             "@type": "ImageObject",
-            "url": `${BASE_URL}/images/logo.png`,
+            "url": `${BASE_URL}/images/logo.webp`,
             "width": 320,
             "height": 96
         },
-        "image": `${BASE_URL}/images/logo.png`,
+        "image": `${BASE_URL}/images/logo.webp`,
         "description": "Moroccan manufacturer and exporter of certified organic argan oil, prickly pear seed oil, black soap, ghassoul clay, rose water and natural cosmetics. Wholesale, private label and OEM.",
         "foundingDate": "2016",
         "foundingLocation": {
@@ -49,9 +49,9 @@ export function organizationSchema() {
         },
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Lot 377 N°3/6 Sidi Ghanem, Zone Industrielle",
+            "streetAddress": "JW8W+XC8, Rue El Bayrouni",
             "addressLocality": "Marrakech",
-            "postalCode": "40110",
+            "postalCode": "40150",
             "addressRegion": "Marrakech-Safi",
             "addressCountry": "MA"
         },
@@ -66,6 +66,16 @@ export function organizationSchema() {
             {
                 "@type": "ContactPoint",
                 "email": "inquiry@moroccanorganica.com",
+                "contactType": "sales"
+            },
+            {
+                "@type": "ContactPoint",
+                "email": "orders@moroccanorganica.com",
+                "contactType": "orders"
+            },
+            {
+                "@type": "ContactPoint",
+                "email": "contact@moroccanorganica.com",
                 "contactType": "customer service"
             }
         ],
@@ -126,23 +136,23 @@ export function localBusinessSchema() {
         "@type": ["LocalBusiness", "Manufacturer"],
         "@id": `${BASE_URL}/#localbusiness`,
         "name": "Moroccan Organica — Organica Group SARL",
-        "image": `${BASE_URL}/images/logo.png`,
+        "image": `${BASE_URL}/images/logo.webp`,
         "url": BASE_URL,
         "telephone": "+212-648-273228",
         "email": "inquiry@moroccanorganica.com",
         "priceRange": "$$",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Lot 377 N°3/6 Sidi Ghanem, Zone Industrielle",
+            "streetAddress": "JW8W+XC8, Rue El Bayrouni",
             "addressLocality": "Marrakech",
-            "postalCode": "40110",
+            "postalCode": "40150",
             "addressRegion": "Marrakech-Safi",
             "addressCountry": "MA"
         },
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": 31.6295,
-            "longitude": -8.0083
+            "latitude": 31.617413,
+            "longitude": -8.053922
         },
         "openingHoursSpecification": [
             {
@@ -156,8 +166,8 @@ export function localBusinessSchema() {
             "@type": "GeoCircle",
             "geoMidpoint": {
                 "@type": "GeoCoordinates",
-                "latitude": 31.6295,
-                "longitude": -8.0083
+                "latitude": 31.617413,
+                "longitude": -8.053922
             },
             "geoRadius": "20000 km"
         },
@@ -238,18 +248,32 @@ export function productSchema(input: ProductSchemaInput) {
             "seller": {
                 "@id": `${BASE_URL}/#organization`
             },
+            "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "MA",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 14,
+                "returnMethod": "https://schema.org/ReturnByMail",
+                "returnFees": "https://schema.org/ReturnShippingFees"
+            },
             "shippingDetails": {
                 "@type": "OfferShippingDetails",
                 "shippingDestination": {
                     "@type": "DefinedRegion",
-                    "addressCountry": "Worldwide"
+                    "addressCountry": ["MA", "US", "GB", "FR", "DE", "AE", "SA", "CA"]
                 },
                 "deliveryTime": {
                     "@type": "ShippingDeliveryTime",
                     "handlingTime": {
                         "@type": "QuantitativeValue",
-                        "minValue": 7,
-                        "maxValue": 12,
+                        "minValue": 1,
+                        "maxValue": 2,
+                        "unitCode": "DAY"
+                    },
+                    "transitTime": {
+                        "@type": "QuantitativeValue",
+                        "minValue": 3,
+                        "maxValue": 7,
                         "unitCode": "DAY"
                     }
                 }
@@ -282,17 +306,26 @@ export interface ArticleSchemaInput {
     category?: string;
 }
 
+function truncateCleanly(text: string, maxLen = 200): string {
+    const cleaned = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (cleaned.length <= maxLen) return cleaned;
+    const sliced = cleaned.slice(0, maxLen - 1);
+    const lastSpace = sliced.lastIndexOf(' ');
+    return (lastSpace > maxLen * 0.7 ? sliced.slice(0, lastSpace) : sliced).trim() + '…';
+}
+
 export function articleSchema(input: ArticleSchemaInput) {
     const url = localizedUrl(`/blog-details/${input.slug}`, input.lang);
     const imageUrl = input.image
         ? (input.image.startsWith('http') ? input.image : `${BASE_URL}${input.image}`)
-        : `${BASE_URL}/images/logo.png`;
+        : `${BASE_URL}/images/logo.webp`;
+    const cleanDescription = input.description ? truncateCleanly(input.description, 220) : input.title;
 
     return {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": input.title,
-        "description": input.description || input.title,
+        "description": cleanDescription,
         "image": imageUrl,
         "url": url,
         "mainEntityOfPage": {
@@ -300,9 +333,13 @@ export function articleSchema(input: ArticleSchemaInput) {
             "@id": url
         },
         "author": {
-            "@type": "Organization",
-            "@id": `${BASE_URL}/#organization`,
-            "name": input.authorName || "Moroccan Organica"
+            "@type": "Person",
+            "name": input.authorName || "Mr. Hassan — Organica Group Production Manager",
+            "jobTitle": "Production Manager",
+            "url": `${BASE_URL}/organica/about-organica-group-sarl`,
+            "worksFor": {
+                "@id": `${BASE_URL}/#organization`
+            }
         },
         "publisher": {
             "@type": "Organization",
@@ -310,7 +347,7 @@ export function articleSchema(input: ArticleSchemaInput) {
             "name": "Moroccan Organica",
             "logo": {
                 "@type": "ImageObject",
-                "url": `${BASE_URL}/images/logo.png`
+                "url": `${BASE_URL}/images/logo.webp`
             }
         },
         ...(input.publishedAt ? { "datePublished": input.publishedAt } : {}),
@@ -319,6 +356,65 @@ export function articleSchema(input: ArticleSchemaInput) {
         ...(input.category ? { "articleSection": input.category } : {}),
         "inLanguage": input.lang === 'ar' ? 'ar' : (input.lang === 'fr' ? 'fr' : 'en')
     };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5B. FAQ PAGE — FAQ pages & Blog post FAQ sections (AI Overviews / Rich Results)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface FaqSchemaItem {
+    question: string;
+    answer: string;
+}
+
+export function faqPageSchema(items: FaqSchemaItem[]) {
+    const valid = items
+        .map((item) => ({
+            question: item.question.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+            answer: item.answer.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+        }))
+        .filter((item) => item.question.length > 5 && item.answer.length > 10);
+
+    if (valid.length === 0) return null;
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": valid.map((item) => ({
+            "@type": "Question",
+            "name": item.question,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.answer
+            }
+        }))
+    };
+}
+
+/**
+ * Extracts FAQ Q&A pairs from article HTML when a "Frequently Asked Questions"
+ * (or FR/AR equivalent) heading is followed by <h3>Question</h3><p>Answer</p> blocks.
+ */
+export function extractFaqsFromHtml(html: string | null | undefined): FaqSchemaItem[] {
+    if (!html || typeof html !== 'string') return [];
+
+    const faqSectionMatch = html.match(/<h2[^>]*>[^<]*(?:frequently asked questions|faq|questions fr[ée]quentes|الأسئلة الشائعة)[^<]*<\/h2>([\s\S]*?)(?=<h2\b|$)/i);
+    if (!faqSectionMatch) return [];
+
+    const section = faqSectionMatch[1];
+    const items: FaqSchemaItem[] = [];
+    const qaRegex = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+    let match: RegExpExecArray | null;
+
+    while ((match = qaRegex.exec(section)) !== null) {
+        const question = match[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const answer = match[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (question && answer) {
+            items.push({ question, answer });
+        }
+    }
+
+    return items;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

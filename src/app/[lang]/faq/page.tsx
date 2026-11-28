@@ -4,6 +4,7 @@ import { getStaticPageBySystemName, getGlobalSeoSettings } from "@/lib/queries";
 import { Metadata } from "next";
 import { getLocalizedHref } from "@/lib/utils";
 import { buildAlternates } from "@/lib/seo/alternates";
+import { faqPageSchema, breadcrumbSchema, renderSchemas } from "@/lib/seo/schemas";
 
 interface PageProps {
     params: Promise<{ lang: string }>;
@@ -45,10 +46,32 @@ export default async function Page({ params }: PageProps) {
         if (page.translation.description) dict.hero.description = page.translation.description;
     }
 
+    const faqItems = Array.isArray(dict.items)
+        ? dict.items
+            .filter((item: any) => item?.q && item?.a)
+            .map((item: any) => ({ question: String(item.q), answer: String(item.a) }))
+        : [];
+    const faqSchema = faqPageSchema(faqItems);
+    const homeLabel = lang === 'ar' ? 'الصفحة الرئيسية' : lang === 'fr' ? 'Accueil' : 'Home';
+    const faqLabel = lang === 'ar' ? 'الأسئلة الشائعة' : 'FAQ';
+    const schemas: object[] = [
+        breadcrumbSchema([
+            { name: homeLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
+            { name: faqLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/faq', lang)}` },
+        ]),
+    ];
+    if (faqSchema) schemas.push(faqSchema);
+
     return (
-        <FaqClient
-            lang={lang}
-            dict={dict}
-        />
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: renderSchemas(...schemas) }}
+            />
+            <FaqClient
+                lang={lang}
+                dict={dict}
+            />
+        </>
     );
 }

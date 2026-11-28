@@ -106,6 +106,88 @@ const nextConfig: NextConfig = {
         destination: '/:lang/organica/:slug',
         permanent: true,
       },
+      // Legacy duplicate / dirty StaticPage & Product slug 301 redirects
+      {
+        source: '/organica/shop',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|ar)/organica/shop',
+        destination: '/:lang/shop',
+        permanent: true,
+      },
+      {
+        source: '/fr/organica/boutique',
+        destination: '/fr/shop',
+        permanent: true,
+      },
+      {
+        source: '/organica/about',
+        destination: '/organica/about-organica-group-sarl',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|ar)/organica/about',
+        destination: '/:lang/organica/about-organica-group-sarl',
+        permanent: true,
+      },
+      {
+        source: '/fr/organica/a-propos',
+        destination: '/fr/organica/about-organica-group-sarl',
+        permanent: true,
+      },
+      {
+        source: '/organica/products',
+        destination: '/wholesale-of-moroccan-skincare',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|ar)/organica/products',
+        destination: '/:lang/wholesale-of-moroccan-skincare',
+        permanent: true,
+      },
+      {
+        source: '/fr/organica/produits',
+        destination: '/fr/wholesale-of-moroccan-skincare',
+        permanent: true,
+      },
+      {
+        source: '/organica/blog',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|ar)/organica/blog',
+        destination: '/:lang/blog',
+        permanent: true,
+      },
+      {
+        source: '/organica/moroccan-sidr-powder-wholesale-',
+        destination: '/organica/moroccan-sidr-powder-wholesale',
+        permanent: true,
+      },
+      {
+        source: '/fr/organica/moroccan-sidr-powder-wholesale--fr',
+        destination: '/fr/organica/moroccan-sidr-powder-wholesale-fr',
+        permanent: true,
+      },
+      {
+        source: '/ar/organica/moroccan-sidr-powder-wholesale--ar',
+        destination: '/ar/organica/moroccan-sidr-powder-wholesale-ar',
+        permanent: true,
+      },
+      // Legacy broken footer blog link 301 redirect
+      {
+        source: '/blog-details/trusted-moroccan-beauty-ingredient-supplier-2026-guide',
+        destination: '/blog-details/trusted-moroccan-beauty-ingredient-supplier-for-global-brands-2026-guide',
+        permanent: true,
+      },
+      {
+        source: '/:lang(fr|ar)/blog-details/trusted-moroccan-beauty-ingredient-supplier-2026-guide',
+        destination: '/:lang/blog-details/trusted-moroccan-beauty-ingredient-supplier-for-global-brands-2026-guide',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

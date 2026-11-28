@@ -58,9 +58,9 @@ const TrustedSupplierSection = ({ data }: ProductCategoryCarouselProps) => {
             <span className="text-sm uppercase tracking-[0.3em] text-primary/60 mb-4 block">
               {content.badge}
             </span>
-            <p className="font-serif text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-light text-primary tracking-tight mb-6 whitespace-nowrap">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-light text-primary tracking-tight mb-6">
               {content.title}
-            </p>
+            </h2>
             {content.description && (
               <p
                 className="text-muted-foreground text-lg md:text-xl max-w-3xl leading-relaxed mx-auto"

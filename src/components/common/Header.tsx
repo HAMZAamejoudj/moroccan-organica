@@ -123,7 +123,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                     {/* Logo */}
                     <Link href={getLocalizedHref('/', lang)} className="flex items-center cursor-pointer">
                         <Image
-                            src="/images/logo.png"
+                            src="/images/logo.webp"
                             alt="Moroccan Organica"
                             title="Moroccan Organica - Organic Beauty Products"
                             width={160}

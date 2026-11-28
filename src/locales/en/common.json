@@ -32,9 +32,14 @@
         },
         "contact": {
             "title": "Contact us",
-            "address": "Lot 377 N°3/6 sidi ghanem Zone industriel , 40110 marrakesh",
+            "address": "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Morocco",
             "phone": "+212 648-273228",
-            "email": "inquiry@moroccanorganica.com"
+            "email": "inquiry@moroccanorganica.com",
+            "emails": [
+                "inquiry@moroccanorganica.com",
+                "orders@moroccanorganica.com",
+                "contact@moroccanorganica.com"
+            ]
         },
         "links": {
             "blog": {
@@ -46,7 +51,7 @@
                     },
                     {
                         "name": "Trusted Moroccan Beauty Ingredient Supplier",
-                        "href": "/blog-details/trusted-moroccan-beauty-ingredient-supplier-2026-guide"
+                        "href": "/blog-details/trusted-moroccan-beauty-ingredient-supplier-for-global-brands-2026-guide"
                     },
                     {
                         "name": "Benefits of Moroccan Indigo (Nila) Powder",
@@ -83,15 +88,19 @@
                     },
                     {
                         "name": "Quality Control",
-                        "href": "#"
+                        "href": "/organica/quality-control"
                     },
                     {
                         "name": "Free Sample",
-                        "href": "#"
+                        "href": "/organica/free-sample"
                     },
                     {
                         "name": "FAQ",
                         "href": "/faq"
+                    },
+                    {
+                        "name": "Contact Us",
+                        "href": "/contact"
                     }
                 ]
             },

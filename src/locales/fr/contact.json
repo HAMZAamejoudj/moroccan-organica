@@ -13,7 +13,12 @@
         "type": "email",
         "title": "Nous écrire",
         "details": "inquiry@moroccanorganica.com",
-        "subtext": "Réponse sous 12 heures"
+        "emails": [
+          "inquiry@moroccanorganica.com",
+          "orders@moroccanorganica.com",
+          "contact@moroccanorganica.com"
+        ],
+        "subtext": "Support B2B & Export dédié"
       },
       {
         "type": "phone",
@@ -24,8 +29,8 @@
       {
         "type": "address",
         "title": "Nous rendre visite",
-        "details": "Marrakech, Maroc",
-        "subtext": "Lot 377 N°3/6 Sidi Ghanem"
+        "details": "Marrakech 40150, Maroc",
+        "subtext": "JW8W+XC8, Rue El Bayrouni"
       },
       {
         "type": "hours",
@@ -38,7 +43,7 @@
   "form": {
     "label": "Envoyer un message",
     "title": "Démarrons la conversation",
-    "description": "Remplissez le formulaire ci‑dessous : notre équipe vous répondra sous 12 heures avec une proposition personnalisée."
+    "description": "Remplissez le formulaire ci‑dessous : notre équipe export vous répondra rapidement avec une proposition personnalisée."
   },
   "benefits": {
     "title": "Pourquoi travailler avec MoroccanOrganica ?",
@@ -74,11 +79,11 @@
   },
   "success": {
     "title": "Message envoyé !",
-    "message": "Merci pour votre demande. Nous reviendrons vers vous sous 12 heures.",
+    "message": "Merci pour votre demande. Notre équipe export reviendra vers vous rapidement.",
     "button": "Envoyer un autre message"
   },
   "map": {
-    "city": "Marrakech, Maroc",
-    "address": "Lot 377 N°3/6 sidi ghanem Zone industriel , 40110 marrakesh"
+    "city": "Marrakech 40150, Maroc",
+    "address": "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Maroc"
   }
 }

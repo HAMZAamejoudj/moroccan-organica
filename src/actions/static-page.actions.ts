@@ -6,6 +6,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { CACHE_TAGS } from '@/lib/cache-tags';
+import { sanitizeSlug } from '@/lib/slug';
 import { StaticPageInput } from '@/types/static-page';
 
 async function checkAdmin() {
@@ -75,7 +76,7 @@ export async function createStaticPage(input: StaticPageInput) {
                 .insert(translations.map(t => ({
                     staticPageId: newPage.id,
                     language: t.language,
-                    slug: t.slug,
+                    slug: sanitizeSlug(t.slug) || t.slug.trim(),
                     h1: t.h1,
                     description: t.description,
                     metaTitle: t.metaTitle,
@@ -128,7 +129,7 @@ export async function updateStaticPage(id: string, input: StaticPageInput) {
                 .insert(translations.map(t => ({
                     staticPageId: id,
                     language: t.language,
-                    slug: t.slug,
+                    slug: sanitizeSlug(t.slug) || t.slug.trim(),
                     h1: t.h1,
                     description: t.description,
                     metaTitle: t.metaTitle,

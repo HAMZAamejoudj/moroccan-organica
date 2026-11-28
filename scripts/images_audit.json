@@ -1,0 +1,2202 @@
+[
+  {
+    "folder": "public",
+    "rel_path": "public/about-moroccan-organic-beauty.webp",
+    "filename": "about-moroccan-organic-beauty.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 181.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/blog.webp",
+    "filename": "blog.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 301.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/bnf.webp",
+    "filename": "bnf.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 116.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/favicon.png",
+    "filename": "favicon.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 0.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/file.svg",
+    "filename": "file.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Nom générique",
+    "size_kb": 0.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/globe.svg",
+    "filename": "globe.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Nom générique",
+    "size_kb": 1.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/moroccan-beauty-organic-home.webp",
+    "filename": "moroccan-beauty-organic-home.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 181.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/moroccan-beauty-products-wholesale.jpg",
+    "filename": "moroccan-beauty-products-wholesale.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 236.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/moroccan-organic-cosmetics-factory.webp",
+    "filename": "moroccan-organic-cosmetics-factory.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 174.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/next.svg",
+    "filename": "next.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 1.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/vercel.svg",
+    "filename": "vercel.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 0.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/window.svg",
+    "filename": "window.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Nom générique",
+    "size_kb": 0.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/logo.png",
+    "filename": "logo.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 2.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/moroccan-organic-cosmetics-private-label.jpg",
+    "filename": "moroccan-organic-cosmetics-private-label.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 58.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/moroccan-organica-beauty-about.jpg",
+    "filename": "moroccan-organica-beauty-about.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 346.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/moroccan-private-label-beauty-products.jpg",
+    "filename": "moroccan-private-label-beauty-products.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 125.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/placeholder.svg",
+    "filename": "placeholder.svg",
+    "ext": ".svg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 0.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/private-label-argan.jpg",
+    "filename": "private-label-argan.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 53.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/untoday-logo.webp",
+    "filename": "untoday-logo.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 31.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/about/about-organic-manufacturing-facility.jpg",
+    "filename": "about-organic-manufacturing-facility.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 53.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/about/argan-oil.jpg",
+    "filename": "argan-oil.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 60.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/about/hero-logistics.jpg",
+    "filename": "hero-logistics.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 263.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/about/warehouse.jpg",
+    "filename": "warehouse.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 209.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/aker-fassi.jpg",
+    "filename": "aker-fassi.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 352.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/argan-oil-hair.jpg",
+    "filename": "argan-oil-hair.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 110.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/argan-oil-skin.jpg",
+    "filename": "argan-oil-skin.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 329.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/ghassoul-clay.jpg",
+    "filename": "ghassoul-clay.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 99.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/moroccan-black-soap.jpg",
+    "filename": "moroccan-black-soap.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 136.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/nila-powder.jpg",
+    "filename": "nila-powder.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 366.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/prickly-pear.jpg",
+    "filename": "prickly-pear.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 67.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/rose-damascena.jpg",
+    "filename": "rose-damascena.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 136.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/rose-water.jpg",
+    "filename": "rose-water.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 136.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/sidr-powder.jpg",
+    "filename": "sidr-powder.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 366.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/tabrima-powder.jpg",
+    "filename": "tabrima-powder.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 158.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/benefits/what-is-argan-oil.jpg",
+    "filename": "what-is-argan-oil.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 77.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769184768218-q28tqgy.png",
+    "filename": "1769184768218-q28tqgy.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 328.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769186535681-0g05qep.png",
+    "filename": "1769186535681-0g05qep.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769200816667-vmr0t5d.png",
+    "filename": "1769200816667-vmr0t5d.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2230.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769371041600-6xaqn4e.png",
+    "filename": "1769371041600-6xaqn4e.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 105.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769625678059-y5tv7z3.png",
+    "filename": "1769625678059-y5tv7z3.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1769625751938-3fdmii2.png",
+    "filename": "1769625751938-3fdmii2.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771279065932-2dx7pji.jpg",
+    "filename": "1771279065932-2dx7pji.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771279735237-i856i9b.jpg",
+    "filename": "1771279735237-i856i9b.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280162987-277625n.jpg",
+    "filename": "1771280162987-277625n.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280329327-dfy3zpc.jpg",
+    "filename": "1771280329327-dfy3zpc.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280601954-fylzla9.jpg",
+    "filename": "1771280601954-fylzla9.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280731457-7lh7rpj.jpg",
+    "filename": "1771280731457-7lh7rpj.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280739384-bjlcp8o.jpg",
+    "filename": "1771280739384-bjlcp8o.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771280760613-y8ehct2.jpg",
+    "filename": "1771280760613-y8ehct2.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/1771325293341-qwap0uw.jpg",
+    "filename": "1771325293341-qwap0uw.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/aker-fassi-powder-poppy.jpg",
+    "filename": "aker-fassi-powder-poppy.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 144.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/blue-nila-powder-indigo.jpg",
+    "filename": "blue-nila-powder-indigo.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 134.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/culinary-argan-oil-gourmet.jpg",
+    "filename": "culinary-argan-oil-gourmet.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 106.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/moroccan-black-soap-traditional.jpg",
+    "filename": "moroccan-black-soap-traditional.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 110.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/moroccan-nila-powder-made-of-ingredients-guide.webp",
+    "filename": "moroccan-nila-powder-made-of-ingredients-guide.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 25.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/organic-argan-oil-bottle.jpg",
+    "filename": "organic-argan-oil-bottle.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 111.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/prickly-pear-seed-oil.jpg",
+    "filename": "prickly-pear-seed-oil.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 138.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/pure-rose-water-distilled.jpg",
+    "filename": "pure-rose-water-distilled.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 108.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/rhassoul-clay-chunks.jpg",
+    "filename": "rhassoul-clay-chunks.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 113.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/blog/sidr-powder-jujube.jpg",
+    "filename": "sidr-powder-jujube.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 205.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/contact/bulk-ingredients.jpg",
+    "filename": "bulk-ingredients.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 71.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/contact/image header.png",
+    "filename": "image header.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 82.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/contact/moroccan organica_contact.png",
+    "filename": "moroccan organica_contact.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 67.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/62a382de6209494ec2b17086.webp",
+    "filename": "62a382de6209494ec2b17086.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Hash / UUID",
+    "size_kb": 3.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/footer-border.png",
+    "filename": "footer-border.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 0.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/footer-map-bg.png",
+    "filename": "footer-map-bg.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 91.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/google-play.png",
+    "filename": "google-play.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/payment.png",
+    "filename": "payment.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 28.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/footer/transport-partner.png",
+    "filename": "transport-partner.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 7.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/Check_out_as_a_Guest.jpg",
+    "filename": "Check_out_as_a_Guest.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 33.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/Logo-Western-Union.jpg",
+    "filename": "Logo-Western-Union.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 21.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/payment.png",
+    "filename": "payment.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 28.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/paypal_Guest_Checkout_1.1.jpg",
+    "filename": "paypal_Guest_Checkout_1.1.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 43.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/Paypal_Guest_Checkout_2.jpg",
+    "filename": "Paypal_Guest_Checkout_2.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 33.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/how-to-pay/transport-partner.png",
+    "filename": "transport-partner.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 7.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DTbKEnciOsu.jpg",
+    "filename": "reel-DTbKEnciOsu.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 52.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DTdKc40jL1M.jpg",
+    "filename": "reel-DTdKc40jL1M.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 30.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DU5jkPoDE9c.jpg",
+    "filename": "reel-DU5jkPoDE9c.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 13.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DU5kA1GDCe9.jpg",
+    "filename": "reel-DU5kA1GDCe9.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 14.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DUD-DsbDJs5.jpg",
+    "filename": "reel-DUD-DsbDJs5.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 16.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DUD7ftRjLrE.jpg",
+    "filename": "reel-DUD7ftRjLrE.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 26.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DUD82pUjFM9.jpg",
+    "filename": "reel-DUD82pUjFM9.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 42.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DUD9fXLDKvr.jpg",
+    "filename": "reel-DUD9fXLDKvr.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 20.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DUEAH1hjPzk.jpg",
+    "filename": "reel-DUEAH1hjPzk.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 31.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DVhO0SiDLNb.jpg",
+    "filename": "reel-DVhO0SiDLNb.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 24.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DVhObbxDOLh.jpg",
+    "filename": "reel-DVhObbxDOLh.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 25.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/instagram/reel-DVhOIdkjJbK.jpg",
+    "filename": "reel-DVhOIdkjJbK.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 18.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769185102086-gi02d2t.png",
+    "filename": "1769185102086-gi02d2t.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769185134201-wv1okg0.png",
+    "filename": "1769185134201-wv1okg0.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769185232824-88ty7u0.png",
+    "filename": "1769185232824-88ty7u0.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 294.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769185710673-yyhcvwy.png",
+    "filename": "1769185710673-yyhcvwy.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 348.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210889752-7pd3et3.png",
+    "filename": "1769210889752-7pd3et3.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210900168-uv4pdzd.png",
+    "filename": "1769210900168-uv4pdzd.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2230.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210911549-f7p8w3o.jpg",
+    "filename": "1769210911549-f7p8w3o.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 3506.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210935192-yoq9r6q.png",
+    "filename": "1769210935192-yoq9r6q.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 93.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210956928-l82egu7.png",
+    "filename": "1769210956928-l82egu7.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210967138-t10kgr1.png",
+    "filename": "1769210967138-t10kgr1.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 93.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769210975505-pfbcbrb.png",
+    "filename": "1769210975505-pfbcbrb.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769211012092-spujjqi.jpeg",
+    "filename": "1769211012092-spujjqi.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 64.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769464550318-59cw4s5.png",
+    "filename": "1769464550318-59cw4s5.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 328.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769464560672-7rqngz2.png",
+    "filename": "1769464560672-7rqngz2.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2230.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769464566831-s3f26p5.png",
+    "filename": "1769464566831-s3f26p5.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 328.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769464670016-37f9mwu.png",
+    "filename": "1769464670016-37f9mwu.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769466203283-ao37azb.png",
+    "filename": "1769466203283-ao37azb.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 328.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769466654205-g6r9sva.png",
+    "filename": "1769466654205-g6r9sva.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2230.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769466666310-5kuutmq.jpeg",
+    "filename": "1769466666310-5kuutmq.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 9.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769466758955-iwjwjqi.jpeg",
+    "filename": "1769466758955-iwjwjqi.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 32.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769626198758-nbecyyn.png",
+    "filename": "1769626198758-nbecyyn.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1769626215402-e7p7yp5.png",
+    "filename": "1769626215402-e7p7yp5.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770365901058-uvagask.png",
+    "filename": "1770365901058-uvagask.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770365910377-sn2e32b.png",
+    "filename": "1770365910377-sn2e32b.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770367337517-h69r9wn.png",
+    "filename": "1770367337517-h69r9wn.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 348.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770367611936-0x0032p.png",
+    "filename": "1770367611936-0x0032p.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770367621630-dh0jjx4.png",
+    "filename": "1770367621630-dh0jjx4.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 348.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770367628505-yhqlf38.png",
+    "filename": "1770367628505-yhqlf38.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770367635725-kyeizdk.jpeg",
+    "filename": "1770367635725-kyeizdk.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 110.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770470678474-r75p1nu.png",
+    "filename": "1770470678474-r75p1nu.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 304.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770470698823-wfkpvyi.png",
+    "filename": "1770470698823-wfkpvyi.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 2253.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770470733859-6lkb27h.jpeg",
+    "filename": "1770470733859-6lkb27h.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 110.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770470761208-sl0fjdt.png",
+    "filename": "1770470761208-sl0fjdt.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 294.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1770470785254-0ur7j8s.png",
+    "filename": "1770470785254-0ur7j8s.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 278.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771092780587-3j9chgq.jpg",
+    "filename": "1771092780587-3j9chgq.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771092787637-1uakna5.jpeg",
+    "filename": "1771092787637-1uakna5.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 76.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771093174544-twkijba.jpeg",
+    "filename": "1771093174544-twkijba.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 37.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771093358098-xli9pf8.jpeg",
+    "filename": "1771093358098-xli9pf8.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 67.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771093483210-we0z6qa.jpeg",
+    "filename": "1771093483210-we0z6qa.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 69.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771093711192-c9fuc8t.jpeg",
+    "filename": "1771093711192-c9fuc8t.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 69.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771094001463-au6xtu2.jpeg",
+    "filename": "1771094001463-au6xtu2.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 72.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771094008813-uazfyt1.jpeg",
+    "filename": "1771094008813-uazfyt1.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 94.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771094329975-3wrqo3k.jpeg",
+    "filename": "1771094329975-3wrqo3k.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 84.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771094337768-wthhn20.jpeg",
+    "filename": "1771094337768-wthhn20.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 95.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771094596373-oytiolc.jpeg",
+    "filename": "1771094596373-oytiolc.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 86.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771175399370-t5y3l4b.jpeg",
+    "filename": "1771175399370-t5y3l4b.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 95.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/1771273459001-yhevln1.jpg",
+    "filename": "1771273459001-yhevln1.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Timestamp / ID aléatoire (Upload)",
+    "size_kb": 42.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/aker-fassi-powder.webp",
+    "filename": "aker-fassi-powder.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 7.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/anti-acne-cream-dry-skin.webp",
+    "filename": "anti-acne-cream-dry-skin.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 8.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/argan-oil-hair-treatment.webp",
+    "filename": "argan-oil-hair-treatment.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 8.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/beldi-soap-olive-oil.webp",
+    "filename": "beldi-soap-olive-oil.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 10.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/black-soap-argan-oil.webp",
+    "filename": "black-soap-argan-oil.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 12.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/black-soap-eucalyptus-pumice.webp",
+    "filename": "black-soap-eucalyptus-pumice.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 29.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/blue-nila-powder.webp",
+    "filename": "blue-nila-powder.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/bulk-argan-oil.jpg",
+    "filename": "bulk-argan-oil.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 77.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/castor-oil-hair-serum.webp",
+    "filename": "castor-oil-hair-serum.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 17.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/coffee-body-scrub.webp",
+    "filename": "coffee-body-scrub.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 18.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/cosmetic-argan-oil-handmade.webp",
+    "filename": "cosmetic-argan-oil-handmade.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 18.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/dried-rosebuds-petals.webp",
+    "filename": "dried-rosebuds-petals.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 26.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/ghassoul-clay-paste-rose.webp",
+    "filename": "ghassoul-clay-paste-rose.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 12.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/handmade-pumice-stone-wool.webp",
+    "filename": "handmade-pumice-stone-wool.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 13.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/kessa-exfoliating-glove.webp",
+    "filename": "kessa-exfoliating-glove.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 11.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/kohl-eye-powder-applicator.webp",
+    "filename": "kohl-eye-powder-applicator.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 31.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/liquid-gold-argan-oil.webp",
+    "filename": "liquid-gold-argan-oil.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 6.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/orange-blossom-conditioner.webp",
+    "filename": "orange-blossom-conditioner.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 12.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/organic-jojoba-oil.webp",
+    "filename": "organic-jojoba-oil.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/prickly-pear-cactus-scrub.webp",
+    "filename": "prickly-pear-cactus-scrub.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 14.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/pure-natural-rose-water.webp",
+    "filename": "pure-natural-rose-water.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/red-clay-hair-mask.webp",
+    "filename": "red-clay-hair-mask.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 14.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/rhassoul-rose-face-mask.webp",
+    "filename": "rhassoul-rose-face-mask.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 21.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/rosemary-hair-loss-shampoo.webp",
+    "filename": "rosemary-hair-loss-shampoo.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 13.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/shea-honey-hair-mask.webp",
+    "filename": "shea-honey-hair-mask.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 16.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/traditional-black-soap.webp",
+    "filename": "traditional-black-soap.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/products/verbena-night-cream.webp",
+    "filename": "verbena-night-cream.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 19.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (1).webp",
+    "filename": "moroccan organica review (1).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 5.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (2).webp",
+    "filename": "moroccan organica review (2).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 2.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (3).webp",
+    "filename": "moroccan organica review (3).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 3.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (4).webp",
+    "filename": "moroccan organica review (4).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 12.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (5).webp",
+    "filename": "moroccan organica review (5).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 9.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (6).webp",
+    "filename": "moroccan organica review (6).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 5.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/moroccan organica review (7).webp",
+    "filename": "moroccan organica review (7).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 4.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (1).webp",
+    "filename": "organica group review (1).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 12.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (10).webp",
+    "filename": "organica group review (10).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 30.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (2).webp",
+    "filename": "organica group review (2).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 5.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (3).webp",
+    "filename": "organica group review (3).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 6.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (4).webp",
+    "filename": "organica group review (4).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 6.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (5).webp",
+    "filename": "organica group review (5).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 5.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (6).webp",
+    "filename": "organica group review (6).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 5.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (7).webp",
+    "filename": "organica group review (7).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 2.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (8).webp",
+    "filename": "organica group review (8).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 4.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/reviews/organica group review (9).webp",
+    "filename": "organica group review (9).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 6.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/service/bulk-processing-facility.jpg",
+    "filename": "bulk-processing-facility.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 354.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/service/warehouse-logistics-storage.png",
+    "filename": "warehouse-logistics-storage.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 67.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/1.webp",
+    "filename": "1.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 4.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/2.webp",
+    "filename": "2.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 8.8
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/3.webp",
+    "filename": "3.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 8.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/4.webp",
+    "filename": "4.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 4.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/5.webp",
+    "filename": "5.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 3.6
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/6.webp",
+    "filename": "6.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": false,
+    "reason": "Numéro seul",
+    "size_kb": 8.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/hero-authentic-argan-oil.webp",
+    "filename": "hero-authentic-argan-oil.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 155.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/hero-moroccan-saffron-threads.webp",
+    "filename": "hero-moroccan-saffron-threads.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 103.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/hero-premium-organic-products.webp",
+    "filename": "hero-premium-organic-products.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 112.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/img3.jpeg",
+    "filename": "img3.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Nom générique",
+    "size_kb": 117.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/img4.jpeg",
+    "filename": "img4.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": false,
+    "reason": "Nom générique",
+    "size_kb": 363.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/ims1.jpg",
+    "filename": "ims1.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 143.4
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/ims2.jpg",
+    "filename": "ims2.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 145.0
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/moroccan-organica-cooperative (1).webp",
+    "filename": "moroccan-organica-cooperative (1).webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 22.3
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/popup_organica.jpg",
+    "filename": "popup_organica.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 192.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slider.jpeg",
+    "filename": "slider.jpeg",
+    "ext": ".jpeg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 97.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_1.webp",
+    "filename": "slide_1.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 155.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_2.webp",
+    "filename": "slide_2.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 103.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_3.webp",
+    "filename": "slide_3.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 46.5
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_4.webp",
+    "filename": "slide_4.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 98.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_5.webp",
+    "filename": "slide_5.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 238.2
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_6.webp",
+    "filename": "slide_6.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 78.9
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/slide_7.webp",
+    "filename": "slide_7.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 112.7
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/wholesale-hero.png",
+    "filename": "wholesale-hero.png",
+    "ext": ".png",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 817.1
+  },
+  {
+    "folder": "public",
+    "rel_path": "public/images/slider/wholesale-rfq-banner.webp",
+    "filename": "wholesale-rfq-banner.webp",
+    "ext": ".webp",
+    "is_webp": true,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 28.9
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/argan-oil.jpg",
+    "filename": "argan-oil.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 60.4
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/bulk-ingredients.jpg",
+    "filename": "bulk-ingredients.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 71.7
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/ghassoul-clay.jpg",
+    "filename": "ghassoul-clay.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 96.8
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/hero-logistics.jpg",
+    "filename": "hero-logistics.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 263.9
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/indigo-bulk.jpg",
+    "filename": "indigo-bulk.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 61.6
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/indigo.jpg",
+    "filename": "indigo.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 69.9
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-argan.jpg",
+    "filename": "insta-argan.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 31.6
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-clay.jpg",
+    "filename": "insta-clay.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 38.5
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-harvest.jpg",
+    "filename": "insta-harvest.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 58.9
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-lab.jpg",
+    "filename": "insta-lab.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 31.5
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-saffron.jpg",
+    "filename": "insta-saffron.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 39.6
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/insta-shipping.jpg",
+    "filename": "insta-shipping.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 64.3
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/machine-processing.jpg",
+    "filename": "machine-processing.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 60.7
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/saffron.jpg",
+    "filename": "saffron.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 75.1
+  },
+  {
+    "folder": "src",
+    "rel_path": "src/assets/warehouse.jpg",
+    "filename": "warehouse.jpg",
+    "ext": ".jpg",
+    "is_webp": false,
+    "is_real_name": true,
+    "reason": "Nom descriptif / SEO friendly",
+    "size_kb": 209.7
+  }
+]

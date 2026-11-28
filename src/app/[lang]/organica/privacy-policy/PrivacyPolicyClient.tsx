@@ -290,7 +290,7 @@ export default function PrivacyPolicyClient({ lang }: PrivacyPolicyClientProps) 
                         <div
                             className="absolute inset-0 opacity-5 pointer-events-none"
                             style={{
-                                backgroundImage: 'url(/images/footer/footer-map-bg.png)',
+                                backgroundImage: 'url(/images/footer/footer-map-bg.webp)',
                                 backgroundSize: 'cover',
                                 backgroundPosition: 'center',
                             }}

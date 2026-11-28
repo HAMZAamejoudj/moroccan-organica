@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag, ArrowLeft, Search } from "lucide-react";
+import { ShoppingBag, Search } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { getLocalizedHref } from "@/lib/utils";
 
 export default function ShopNotFound() {
     const pathname = usePathname();
-    const lang = pathname?.startsWith('/ar') ? 'ar' : 'en';
+    const firstSegment = pathname?.split('/')[1];
+    const lang = firstSegment === 'ar' || firstSegment === 'fr' ? firstSegment : 'en';
     const isRTL = lang === 'ar';
+    const isFR = lang === 'fr';
 
     return (
         <main dir={isRTL ? "rtl" : "ltr"} className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-cream/30">
@@ -46,7 +49,7 @@ export default function ShopNotFound() {
                 >
                     <div className="space-y-4">
                         <h1 className="heading-display text-emerald-950 text-4xl md:text-6xl">
-                            {isRTL ? 'المنتج غير متوفر' : 'Product Not Found'}
+                            {isRTL ? 'المنتج غير متوفر' : isFR ? 'Produit introuvable' : 'Product Not Found'}
                         </h1>
                         <div className="h-1 w-24 bg-gold mx-auto rounded-full overflow-hidden">
                             <motion.div
@@ -60,7 +63,9 @@ export default function ShopNotFound() {
                     <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
                         {isRTL
                             ? 'عذراً، لم نتمكن من العثور على المنتج الذي تبحث عنه. ربما نفدت الكمية من المخزون أو تم تغيير الرابط.'
-                            : "We couldn't locate the artisanal piece you're looking for. It might be out of stock, moved to a new collection, or the link has changed."}
+                            : isFR
+                                ? "Nous n'avons pas trouvé le produit que vous recherchez. Il a peut-être été déplacé ou renommé."
+                                : "We couldn't locate the artisanal piece you're looking for. It might be out of stock, moved to a new collection, or the link has changed."}
                     </p>
 
                     <motion.div
@@ -70,17 +75,17 @@ export default function ShopNotFound() {
                         className="flex flex-col sm:flex-row items-center justify-center gap-5"
                     >
                         <Link
-                            href={`/${lang}/shop`}
+                            href={getLocalizedHref('/shop', lang)}
                             className="btn-primary px-12 py-4 rounded-full text-lg font-medium group transition-all"
                         >
-                            {isRTL ? 'العودة للمتجر' : 'Browse All Products'}
+                            {isRTL ? 'العودة للمتجر' : isFR ? 'Voir tous les produits' : 'Browse All Products'}
                         </Link>
 
                         <Link
-                            href={`/${lang}/contact`}
+                            href={getLocalizedHref('/contact', lang)}
                             className="px-12 py-4 rounded-full bg-white border border-emerald-100 text-forest font-semibold hover:shadow-lg transition-all"
                         >
-                            {isRTL ? 'اتصل بنا للمساعدة' : 'Talk to an Expert'}
+                            {isRTL ? 'اتصل بنا للمساعدة' : isFR ? 'Parler à un expert' : 'Talk to an Expert'}
                         </Link>
                     </motion.div>
                 </motion.div>

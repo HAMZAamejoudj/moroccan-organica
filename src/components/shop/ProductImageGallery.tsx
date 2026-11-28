@@ -15,14 +15,14 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
   return (
     <div className="space-y-4 flex flex-col items-center w-full">
       <div className="w-full flex justify-center">
-        <div className="relative rounded-3xl border border-emerald-100/70 bg-white shadow-sm overflow-hidden p-2 sm:p-4 w-fit max-w-full flex items-center justify-center">
+        <div className="relative rounded-2xl border border-emerald-100/70 bg-white shadow-sm overflow-hidden w-fit max-w-full flex items-center justify-center">
           <SafeImage
             src={activeImage}
             alt={alt}
             width={750}
             height={750}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 750px"
-            className="w-auto h-auto max-h-[560px] max-w-full object-contain block rounded-2xl transition-transform duration-300 hover:scale-[1.01]"
+            className="w-auto h-auto max-h-[360px] sm:max-h-[420px] lg:max-h-[460px] max-w-full object-contain block transition-transform duration-300 hover:scale-[1.01]"
             priority
           />
         </div>
@@ -35,7 +35,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
               key={img + index}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className={`relative size-20 shrink-0 overflow-hidden rounded-2xl border bg-white p-1 transition ${index === activeIndex
+              className={`relative size-20 shrink-0 overflow-hidden rounded-xl border bg-white transition ${index === activeIndex
                   ? 'border-emerald-600 ring-2 ring-emerald-200'
                   : 'border-slate-200 hover:border-emerald-400'
                 }`}
@@ -45,7 +45,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
                 src={img}
                 alt={`${alt} thumbnail ${index + 1}`}
                 fill
-                className="object-contain p-1"
+                className="object-cover"
               />
             </button>
           ))}

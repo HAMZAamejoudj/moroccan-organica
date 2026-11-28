@@ -9,9 +9,18 @@ interface HtmlContentProps {
     dir?: 'ltr' | 'rtl';
 }
 
+function stripEmptyAnchors(rawHtml: string): string {
+    if (!rawHtml) return '';
+    // Unwrap anchors with empty/whitespace-only href so broken <a href=""> never render in DOM
+    return rawHtml
+        .replace(/<a\b[^>]*\bhref\s*=\s*(?:""|''|\s*(?=[\s>]))[^>]*>([\s\S]*?)<\/a>/gi, '$1')
+        .replace(/<a\b(?![^>]*\bhref\s*=)[^>]*>([\s\S]*?)<\/a>/gi, '$1');
+}
+
 export function HtmlContent({ html, className, dir }: HtmlContentProps) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const router = useRouter();
+    const sanitizedHtml = stripEmptyAnchors(html);
 
     useEffect(() => {
         const el = containerRef.current;
@@ -83,7 +92,7 @@ export function HtmlContent({ html, className, dir }: HtmlContentProps) {
             ref={containerRef}
             className={className}
             dir={dir}
-            dangerouslySetInnerHTML={{ __html: html }}
+            dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
         />
     );
 }

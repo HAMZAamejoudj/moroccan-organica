@@ -6,6 +6,7 @@ import PressFeatureSection from "@/components/sections/PressFeatureSection";
 import SocialProofSection from "@/components/sections/SocialProofSection";
 import TrustSection from "@/components/sections/TrustSection";
 import ProfessionalCTASection from "@/components/sections/ProfessionalCTASection";
+import ProductionVideoSection from "@/components/sections/ProductionVideoSection";
 import VisionSection from "@/components/sections/VisionSection";
 import InstagramSection from "@/components/sections/InstagramSection";
 import RFQSection from "@/components/sections/RFQSection";
@@ -110,6 +111,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const socialProofData = dict.socialProof;
   const pressFeatureData = dict.pressFeature;
   const privateLabelData = dict.privateLabel;
+  const videoSectionData = {
+    ...homePageData.videoSection,
+    ...dict.videoSection,
+    features: (dict.videoSection?.features && dict.videoSection.features.length > 0)
+      ? dict.videoSection.features
+      : homePageData.videoSection?.features
+  };
   const professionalCtaData = {
     ...homePageData.professionalCta,
     ...dict.professionalCta,
@@ -141,6 +149,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <TrustSection data={trustData} />
       <InstagramSection data={dict.instagram} />
       <RFQSection data={rfqData} aboutData={dict.about} />
+      <ProductionVideoSection data={videoSectionData} lang={lang} />
       <ProfessionalCTASection data={professionalCtaData} />
       <VisionSection data={visionData} />
     </main>

@@ -168,7 +168,7 @@ export async function POST(req: Request) {
       </div>
       <div class="footer">
         &copy; ${new Date().getFullYear()} Moroccan Organica Group SARL AU<br>
-        Distributed from Agadir, Morocco<br>
+        Distributed from Marrakech, Morocco<br>
         <span style="font-size: 10px; margin-top: 10px; display: block; opacity: 0.7;">This is an automated system notification.</span>
       </div>
     </div>

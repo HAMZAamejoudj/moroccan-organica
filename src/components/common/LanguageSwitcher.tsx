@@ -34,6 +34,27 @@ const LanguageSwitcher = ({ onSelect }: LanguageSwitcherProps = {}) => {
     const currentLanguage = languages.find(lang => (lang.langCode || lang.code) === currentLang) || languages[0];
 
     const changeLanguage = (langCode: string) => {
+        // Use the page's localized hreflang alternate link when available
+        // (essential for product/blog pages that have localized slugs per language)
+        if (typeof document !== 'undefined') {
+            const alternateLink = document.querySelector(
+                `link[rel="alternate"][hreflang="${langCode}"]`
+            ) as HTMLLinkElement | null;
+
+            if (alternateLink?.href) {
+                try {
+                    const url = new URL(alternateLink.href);
+                    const targetPath = url.pathname || '/';
+                    setIsOpen(false);
+                    onSelect?.();
+                    router.push(targetPath);
+                    return;
+                } catch {
+                    // Fall back to path segment replacement below
+                }
+            }
+        }
+
         const segments = pathname.split('/').filter(Boolean);
 
         // Remove existing locale if present

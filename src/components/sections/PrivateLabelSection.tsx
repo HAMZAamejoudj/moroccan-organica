@@ -25,13 +25,13 @@ const PrivateLabelSection = ({ data }: PrivateLabelSectionProps) => {
     if (!data) return null;
 
     return (
-        <section className="bg-muted/20 pt-0 md:pt-4 lg:pt-6 pb-6 md:pb-10 lg:pb-12">
+        <section className="bg-muted/20 pt-0 md:pt-4 lg:pt-6 pb-6 md:pb-10 lg:pb-12 overflow-x-clip">
             <div className="container-main">
                 {/* Top Section: Discover Services */}
                 <div className="text-center max-w-5xl mx-auto mb-14 animate-fade-in-up">
-                    <p className="heading-section text-foreground text-4xl md:text-5xl lg:text-6xl mb-8">
+                    <h2 className="heading-section text-foreground text-4xl md:text-5xl lg:text-6xl mb-8">
                         {data.discoverTitle} <span className="text-primary">{data.discoverHighlight}</span> {data.discoverSuffix}
-                    </p>
+                    </h2>
                     <div className="mx-auto space-y-4 text-lg md:text-xl leading-8 text-muted-foreground/90">
                         <p dangerouslySetInnerHTML={{ __html: data.discoverText1 }} />
                         {data.discoverText2 && (
@@ -45,9 +45,9 @@ const PrivateLabelSection = ({ data }: PrivateLabelSectionProps) => {
 
                 {/* Bottom Section: Add Your Own Brand */}
                 <div className="text-center mb-10">
-                    <p className="heading-section uppercase text-foreground text-3xl md:text-4xl lg:text-[40px] leading-tight">
+                    <h2 className="heading-section uppercase text-foreground text-3xl md:text-4xl lg:text-[40px] leading-tight">
                         {data.brandTitle} <span className="text-primary">{data.brandHighlight}</span>
-                    </p>
+                    </h2>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -55,13 +55,12 @@ const PrivateLabelSection = ({ data }: PrivateLabelSectionProps) => {
                     <div className="relative animate-fade-in-left lg:order-1 w-full max-w-xl mx-auto md:mx-0 md:justify-self-start flex flex-col gap-4">
                         <div className="relative w-full rounded-2xl overflow-hidden shadow-card aspect-square">
                             <Image
-                                src="/images/private-label-argan.jpg"
+                                src="/images/private-label-argan.webp"
                                 alt={data.discoverHighlight}
                                 title={data.brandTitle}
                                 width={720}
                                 height={720}
                                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                                priority
                             />
                         </div>
                         <div className="p-4 bg-card/95 backdrop-blur-sm rounded-xl shadow-lg border border-muted flex items-center gap-4">

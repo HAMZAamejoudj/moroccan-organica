@@ -14,6 +14,7 @@ import { useCart } from "./CartContext";
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getLocalizedHref } from "@/lib/utils";
 
 interface CartDrawerProps {
     isRTL?: boolean;
@@ -55,14 +56,18 @@ const CartDrawer = ({ isRTL = false, lang = "en" }: CartDrawerProps) => {
     return (
         <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
             <SheetTrigger asChild>
-                <button className={`relative cursor-pointer group ${isAnimating ? 'animate-bounce' : ''}`}>
+                <button
+                    type="button"
+                    aria-label={isRTL ? "فتح سلة التسوق" : currentLang === "fr" ? "Ouvrir le panier" : "Open shopping cart"}
+                    className={`relative min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer group ${isAnimating ? 'animate-bounce' : ''}`}
+                >
                     <ShoppingCart
                         className={`w-6 h-6 text-white group-hover:text-primary transition-all duration-300 ${isAnimating ? 'scale-125 rotate-12' : ''
                             }`}
                     />
                     {totalItems > 0 && (
                         <div
-                            className={`absolute -top-2 ${isRTL ? "-left-2" : "-right-2"
+                            className={`absolute top-0.5 ${isRTL ? "left-0.5" : "right-0.5"
                                 } w-5 h-5 bg-primary rounded-full flex items-center justify-center transition-all duration-300 ${isAnimating ? 'scale-150 animate-pulse' : ''
                                 }`}
                         >
@@ -149,7 +154,7 @@ const CartDrawer = ({ isRTL = false, lang = "en" }: CartDrawerProps) => {
                                     <span className="text-primary">${totalPrice.toFixed(2)}</span>
                                 </div>
                                 <Link
-                                    href={`/${currentLang}/checkout`}
+                                    href={getLocalizedHref('/checkout', currentLang)}
                                     className="block"
                                     onClick={() => setIsCartOpen(false)}
                                 >
@@ -158,7 +163,7 @@ const CartDrawer = ({ isRTL = false, lang = "en" }: CartDrawerProps) => {
                                     </Button>
                                 </Link>
                                 <Link
-                                    href={`/${currentLang}/shop`}
+                                    href={getLocalizedHref('/shop', currentLang)}
                                     className="block"
                                     onClick={() => setIsCartOpen(false)}
                                 >

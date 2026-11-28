@@ -62,9 +62,9 @@ const ProductsSection = ({ data }: { data: ProductsContent }) => {
           <span className="inline-block text-primary font-semibold text-lg md:text-xl uppercase tracking-wider mb-3">
             {content.badge}
           </span>
-          <p className="heading-section text-foreground mb-4">
+          <h2 className="heading-section text-foreground mb-4">
             {data.title} <span className="text-primary italic font-serif">{data.highlight}</span>
-          </p>
+          </h2>
           {content.subtitle && (
             <p className="text-xl md:text-2xl font-serif text-primary italic">
               {content.subtitle}

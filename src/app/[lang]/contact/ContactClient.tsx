@@ -13,6 +13,7 @@ interface ContactInfoItem {
     type: string;
     title: string;
     details: string;
+    emails?: string[];
     subtext: string;
 }
 
@@ -171,7 +172,7 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
             <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
-                        src={content.hero.bgImage || "/images/contact/bulk-ingredients.jpg"}
+                        src={content.hero.bgImage || "/images/contact/bulk-ingredients.webp"}
                         alt="Contact Hero"
                         fill
                         className="object-cover object-center"
@@ -221,7 +222,36 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
                                     <h3 className="font-serif text-lg font-semibold text-foreground mb-1">
                                         {info.title}
                                     </h3>
-                                    <p className="text-foreground font-medium">{info.details}</p>
+                                    {info.type === "email" ? (
+                                        <div className="flex flex-col gap-1 items-center">
+                                            {Array.from(
+                                                new Set([
+                                                    ...(info.emails || []),
+                                                    info.details,
+                                                    "orders@moroccanorganica.com",
+                                                    "contact@moroccanorganica.com",
+                                                ].filter(Boolean))
+                                            ).map((email) => (
+                                                <a
+                                                    key={email}
+                                                    href={`mailto:${email.trim()}`}
+                                                    className="text-sm text-foreground font-medium hover:text-primary hover:underline break-all"
+                                                >
+                                                    {email}
+                                                </a>
+                                            ))}
+                                        </div>
+                                    ) : info.type === "phone" ? (
+                                        <a
+                                            href={`tel:${info.details.replace(/[^\d+]/g, "")}`}
+                                            className="text-foreground font-medium hover:text-primary hover:underline inline-block"
+                                            dir="ltr"
+                                        >
+                                            {info.details}
+                                        </a>
+                                    ) : (
+                                        <p className="text-foreground font-medium">{info.details}</p>
+                                    )}
                                     <p className="text-sm text-muted-foreground mt-1">{info.subtext}</p>
                                 </motion.div>
                             );
@@ -416,19 +446,68 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
                                 </ul>
                             </div>
 
-                            {/* Map Placeholder */}
-                            <div className="relative rounded-2xl overflow-hidden h-[300px] bg-muted border border-border shadow-inner">
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <div className="text-center">
-                                        <MapPin className="w-12 h-12 text-primary mx-auto mb-3" />
-                                        <p className="font-serif text-xl font-semibold text-foreground">{content.map.city || "Marrakech, Morocco"}</p>
-                                        <p className="text-muted-foreground">{content.map.address || "Lot 377 N°3/6 sidi ghanem Zone industriel , 40110 marrakesh"}</p>
+                            {/* Quick Location Card */}
+                            <div className="rounded-2xl overflow-hidden bg-card border border-border shadow-sm p-6 space-y-4">
+                                <div className="flex items-start gap-3">
+                                    <div className="w-11 h-11 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                                        <MapPin className="w-5 h-5 text-primary" />
+                                    </div>
+                                    <div>
+                                        <p className="font-serif text-lg font-semibold text-foreground">
+                                            {content.map.city || "Marrakech 40150, Morocco"}
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                            {content.map.address || "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Morocco"}
+                                        </p>
                                     </div>
                                 </div>
-                                {/* Simple overlay to make it look like a map */}
-                                <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=JW8W%2BXC8%2C+Rue+El+Bayrouni%2C+Marrakech+40150%2C+Morocco"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors"
+                                >
+                                    Open in Google Maps
+                                </a>
                             </div>
                         </motion.div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Interactive Google Maps Section */}
+            <section className="py-12 md:py-16 bg-muted/40 border-t border-border">
+                <div className="container-main">
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                        <div>
+                            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bronze mb-2">
+                                <MapPin className="w-4 h-4" />
+                                {content.map.city || "Marrakech 40150, Morocco"}
+                            </span>
+                            <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
+                                {content.map.address || "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Morocco"}
+                            </h2>
+                        </div>
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=JW8W%2BXC8%2C+Rue+El+Bayrouni%2C+Marrakech+40150%2C+Morocco"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/25 bg-white text-primary text-sm font-semibold hover:border-primary transition-colors self-start sm:self-auto"
+                        >
+                            <MapPin className="w-4 h-4" />
+                            Google Maps
+                        </a>
+                    </div>
+
+                    <div className="relative rounded-2xl overflow-hidden border border-border shadow-md bg-white h-[380px] md:h-[450px]">
+                        <iframe
+                            title="Moroccan Organica — JW8W+XC8, Rue El Bayrouni, Marrakech 40150"
+                            src="https://www.google.com/maps?q=JW8W%2BXC8%2C+Rue+El+Bayrouni%2C+Marrakech+40150%2C+Morocco&output=embed"
+                            className="w-full h-full border-0"
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            allowFullScreen
+                        />
                     </div>
                 </div>
             </section>

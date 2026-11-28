@@ -63,10 +63,15 @@ export function MarketingModal({ lang }: MarketingModalProps) {
             // Continue if localStorage is unavailable
         }
 
+        // Avoid intrusive interstitials on small mobile screens (Google Page Experience guideline)
+        if (typeof window !== "undefined" && window.innerWidth < 768) {
+            return;
+        }
+
         const timer = setTimeout(() => {
             markSeen();
             setIsOpen(true);
-        }, 5000);
+        }, 12000);
 
         return () => clearTimeout(timer);
     }, []);
@@ -90,9 +95,9 @@ export function MarketingModal({ lang }: MarketingModalProps) {
                 >
                 {/* Header - Ultra Compact */}
                 <div className="bg-primary py-3 px-4 flex items-center justify-center relative">
-                    <h2 className="text-white font-bold text-sm sm:text-base md:text-lg font-serif tracking-tight">
+                    <p className="text-white font-bold text-sm sm:text-base md:text-lg font-serif tracking-tight">
                         {t.title}
-                    </h2>
+                    </p>
                     <button
                         onClick={handleClose}
                         className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full bg-black/10 text-white hover:bg-black/20 transition-colors"
@@ -105,12 +110,12 @@ export function MarketingModal({ lang }: MarketingModalProps) {
                 {/* Hero Image Section - Optimized for vertical space */}
                 <div className="relative h-72 sm:h-80 md:h-[420px] w-full shrink-0">
                     <Image
-                        src="/images/slider/popup_organica.jpg"
-                        alt="Moroccan Organica"
+                        src="/images/slider/popup_organica.webp"
+                        alt="Moroccan Organica private label cosmetics"
                         fill
+                        sizes="(max-width: 700px) 100vw, 700px"
                         className="object-cover will-change-transform"
                         style={{ animation: "marketingImageZoom 1500ms ease-out forwards" }}
-                        priority
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/30 to-transparent flex items-end justify-center p-5 sm:p-6 text-center">
                         <p className="text-white font-semibold text-base sm:text-xl md:text-2xl font-serif italic max-w-2xl leading-tight">

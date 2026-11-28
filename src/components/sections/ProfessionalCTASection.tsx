@@ -11,10 +11,10 @@ interface ProfessionalCTAData {
 const ProfessionalCTASection = ({ data }: { data?: ProfessionalCTAData }) => {
   if (!data) return null;
 
-  const bgSrc = data.background || "/images/about/about-organic-manufacturing-facility.jpg";
+  const bgSrc = data.background || "/images/about/about-organic-manufacturing-facility.webp";
 
   return (
-    <section className="relative overflow-hidden text-center text-white -mt-14 md:-mt-20 py-8 md:py-12 min-h-[220px]">
+    <section className="relative overflow-hidden text-center text-white py-10 md:py-14 min-h-[200px]">
       <div className="absolute inset-0">
         <Image
           src={bgSrc}

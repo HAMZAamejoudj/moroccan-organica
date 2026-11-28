@@ -4,7 +4,7 @@ export const contactPageData = {
         label: "Get in Touch",
         title: "Contact Us",
         description: "Ready to partner with Morocco's leading organic products supplier? We'd love to hear from you.",
-        bgImage: "/images/contact/moroccan organica_contact.png"
+        bgImage: "/images/contact/moroccan-organica-contact.webp"
     },
     info: {
         title: "Contact Information",
@@ -13,7 +13,7 @@ export const contactPageData = {
                 type: "email",
                 title: "Email Us",
                 details: "inquiry@moroccanorganica.com",
-                subtext: "We'll respond within 12 hours"
+                subtext: "Dedicated B2B & Export Support"
             },
             {
                 type: "phone",
@@ -24,8 +24,8 @@ export const contactPageData = {
             {
                 type: "address",
                 title: "Visit Us",
-                details: "Marrakech, Morocco",
-                subtext: "Lot 377 N°3/6 Sidi Ghanem"
+                details: "Marrakech 40150, Morocco",
+                subtext: "JW8W+XC8, Rue El Bayrouni"
             },
             {
                 type: "hours",
@@ -38,7 +38,7 @@ export const contactPageData = {
     form: {
         label: "Send a Message",
         title: "Let's Start a Conversation",
-        description: "Fill out the form below and our team will get back to you within 12 hours with a personalized response."
+        description: "Fill out the form below and our export team will get back to you promptly with a personalized quote."
     },
     benefits: {
         title: "Why Partner With MoroccanOrganica?",

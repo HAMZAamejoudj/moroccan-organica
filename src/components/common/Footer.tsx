@@ -10,7 +10,7 @@ type LinkItem = { href: string; name: string };
 type FooterContent = {
     newsletter: { title: string; description: string; placeholder: string; button: string };
     about: { title: string; description: string };
-    contact: { phone: string; email: string; address: string; factory?: string };
+    contact: { phone: string; email: string; emails?: string[]; address: string; factory?: string };
     links: {
         blog: { title: string; items: LinkItem[] };
         policy: { title: string; items: LinkItem[] };
@@ -99,6 +99,15 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
         ? topProducts.map(p => ({ name: p.title, href: `/organica/${p.slug}` }))
         : content.links.products.items;
 
+    const contactEmails = Array.from(
+        new Set([
+            ...(content.contact.emails || []),
+            content.contact.email,
+            "orders@moroccanorganica.com",
+            "contact@moroccanorganica.com",
+        ].filter(Boolean))
+    );
+
     const socialLinks = [
         { icon: FacebookIcon, href: "https://www.facebook.com/moroccanorganica/", label: "Facebook" },
         { icon: XIcon, href: "https://x.com/morocanorganica", label: "X (Twitter)" },
@@ -114,7 +123,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
             <div
                 className="absolute inset-0 opacity-10 pointer-events-none z-0"
                 style={{
-                    backgroundImage: 'url(/images/footer/footer-map-bg.png)',
+                    backgroundImage: 'url(/images/footer/footer-map-bg.webp)',
                     backgroundSize: '90% auto',
                     backgroundPosition: 'center',
                     backgroundRepeat: 'no-repeat'
@@ -126,7 +135,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                 <div className="grid lg:grid-cols-2 gap-8 items-center mb-10 pb-10 relative">
                     <div
                         className="absolute bottom-0 left-0 w-full h-px opacity-50"
-                        style={{ backgroundImage: 'url(/images/footer/footer-border.png)', backgroundRepeat: 'repeat-x' }}
+                        style={{ backgroundImage: 'url(/images/footer/footer-border.webp)', backgroundRepeat: 'repeat-x' }}
                     />
                     <div>
                         <h2 className="text-xl font-serif font-bold text-white mb-2">
@@ -158,36 +167,56 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                     {/* About Us */}
                     <div className="sm:col-span-2 lg:col-span-3">
                         <h3 className="text-white font-serif text-base font-bold mb-4 uppercase tracking-wider relative inline-block">
-                            {content.about.title}
+                            <Link href={getLocalizedHref('/organica/about-organica-group-sarl', lang)} className="hover:text-white/80 transition-colors">
+                                {content.about.title}
+                            </Link>
                             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-12 h-px bg-[#b87717] border-b border-dashed border-[#b87717]"></span>
                         </h3>
                         <p className="text-xs leading-relaxed mb-4 italic text-white/80 max-w-md mx-auto sm:mx-0">
                             {content.about.description}
                         </p>
                         <div className="p-4 bg-white/10 rounded-xl border border-white/10 space-y-4 hover:bg-white transition-all duration-500 group/contact shadow-lg text-left max-w-sm mx-auto sm:mx-0">
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-white/10 group-hover/contact:bg-[#b87717]/10 flex items-center justify-center transition-colors">
+                            <a
+                                href={`tel:${content.contact.phone.replace(/[^\d+]/g, '')}`}
+                                className="flex items-center gap-3 hover:underline"
+                            >
+                                <div className="w-8 h-8 rounded-full bg-white/10 group-hover/contact:bg-[#b87717]/10 flex items-center justify-center transition-colors shrink-0">
                                     <MessageCircle className="w-4 h-4 text-white group-hover/contact:text-[#b87717] transition-colors" />
                                 </div>
-                                <span className="text-xs text-white group-hover/contact:text-[#1a1a1a] font-bold transition-colors">{content.contact.phone}</span>
-                            </div>
+                                <span className="text-xs text-white group-hover/contact:text-[#1a1a1a] font-bold transition-colors" dir="ltr">{content.contact.phone}</span>
+                            </a>
 
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-white/10 group-hover/contact:bg-[#b87717]/10 flex items-center justify-center transition-colors">
+                            <div className="flex items-start gap-3">
+                                <div className="w-8 h-8 rounded-full bg-white/10 group-hover/contact:bg-[#b87717]/10 flex items-center justify-center transition-colors shrink-0">
                                     <Mail className="w-4 h-4 text-white group-hover/contact:text-[#b87717] transition-colors" />
                                 </div>
-                                <span className="text-xs text-white group-hover/contact:text-[#1a1a1a] font-bold transition-colors">{content.contact.email}</span>
+                                <div className="flex flex-col gap-1 pt-0.5 min-w-0">
+                                    {contactEmails.map((email) => (
+                                        <a
+                                            key={email}
+                                            href={`mailto:${email.trim()}`}
+                                            className="text-xs text-white group-hover/contact:text-[#1a1a1a] font-bold transition-colors hover:underline break-all"
+                                        >
+                                            {email}
+                                        </a>
+                                    ))}
+                                </div>
                             </div>
 
                             <div className="pt-3 border-t border-white/20 group-hover/contact:border-gray-200 transition-colors">
-                                <div className="flex items-start gap-3">
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=JW8W%2BXC8%2C+Rue+El+Bayrouni%2C+Marrakech+40150%2C+Morocco"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-start gap-3 hover:underline"
+                                >
                                     <div className="w-8 h-8 rounded-full bg-white/10 group-hover/contact:bg-[#b87717]/10 flex items-center justify-center transition-colors shrink-0">
                                         <MapPin className="w-4 h-4 text-white group-hover/contact:text-[#b87717] transition-colors" />
                                     </div>
                                     <p className="text-[11px] leading-snug text-white/90 group-hover/contact:text-gray-700 font-medium transition-colors pt-1">
                                         {content.contact.address}
                                     </p>
-                                </div>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -199,7 +228,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-12 h-px bg-[#b87717] border-b border-dashed border-[#b87717]"></span>
                         </h3>
                         <ul className="space-y-2">
-                            {content.links.blog.items.map((item: LinkItem, i: number) => (
+                            {content.links.blog.items.filter((item: LinkItem) => item.href && item.href !== '#').map((item: LinkItem, i: number) => (
                                 <li key={i}>
                                     <Link href={getLocalizedHref(item.href, lang)} className="text-xs text-white/70 hover:text-white transition-colors flex items-center justify-center sm:justify-start gap-2 group italic">
                                         <span className="w-1 h-1 bg-white/30 rounded-full group-hover:w-2 group-hover:bg-white transition-all duration-300"></span>
@@ -217,7 +246,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-12 h-px bg-[#b87717] border-b border-dashed border-[#b87717]"></span>
                         </h3>
                         <ul className="space-y-2">
-                            {content.links.policy.items.map((item: LinkItem, i: number) => (
+                            {content.links.policy.items.filter((item: LinkItem) => item.href && item.href !== '#').map((item: LinkItem, i: number) => (
                                 <li key={i}>
                                     <Link href={getLocalizedHref(item.href, lang)} className="text-xs text-white/70 hover:text-white transition-colors flex items-center justify-center sm:justify-start gap-2 group italic">
                                         <span className="w-1 h-1 bg-white/30 rounded-full group-hover:w-2 group-hover:bg-white transition-all duration-300"></span>
@@ -235,7 +264,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-12 h-px bg-[#b87717] border-b border-dashed border-[#b87717]"></span>
                         </h3>
                         <ul className="space-y-2 mb-6">
-                            {productLinks.map((item: LinkItem, i: number) => (
+                            {productLinks.filter((item: LinkItem) => item.href && item.href !== '#').map((item: LinkItem, i: number) => (
                                 <li key={i}>
                                     <Link href={getLocalizedHref(item.href, lang)} className="text-xs text-white/70 hover:text-white transition-colors flex items-center justify-center sm:justify-start gap-2 group italic line-clamp-1">
                                         <span className="w-1 h-1 bg-white/30 rounded-full group-hover:w-2 group-hover:bg-white transition-all duration-300"></span>
@@ -252,7 +281,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                             </h3>
                             <div className="p-4 bg-white/10 rounded-lg border border-white/10 hover:bg-white transition-all duration-500 group/partner w-full max-w-[260px] sm:max-w-full mx-auto sm:mx-0">
                                 <Image
-                                    src="/images/footer/transport-partner.png"
+                                    src="/images/footer/transport-partner.webp"
                                     alt="transport-partner"
                                     title="Moroccan Organica Shipping Partners"
                                     width={640}
@@ -272,7 +301,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                         <div className="flex flex-col sm:flex-row lg:flex-col gap-4 items-stretch sm:items-start justify-center sm:justify-start">
                             <div className="p-4 bg-white/10 rounded-lg border border-white/10 space-y-4 hover:bg-white transition-all duration-500 group/payment w-full max-w-[260px] sm:max-w-full overflow-hidden mx-auto sm:mx-0">
                                 <Image
-                                    src="/images/footer/payment.png"
+                                    src="/images/footer/payment.webp"
                                     alt="paypal"
                                     title="Secure Payment Methods - PayPal"
                                     width={640}
@@ -280,7 +309,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                                     className="w-full h-auto object-contain scale-110 sm:scale-125"
                                 />
                                 <Image
-                                    src="/images/footer/62a382de6209494ec2b17086.webp"
+                                    src="/images/footer/62a382de6209494ec2b1708morocco-organic-certified.webp"
                                     alt="stripe"
                                     title="Secure Payment Methods - Stripe"
                                     width={640}
@@ -289,9 +318,9 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                                 />
                             </div>
 
-                            <Link href="https://play.google.com/store/apps/details?id=com.moroccanorganica.argan.oil" target="_blank" className="block transform hover:scale-105 transition-all w-full max-w-[260px] sm:max-w-full mx-auto sm:mx-0">
+                            <Link href="https://play.google.com/store/apps/details?id=com.moroccanorganica.argan.oil" target="_blank" rel="noopener noreferrer" className="block transform hover:scale-105 transition-all w-full max-w-[260px] sm:max-w-full mx-auto sm:mx-0">
                                 <Image
-                                    src="/images/footer/google-play.png"
+                                    src="/images/footer/google-play.webp"
                                     alt="google play"
                                     title="Download Moroccan Organica App on Google Play"
                                     width={260}
@@ -307,7 +336,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                 <div className="pt-6 relative flex flex-col md:flex-row justify-between items-center gap-4">
                     <div
                         className="absolute top-0 left-0 w-full h-px opacity-50"
-                        style={{ backgroundImage: 'url(/images/footer/footer-border.png)', backgroundRepeat: 'repeat-x' }}
+                        style={{ backgroundImage: 'url(/images/footer/footer-border.webp)', backgroundRepeat: 'repeat-x' }}
                     />
                     <p className="text-[10px] sm:text-xs text-white/60 font-medium">
                         © {new Date().getFullYear()} {content.rights}
@@ -319,6 +348,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                                 key={i}
                                 href={social.href}
                                 target="_blank"
+                                rel="noopener noreferrer"
                                 className="w-10 h-10 rounded-full bg-white/15 text-white/80 flex items-center justify-center ring-1 ring-white/10 hover:bg-white/30 hover:text-white transition-all duration-300 group"
                                 aria-label={social.label}
                             >

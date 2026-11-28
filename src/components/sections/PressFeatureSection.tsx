@@ -81,18 +81,18 @@ const PressFeatureSection = ({ data }: PressFeatureSectionProps) => {
             ))}
           </div>
 
-          {/* CTA Footer */}
-          <footer className="mt-4 pt-3 border-t border-border text-center">
+          {/* CTA Link */}
+          <div className="mt-4 pt-3 border-t border-border text-center">
             <a
               href="https://untoday.org/argan-oil-and-the-importance-of-the-argan-tree-to-morocco/"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="inline-flex items-center gap-3 text-primary font-semibold text-3xl md:text-4xl underline underline-offset-8 decoration-4"
+              className="inline-flex items-center gap-3 text-primary font-semibold text-2xl sm:text-3xl md:text-4xl underline underline-offset-8 decoration-4"
             >
               {data.cta}
               <span className="text-2xl md:text-3xl">→</span>
             </a>
-          </footer>
+          </div>
         </article>
       </div>
     </section>

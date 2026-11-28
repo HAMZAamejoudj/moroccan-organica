@@ -32,9 +32,14 @@
         },
         "contact": {
             "title": "اتصل بنا",
-            "address": "Lot 377 N°3/6 sidi ghanem Zone industriel , 40110 marrakesh",
+            "address": "JW8W+XC8، شارع البيروني، مراكش 40150، المغرب",
             "phone": "+212 648-273228",
-            "email": "inquiry@moroccanorganica.com"
+            "email": "inquiry@moroccanorganica.com",
+            "emails": [
+                "inquiry@moroccanorganica.com",
+                "orders@moroccanorganica.com",
+                "contact@moroccanorganica.com"
+            ]
         },
         "links": {
             "blog": {
@@ -45,20 +50,20 @@
                         "href": "/blog"
                     },
                     {
+                        "name": "مورد مكونات التجميل المغربية الموثوق",
+                        "href": "/blog-details/trusted-moroccan-beauty-ingredient-supplier-for-global-brands-2026-guide"
+                    },
+                    {
                         "name": "فوائد النيلة المغربية",
-                        "href": "/blog"
+                        "href": "/organica/moroccan-indigo-powder-benefits"
                     },
                     {
                         "name": "زيت الأركان للشعر",
-                        "href": "/blog"
+                        "href": "/blog-details/argan-oil-for-hair"
                     },
                     {
                         "name": "فوائد زيت التين الشوكي",
-                        "href": "/blog"
-                    },
-                    {
-                        "name": "سحر مستحضرات التجميل المغربية",
-                        "href": "/blog"
+                        "href": "/organica/prickly-pear-seed-oil-benefits"
                     }
                 ]
             },
@@ -67,31 +72,35 @@
                 "items": [
                     {
                         "name": "سياسة الخصوصية",
-                        "href": "/ar/organica/privacy-policy"
+                        "href": "/organica/privacy-policy"
                     },
                     {
                         "name": "معلومات التوصيل",
-                        "href": "/ar/organica/delivery-information"
+                        "href": "/organica/delivery-information"
                     },
                     {
                         "name": "شروط الاستخدام",
-                        "href": "/ar/organica/terms-conditions"
+                        "href": "/organica/terms-conditions"
                     },
                     {
                         "name": "كيفية الطلب / الدفع",
-                        "href": "/ar/organica/how-to-order-pay"
+                        "href": "/organica/how-to-order-pay"
                     },
                     {
                         "name": "مراقبة الجودة",
-                        "href": "#"
+                        "href": "/organica/quality-control"
                     },
                     {
                         "name": "عينة مجانية",
-                        "href": "#"
+                        "href": "/organica/free-sample"
                     },
                     {
-                        "name": "FAQ",
+                        "name": "الأسئلة الشائعة",
                         "href": "/faq"
+                    },
+                    {
+                        "name": "اتصل بنا",
+                        "href": "/contact"
                     }
                 ]
             },

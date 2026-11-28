@@ -65,7 +65,7 @@ export default function LoginScreen({ onSubmit, isLoading = false, errorMessage 
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center mb-4">
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Moroccan Organica"
                 className="h-16 w-auto object-contain"
               />

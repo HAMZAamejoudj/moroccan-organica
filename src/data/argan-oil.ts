@@ -23,7 +23,7 @@ export const arganOilPageData = {
         differentiatorHeading: "What makes us different?",
         differentiatorBody:
             "Many companies in the market are offering Argan oil, but the quality is low. At Moroccan Organica we stand out with natural cosmetic products that are ECOCERT and USDA certified and perfectly meet international standards of quality. Furthermore, our prices are much more reasonable compared to other suppliers in the market. Another main difference is we never compromise on delivery time — we never want to make our clients wait. Moroccan Organica is your one-stop-shop for purchasing organic cosmetics products in pure form at affordable rates.",
-        image: "/images/products/bulk-argan-oil.jpg",
+        image: "/images/products/bulk-argan-oil.webp",
     },
     introAr: {
         heading: "منتِج ومصنِّع مغربي لزيت الأركان",
@@ -31,7 +31,7 @@ export const arganOilPageData = {
         differentiatorHeading: "ما الذي يميزنا؟",
         differentiatorBody:
             "توجد اليوم شركات كثيرة تعرض زيت الأركان، لكن الجودة غالبًا ما تكون ضعيفة. في Moroccan Organica نتميّز بتقديم منتجات تجميل طبيعية حاصلة على شهادات ECOCERT و USDA وتطابق تمامًا المعايير الدولية للجودة. إضافة إلى ذلك، أسعارنا تنافسية جدًا مقارنة بالمورّدين الآخرين في السوق. كما أنّنا لا نساوم أبدًا على احترام الآجال — فنحن ندرك أن عملاءنا لا يحبّون الانتظار. Moroccan Organica هي وجهتك الشاملة لاقتناء منتجات التجميل المغربية العضوية النقية بأسعار مدروسة.",
-        image: "/images/products/bulk-argan-oil.jpg",
+        image: "/images/products/bulk-argan-oil.webp",
     },
     introFr: {
         heading: "Producteur et fabricant marocain d’huile d’argan",
@@ -39,7 +39,7 @@ export const arganOilPageData = {
         differentiatorHeading: "Ce qui nous rend uniques",
         differentiatorBody:
             "De nombreuses sociétés proposent aujourd’hui de l’huile d’argan, mais la qualité n’est pas toujours au rendez‑vous. Chez Moroccan Organica, nous nous distinguons par des produits cosmétiques naturels certifiés ECOCERT et USDA, qui respectent strictement les normes internationales de qualité. Nous offrons en plus des prix compétitifs par rapport à d’autres fournisseurs. Autre point clé : nous ne faisons jamais de compromis sur les délais — nous savons que nos clients ne peuvent pas attendre. Moroccan Organica est votre partenaire unique pour l’achat de cosmétiques bio marocains de qualité, en vrac ou prêts à la vente, à des tarifs accessibles.",
-        image: "/images/products/bulk-argan-oil.jpg",
+        image: "/images/products/bulk-argan-oil.webp",
     },
     stats: [
         { label: "Projects Done", value: 95, color: "bg-[#5cb85c]" },

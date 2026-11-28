@@ -56,7 +56,7 @@
     "trust": {
       "logistics": "Logistique mondiale",
       "certified": "Certifié USDA",
-      "moq": "MOQ 100 unités"
+      "moq": "MOQ 50 pièces"
     }
   },
   "about": {
@@ -273,6 +273,33 @@
     "title": "Suivez notre aventure",
     "description": "Les coulisses d’un sourcing durable, du champ à l’expédition",
     "cta": "SUIVRE SUR INSTAGRAM"
+  },
+  "videoSection": {
+    "badge": "Huile d'Argan Pure du Maroc",
+    "title": "Découvrez Notre Processus de Production & d'Exportation",
+    "subtitle": "De la sélection manuelle des amandons au pressage mécanique à froid, à la filtration en laboratoire et à l'expédition certifiée dans le monde entier.",
+    "features": [
+      {
+        "step": "01",
+        "title": "Amandons Triés à la Main",
+        "desc": "Sélectionnés de manière traditionnelle par des artisanes marocaines pour une pureté optimale."
+      },
+      {
+        "step": "02",
+        "title": "100% Pressée à Froid",
+        "desc": "Extraction mécanique extra-vierge sans solvants chimiques ni surchauffe."
+      },
+      {
+        "step": "03",
+        "title": "Certifiée & Conforme",
+        "desc": "Certifiée ECOCERT et USDA Organic, accompagnée des rapports d'analyse COA, SDS et MSDS."
+      },
+      {
+        "step": "04",
+        "title": "Exportation Mondiale",
+        "desc": "Expédition express par DHL, FedEx et fret cargo avec conformité douanière totale."
+      }
+    ]
   },
   "professionalCta": {
     "title": "VOUS ÊTES UN PROFESSIONNEL DU SECTEUR COSMÉTIQUE ?",

@@ -13,7 +13,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { BlogPostFull } from "@/types/blog";
 import { getValidImageUrl, getLocalizedHref } from '@/lib/utils';
 import { BlogCard } from '@/components/blog/BlogCard';
-import { articleSchema, breadcrumbSchema, renderSchemas } from '@/lib/seo/schemas';
+import { articleSchema, breadcrumbSchema, faqPageSchema, extractFaqsFromHtml, renderSchemas } from '@/lib/seo/schemas';
 import { buildAlternates } from '@/lib/seo/alternates';
 import { supabase } from '@/lib/supabase';
 
@@ -124,63 +124,90 @@ export default async function BlogPostPage({ params }: PageProps) {
     const isArabic = lang === 'ar';
     const isFrench = lang === 'fr';
     const title = isArabic ? (post.title_ar || post.title) : (isFrench ? (post.title_fr || post.title) : post.title);
+    const postExcerpt = isArabic ? (post.excerpt_ar || post.excerpt) : (isFrench ? (post.excerpt_fr || post.excerpt) : post.excerpt);
     const content = isArabic ? (post.content_ar || post.content) : (isFrench ? (post.content_fr || post.content) : post.content);
     const featuredImageUrl = getValidImageUrl(post.featured_image_url);
+    const schemaDescription = post.meta_description || postExcerpt || content || title;
+    const extractedFaqs = extractFaqsFromHtml(content);
+    const faqSchema = extractedFaqs.length > 0 ? faqPageSchema(extractedFaqs) : null;
+    const pageSchemas: object[] = [
+        articleSchema({
+            title: title,
+            description: schemaDescription,
+            image: featuredImageUrl !== '/images/placeholder.svg' ? featuredImageUrl : undefined,
+            slug: slug,
+            lang: lang,
+            publishedAt: post.published_at || post.created_at,
+            updatedAt: post.updated_at || post.created_at,
+            tags: post.tags || [],
+            category: post.category?.name,
+        }),
+        breadcrumbSchema([
+            { name: isArabic ? 'الصفحة الرئيسية' : (isFrench ? 'Accueil' : 'Home'), url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
+            { name: isArabic ? 'مقالات' : 'Blog', url: `https://www.moroccanorganica.com${getLocalizedHref('/blog', lang)}` },
+            { name: title }
+        ]),
+    ];
+    if (faqSchema) {
+        pageSchemas.push(faqSchema);
+    }
 
     return (
         <main className="min-h-screen bg-white">
             <BlogPostViewTracker postId={post.id} title={title} />
-            {/* Article + Breadcrumb Structured Data */}
+            {/* Article + Breadcrumb + FAQ Structured Data */}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: renderSchemas(
-                        articleSchema({
-                            title: title,
-                            description: content ? content.replace(/<[^>]*>/g, '').substring(0, 200) : title,
-                            image: featuredImageUrl !== '/images/placeholder.svg' ? featuredImageUrl : undefined,
-                            slug: slug,
-                            lang: lang,
-                            publishedAt: post.created_at,
-                            updatedAt: post.updated_at || post.created_at,
-                            tags: post.tags || [],
-                            category: post.category?.name,
-                        }),
-                        breadcrumbSchema([
-                            { name: isArabic ? 'الصفحة الرئيسية' : (isFrench ? 'Accueil' : 'Home'), url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
-                            { name: isArabic ? 'مقالات' : 'Blog', url: `https://www.moroccanorganica.com${getLocalizedHref('/blog', lang)}` },
-                            { name: title }
-                        ])
-                    )
+                    __html: renderSchemas(...pageSchemas)
                 }}
             />
             {/* Post Header */}
-            <div className="relative h-[70vh] min-h-[500px] w-full">
+            <div className="relative min-h-[460px] md:min-h-[540px] w-full flex items-end pt-28 md:pt-36 pb-14 md:pb-20">
                 <BlogHeaderImage
                     src={featuredImageUrl}
                     alt={title}
                     defaultImage="/images/placeholder.svg"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute inset-0 flex items-end pb-20">
+                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/30" />
+                <div className="relative z-10 w-full">
                     <div className="container mx-auto px-4">
                         <div className="max-w-4xl mx-auto text-center">
+                            <nav aria-label="Breadcrumb" className="mb-5 flex justify-center">
+                                <ol className={`inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/85 ${isArabic ? 'flex-row-reverse' : ''}`}>
+                                    <li>
+                                        <Link href={getLocalizedHref('/', lang)} className="hover:text-[#F9E28B] transition-colors">
+                                            {isArabic ? 'الصفحة الرئيسية' : (isFrench ? 'Accueil' : 'Home')}
+                                        </Link>
+                                    </li>
+                                    <li aria-hidden="true">/</li>
+                                    <li>
+                                        <Link href={getLocalizedHref('/blog', lang)} className="hover:text-[#F9E28B] transition-colors">
+                                            {isArabic ? 'مقالات' : 'Blog'}
+                                        </Link>
+                                    </li>
+                                    <li aria-hidden="true">/</li>
+                                    <li className="text-[#F9E28B] font-medium line-clamp-1 max-w-[260px] sm:max-w-md" aria-current="page">
+                                        {title}
+                                    </li>
+                                </ol>
+                            </nav>
                             <Link
                                 href={getLocalizedHref('/blog', lang)}
-                                className={`inline-flex items-center gap-2 text-white/80 hover:text-white mb-8 transition-colors bg-white/10 backdrop-blur-md px-4 py-2 rounded-full ${isArabic ? 'flex-row-reverse' : ''}`}
+                                className={`inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors bg-white/15 backdrop-blur-md px-4 py-2 rounded-full text-sm ${isArabic ? 'flex-row-reverse' : ''}`}
                             >
                                 <ArrowLeft className={`h-4 w-4 ${isArabic ? 'rotate-180' : ''}`} />
                                 {dict.backToBlog as string}
                             </Link>
-                            <h1 className="text-4xl md:text-7xl font-playfair font-bold text-white mb-8 leading-tight text-center" dir={isArabic ? 'rtl' : 'ltr'}>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-8 leading-tight text-center drop-shadow-sm" dir={isArabic ? 'rtl' : 'ltr'}>
                                 {title}
                             </h1>
                             <div className="flex justify-center mt-4">
                                 <Link
                                     href={getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang)}
-                                    className="bg-[#F9E28B] text-[#114232] font-bold py-3 px-8 rounded-xl text-lg hover:scale-105 transition-all duration-300 uppercase tracking-wide shadow-xl"
+                                    className="bg-[#F9E28B] text-[#114232] font-bold py-3 px-8 rounded-xl text-base sm:text-lg hover:scale-105 transition-all duration-300 uppercase tracking-wide shadow-xl"
                                 >
-                                    {(dict.banner as any)?.button || "Shop Now"}
+                                    {(dict.banner as any)?.button || "Explore Wholesale"}
                                 </Link>
                             </div>
                         </div>

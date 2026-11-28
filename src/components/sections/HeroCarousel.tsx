@@ -52,7 +52,7 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
     const plugin = useRef(Autoplay({ delay: 5000, stopOnInteraction: true }));
 
     return (
-        <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full h-full relative min-h-screen">
+        <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full h-full relative min-h-screen overflow-x-clip">
             <Carousel
                 plugins={[plugin.current]}
                 className="w-full h-full"
@@ -71,10 +71,11 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                                             alt={slide.heading}
                                             title={slide.heading}
                                             fill
+                                            sizes="100vw"
                                             className="object-cover"
                                             priority={index === 0}
                                         />
-                                        <div className="absolute inset-0 bg-linear-to-r from-secondary/70 via-secondary/50 to-secondary/35" />
+                                        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/60 to-black/45" />
                                     </div>
 
                                     {/* Content */}
@@ -95,7 +96,7 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                                                 const headingUpper = headingText.toUpperCase();
                                                 const highlightUpper = highlightText.toUpperCase();
                                                 const hasHighlight = highlightUpper.length > 0;
-                                                const HeadingTag = (index === 0 ? "h1" : index === 1 ? "h2" : index === 2 ? "h3" : index === 3 ? "h4" : index === 4 ? "h5" : "h6") as "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+                                                const HeadingTag = (index === 0 ? "h1" : "p") as "h1" | "p";
 
                                                 if (!hasHighlight) {
                                                     return (
@@ -112,23 +113,23 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                                                     const match = headingUpper.slice(matchIndex, matchIndex + highlightUpper.length);
                                                     const after = headingUpper.slice(matchIndex + highlightUpper.length);
                                                     return (
-                                                        <HeadingTag className="heading-display text-primary-foreground mb-6 leading-tight">
+                                                        <HeadingTag className="heading-display text-white mb-6 leading-tight drop-shadow-sm">
                                                             {before}
-                                                            <span className="text-primary">{match}</span>
+                                                            <span className="text-[#F9E28B]">{match}</span>
                                                             {after}
                                                         </HeadingTag>
                                                     );
                                                 }
 
                                                 return (
-                                                    <HeadingTag className="heading-display text-primary-foreground mb-6 leading-tight">
-                                                        {headingUpper} <span className="text-primary">{highlightUpper}</span>
+                                                    <HeadingTag className="heading-display text-white mb-6 leading-tight drop-shadow-sm">
+                                                        {headingUpper} <span className="text-[#F9E28B]">{highlightUpper}</span>
                                                     </HeadingTag>
                                                 );
                                             })()}
 
                                             {/* Subheading */}
-                                            <p className="text-lg md:text-xl text-primary-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+                                            <p className="text-lg md:text-xl text-white/95 mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-xs">
                                                 {slide.description}
                                             </p>
 

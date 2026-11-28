@@ -28,28 +28,28 @@ export const homePageData = {
                 heading: "We Can Ship Our Organic Products to the",
                 highlight: "USA",
                 description: "We are able to ship our argan oil by air cargo worldwide with a short transit time.",
-                image: "/images/slider/slide_3.webp"
+                image: "/images/slider/slide_fda-certified.webp"
             },
             {
                 badge: "Premium Quality",
                 heading: "Pure Prickly Pear Seed Oil",
                 highlight: "Wholesale Suppliers",
                 description: "High grade cosmetic Prickly pear cactus seeds oil production.",
-                image: "/images/slider/slide_4.webp"
+                image: "/images/slider/slide_ccis-marrakech-certified.webp"
             },
             {
                 badge: "Mineral Rich",
                 heading: "Moroccan Rhassoul Clay in Powder",
                 highlight: "100% Organic",
                 description: "Moroccan Rhassoul clay is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/slider/slide_5.webp"
+                image: "/images/blog/rhassoul-clay-chunks.webp"
             },
             {
                 badge: "Traditional Spa",
                 heading: "Moroccan Black Soap",
                 highlight: "Wholesale in Africa",
                 description: "Moroccan BLACK SOAP with vitamin E is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/slider/slide_6.webp"
+                image: "/images/slider/slide_morocco-organic-certified.webp"
             }
         ],
         cta: {
@@ -59,7 +59,7 @@ export const homePageData = {
         trust: {
             logistics: "Global Logistics",
             certified: "USDA Certified",
-            moq: "MOQ 100 Units"
+            moq: "MOQ 50 Pcs"
         }
     },
     about: {
@@ -69,7 +69,7 @@ export const homePageData = {
         description: `<p class="mb-4">If you are looking for a <b>trusted partner to source organic beauty and cosmetic products</b>, Organica Group is your reliable choice. We offer a comprehensive range of organic cosmetics and body care products, designed to support health and beauty needs from head to toe. Our portfolio allows brands, professionals, and individuals to find tailored organic solutions that match their specific market expectations.</p>
         <p class="mb-4">When it comes to products such as argan oil, the market often presents two extremes: high-quality products at very high prices or low-quality products at low prices. At Organica Group, we believe that true value lies in combining quality with cost efficiency. This principle is the foundation of our sourcing and production strategy.</p>
         <p>Thanks to our extensive experience in sourcing high-quality organic raw materials, we are able to deliver <b>certified organic beauty and cosmetic products</b> at competitive and sustainable prices. Our approach strengthens long-term partnerships by maintaining transparent, ethical, and reliable relationships.</p>`,
-        image: "/images/about/about-organic-manufacturing-facility.jpg",
+        image: "/images/about/about-organic-manufacturing-facility.webp",
         features: [
             "Clients satisfaction is our purpose",
             "Happy Customer",
@@ -245,55 +245,55 @@ export const homePageData = {
                 title: "Organic Argan Oil",
                 desc: "100% pure, cold-pressed organic Argan oil. Rich in Vitamin E and antioxidants for hair, skin, and nails.",
                 badge: "Best Seller",
-                image: "/images/blog/organic-argan-oil-bottle.jpg"
+                image: "/images/blog/organic-argan-oil-bottle.webp"
             },
             {
                 title: "Prickly Pear Seed Oil",
                 desc: "The world's most precious oil. Powerful anti-aging properties, tightens pores, and restores skin elasticity.",
                 badge: "Luxury",
-                image: "/images/blog/prickly-pear-seed-oil.jpg"
+                image: "/images/blog/prickly-pear-seed-oil.webp"
             },
             {
                 title: "Moroccan Black Soap",
                 desc: "Traditional Beldi soap made from macerated olives. Exfoliates, cleanses, and prepares skin for exfoliation.",
                 badge: "Traditional",
-                image: "/images/blog/moroccan-black-soap-traditional.jpg"
+                image: "/images/blog/moroccan-black-soap-traditional.webp"
             },
             {
                 title: "Pure Rose Water",
                 desc: "Distilled from Rosa Damascena. Natural toner that hydrates, soothes, and refreshes all skin types.",
                 badge: "Organic",
-                image: "/images/blog/pure-rose-water-distilled.jpg"
+                image: "/images/blog/pure-rose-water-distilled.webp"
             },
             {
                 title: "Rhassoul Clay",
                 desc: "Mineral-rich clay from the Atlas Mountains. Purifies, cleanses, and detoxifies skin and hair.",
                 badge: "Natural",
-                image: "/images/blog/rhassoul-clay-chunks.jpg"
+                image: "/images/blog/rhassoul-clay-chunks.webp"
             },
             {
                 title: "Culinary Argan Oil",
                 desc: "Toasted Argan oil with a nutty flavor. Rich in nutrients, perfect for salads, dips, and cooking.",
                 badge: "Gourmet",
-                image: "/images/blog/culinary-argan-oil-gourmet.jpg"
+                image: "/images/blog/culinary-argan-oil-gourmet.webp"
             },
             {
                 title: "Aker Fassi Powder",
                 desc: "Natural poppy and pomegranate powder. Used for lip & cheek tint and traditional skincare treatments.",
                 badge: "Authentic",
-                image: "/images/blog/aker-fassi-powder-poppy.jpg"
+                image: "/images/blog/aker-fassi-powder-poppy.webp"
             },
             {
                 title: "Nila Powder",
                 desc: "Royal blue indigo powder from the Sahara. Known for its brightening and anti-inflammatory properties.",
                 badge: "Rare",
-                image: "/images/blog/blue-nila-powder-indigo.jpg"
+                image: "/images/blog/blue-nila-powder-indigo.webp"
             },
             {
                 title: "Sidr Powder",
                 desc: "Natural Jujube leaves powder. Excellent natural shampoo alternative that strengthens and volumizes hair.",
                 badge: "Herbal",
-                image: "/images/blog/sidr-powder-jujube.jpg"
+                image: "/images/blog/sidr-powder-jujube.webp"
             }
         ]
     },
@@ -304,12 +304,12 @@ export const homePageData = {
         warehouse: {
             title: "State-of-the-Art Warehouse",
             desc: "50,000 sq ft of climate-controlled storage",
-            image: "/images/service/warehouse-logistics-storage.png"
+            image: "/images/service/warehouse-logistics-storage.webp"
         },
         bulk: {
             title: "Bulk Processing Capacity",
             desc: "500+ tons processed annually",
-            image: "/images/service/bulk-processing-facility.jpg"
+            image: "/images/service/bulk-processing-facility.webp"
         },
         stats: [
             {
@@ -330,11 +330,41 @@ export const homePageData = {
             }
         ]
     },
+    videoSection: {
+        badge: "Pure Moroccan Argan Oil",
+        title: "Watch Our Production & Export Journey",
+        subtitle: "From traditional hand-sorting of argan kernels to mechanical cold-pressing, laboratory filtration, and certified worldwide bulk delivery.",
+        videoSrcMp4: "/vedio/video.mp4",
+        videoSrcWebm: "/vedio/video.webm",
+        poster: "/vedio/video-poster.webp",
+        features: [
+            {
+                step: "01",
+                title: "Hand-Selected Kernels",
+                desc: "Sorted traditionally by Moroccan artisans for uncompromised purity."
+            },
+            {
+                step: "02",
+                title: "100% Cold-Pressed",
+                desc: "Mechanical extra-virgin extraction with zero chemicals or high heat."
+            },
+            {
+                step: "03",
+                title: "Lab Tested & Certified",
+                desc: "ECOCERT & USDA certified, supported by full COA, SDS, and MSDS documentation."
+            },
+            {
+                step: "04",
+                title: "Shipped Worldwide",
+                desc: "By DHL, FedEx & air/sea cargo with full international export compliance."
+            }
+        ]
+    },
     professionalCta: {
         title: "YOU ARE A PROFESSIONAL IN THE COSMETIC SECTOR ?",
         button: "ENTER NOW!",
         href: "/organica/argan-oil-of-morocco",
-        background: "/images/contact/bulk-ingredients.jpg"
+        background: "/images/contact/bulk-ingredients.webp"
     },
     vision: {
         title: "MOROCCAN ORGANICA VISION",

@@ -4,11 +4,14 @@ import Link from "next/link";
 import { Home, ArrowLeft } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { getLocalizedHref } from "@/lib/utils";
 
 export default function GeneralNotFound() {
     const pathname = usePathname();
-    const lang = pathname?.split('/')[1] || 'en';
+    const firstSegment = pathname?.split('/')[1];
+    const lang = firstSegment === 'ar' || firstSegment === 'fr' ? firstSegment : 'en';
     const isRTL = lang === 'ar';
+    const isFR = lang === 'fr';
 
     return (
         <main dir={isRTL ? "rtl" : "ltr"} className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-cream-dark/20">
@@ -41,34 +44,50 @@ export default function GeneralNotFound() {
                     className="space-y-6 max-w-2xl px-4"
                 >
                     <h1 className="heading-display text-emerald-950">
-                        {isRTL ? 'عفواً! الصفحة مفقودة' : 'Lost in the Atlas?'}
+                        {isRTL ? 'عفواً! الصفحة مفقودة' : isFR ? 'Page introuvable' : 'Lost in the Atlas?'}
                     </h1>
 
                     <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
                         {isRTL
                             ? 'عذراً، لم نتمكن من العثور على الصفحة التي تبحث عنها. ربما تم نقلها إلى موقع جديد أو مسحها تماماً.'
-                            : "The page you're searching for seems to have vanished into the mist. It might have been moved, renamed, or no longer exists."}
+                            : isFR
+                                ? "La page que vous recherchez semble avoir été déplacée, renommée ou n'existe plus."
+                                : "The page you're searching for seems to have vanished into the mist. It might have been moved, renamed, or no longer exists."}
                     </p>
 
                     <motion.div
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+                        className="pt-8 flex flex-wrap items-center justify-center gap-4"
                     >
                         <Link
-                            href={`/${lang}`}
+                            href={getLocalizedHref('/', lang)}
                             className="btn-accent px-10 py-4 rounded-full flex items-center gap-3 group"
                         >
                             <ArrowLeft className={`size-5 transition-transform group-hover:-translate-x-1 ${isRTL ? 'rotate-180 group-hover:translate-x-1' : ''}`} />
-                            <span className="font-semibold">{isRTL ? 'العودة للرئيسية' : 'Return Home'}</span>
+                            <span className="font-semibold">{isRTL ? 'العودة للرئيسية' : isFR ? "Retour à l'accueil" : 'Return Home'}</span>
                         </Link>
 
                         <Link
-                            href={`/${lang}/shop`}
+                            href={getLocalizedHref('/shop', lang)}
                             className="px-10 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
                         >
-                            {isRTL ? 'تصفح المتجر' : 'Visit Shop'}
+                            {isRTL ? 'تصفح المتجر' : isFR ? 'Visiter la boutique' : 'Visit Shop'}
+                        </Link>
+
+                        <Link
+                            href={getLocalizedHref('/blog', lang)}
+                            className="px-8 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
+                        >
+                            {isRTL ? 'المقالات' : 'Blog'}
+                        </Link>
+
+                        <Link
+                            href={getLocalizedHref('/contact', lang)}
+                            className="px-8 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
+                        >
+                            {isRTL ? 'اتصل بنا' : isFR ? 'Contact' : 'Contact Us'}
                         </Link>
                     </motion.div>
                 </motion.div>

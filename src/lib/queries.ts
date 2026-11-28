@@ -196,8 +196,8 @@ async function _getFeaturedProducts(lang: string) {
 export const getFeaturedProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getFeaturedProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `featured-${lang}`],
-        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
+        [CACHE_TAGS.PRODUCTS, `featured-v6-${lang}`],
+        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 60 }
     )();
 
     if (cachedResult && cachedResult.length > 0) return cachedResult;
@@ -261,8 +261,8 @@ async function _getTopSaleProducts(lang: string) {
 export const getTopSaleProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getTopSaleProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `topsale-v2-${lang}`],
-        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
+        [CACHE_TAGS.PRODUCTS, `topsale-v9-${lang}`],
+        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 60 }
     )();
 
     if (cachedResult && cachedResult.length > 0) return cachedResult;
@@ -325,8 +325,8 @@ async function _getCatalogueProducts(lang: string) {
 export const getCatalogueProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getCatalogueProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `catalogue-${lang}`],
-        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
+        [CACHE_TAGS.PRODUCTS, `catalogue-v6-${lang}`],
+        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 60 }
     )();
 
     if (cachedResult && cachedResult.length > 0) return cachedResult;

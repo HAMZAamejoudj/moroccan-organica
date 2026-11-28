@@ -199,7 +199,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
             <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
-                        src={content.hero.bgImage || "/images/about/hero-logistics.jpg"}
+                        src={content.hero.bgImage || "/images/about/hero-logistics.webp"}
                         alt="Hero background"
                         fill
                         className="object-cover object-center"
@@ -259,7 +259,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                         >
                             <div className="relative overflow-hidden rounded-t-[100px] rounded-b-2xl shadow-xl">
                                 <Image
-                                    src={content.whoWeAre.image || "/images/about/argan-oil.jpg"}
+                                    src={content.whoWeAre.image || "/images/about/argan-oil.webp"}
                                     alt="Moroccan organic products"
                                     width={600}
                                     height={500}
@@ -505,7 +505,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
             <section className="relative py-14 md:py-18 overflow-hidden">
                 <div className="absolute inset-0">
                     <Image
-                        src={content.partnership.bgImage || "/images/about/warehouse.jpg"}
+                        src={content.partnership.bgImage || "/images/about/warehouse.webp"}
                         alt="Wholesale warehouse"
                         fill
                         className="object-cover object-center"

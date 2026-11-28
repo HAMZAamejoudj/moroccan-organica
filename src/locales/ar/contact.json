@@ -13,7 +13,12 @@
         "type": "email",
         "title": "راسلنا",
         "details": "inquiry@moroccanorganica.com",
-        "subtext": "سنرد عليك خلال 24 ساعة"
+        "emails": [
+          "inquiry@moroccanorganica.com",
+          "orders@moroccanorganica.com",
+          "contact@moroccanorganica.com"
+        ],
+        "subtext": "دعم مخصص للشركات والتصدير"
       },
       {
         "type": "phone",
@@ -24,8 +29,8 @@
       {
         "type": "address",
         "title": "قم بزيارتنا",
-        "details": "أكادير، المغرب",
-        "subtext": "المنطقة الصناعية، آيت ملول"
+        "details": "مراكش 40150، المغرب",
+        "subtext": "JW8W+XC8، شارع البيروني"
       },
       {
         "type": "hours",
@@ -78,7 +83,7 @@
     "button": "إرسال رسالة أخرى"
   },
   "map": {
-    "city": "أكادير، المغرب",
-    "address": "المنطقة الصناعية، آيت ملول"
+    "city": "مراكش 40150، المغرب",
+    "address": "JW8W+XC8، شارع البيروني، مراكش 40150"
   }
 }

@@ -42,7 +42,7 @@ Organica Group Ltd
 Email: ${CONTACT.email}
 Tel: ${CONTACT.phone}
 Website: www.moroccanorganica.com
-Location: Marrakech – Factory in Agadir, Morocco
+Location: Lot 377 N°3/6 Sidi Ghanem Industrial Zone, 40110 Marrakech, Morocco
 Exporting Worldwide: EU, USA, ASIA, UK, UAE, KSA.
 
 Follow us on:
@@ -101,7 +101,7 @@ Facebook: ${CONTACT.facebook}
           <p>📧 Email: <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>
           <p>📞 Tel: <a href="tel:+212648273228">${CONTACT.phone}</a></p>
           <p>🌐 Website: <a href="${CONTACT.website}">www.moroccanorganica.com</a></p>
-          <p>📍 Location: Marrakech – Factory in Agadir, Morocco</p>
+          <p>📍 Location: Lot 377 N°3/6 Sidi Ghanem Industrial Zone, 40110 Marrakech, Morocco</p>
           <p>✈️ Exporting Worldwide: EU, USA, ASIA, UK, UAE, KSA.</p>
           <p class="social">Follow us on: <a href="${CONTACT.instagram}">Instagram</a> | <a href="${CONTACT.facebook}">Facebook</a></p>
         </div>

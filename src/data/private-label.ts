@@ -4,7 +4,7 @@ export const privateLabelData = {
         title: "Launch Your Own Moroccan Beauty Brand",
         description: "We manufacture premium, 100% organic skincare and haircare products under your private label.",
         cta: "Download Catalog & Pricing",
-        bgImage: "/images/moroccan-private-label-beauty-products.jpg"
+        bgImage: "/images/moroccan-private-label-beauty-products.webp"
     },
     stats: [
         { value: "99%", label: "Client Satisfaction" },
@@ -17,7 +17,7 @@ export const privateLabelData = {
         description1: "Moroccan organic beauty products are among the best options for standing out in the market. If you're looking for high-quality, skin- and hair-friendly products that draw their power from the Moroccan environment, our products are the ideal choice.",
         description2: "We offer you the opportunity to launch your own private label of natural Moroccan beauty products, distinguished by their effective formulas and 100% organic ingredients, making them suitable for all skin and hair types.",
         images: [
-            "/images/private-label-argan.jpg"
+            "/images/private-label-argan.webp"
         ]
     },
     performanceSnapshot: {
@@ -51,12 +51,12 @@ export const privateLabelData = {
             }
         ],
         sideImages: [
-            "/images/slider/slider.jpeg",
-            "/images/moroccan-organic-cosmetics-private-label.jpg",
-            "/images/slider/ims1.jpg",
-            "/images/slider/ims2.jpg",
-            "/images/slider/img3.jpeg",
-            "/images/slider/img4.jpeg"
+            "/images/slider/slider.webp",
+            "/images/moroccan-organic-cosmetics-private-label.webp",
+            "/images/slider/ims1.webp",
+            "/images/slider/ims2.webp",
+            "/images/slider/img3.webp",
+            "/images/slider/img4.webp"
         ]
     },
     advantages: {
@@ -69,7 +69,7 @@ export const privateLabelData = {
             "Suitable for All Skin Types, Including Sensitive Skin",
             "Customizable Packaging and Labels"
         ],
-        mainImage: "/images/moroccan-private-label-beauty-products.jpg"
+        mainImage: "/images/moroccan-private-label-beauty-products.webp"
     },
     process: {
         label: "Simple Process",
@@ -96,16 +96,16 @@ export const privateLabelData = {
         label: "Clear Terms",
         title: "Partnership Conditions",
         conditions: [
-            { category: "Tubes / Jars", moq: "100", unit: "pieces", note: "Minimum order quantity" },
+            { category: "Tubes / Jars", moq: "50", unit: "pieces", note: "Minimum order quantity" },
             { category: "Boxes", moq: "1,000", unit: "units", note: "For retail packaging" },
-            { category: "Custom Labels", moq: "100", unit: "units", note: "High-quality printing" },
+            { category: "Custom Labels", moq: "50", unit: "pieces", note: "High-quality printing" },
             { category: "Design Services", moq: "Available", unit: "", note: "Surcharge applies, or submit your own" },
             { category: "Languages", moq: "Included", unit: "", note: "English, Arabic, French & more" }
         ],
         sideImages: [
-            "/images/moroccan-private-label-beauty-products.jpg",
-            "/images/moroccan-organic-cosmetics-private-label.jpg",
-            "/images/private-label-argan.jpg"
+            "/images/moroccan-private-label-beauty-products.webp",
+            "/images/moroccan-organic-cosmetics-private-label.webp",
+            "/images/private-label-argan.webp"
         ]
     },
     compliance: {
@@ -114,7 +114,7 @@ export const privateLabelData = {
     },
     cta: {
         title: "Ready to Start?",
-        description: "Organica Group is your flexible manufacturing partner. From 100 units to thousands, we support your growth every step of the way.",
+        description: "Organica Group is your flexible manufacturing partner. From 50 pieces to thousands, we support your growth every step of the way.",
         buttonText: "Contact Our Export Team"
     }
 };

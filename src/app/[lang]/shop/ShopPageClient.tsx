@@ -106,12 +106,13 @@ export function ShopPageClient({
             <ShopHero
                 title={dict.title as string}
                 subtitle={dict.subtitle as string}
+                lang={lang}
             />
 
-            <div className="container mx-auto px-4 py-12">
-                <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+            <div className="container mx-auto px-4 py-10 md:py-12">
+                <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] items-start gap-8 lg:gap-10">
                     {/* Sidebar */}
-                    <div className="w-full lg:w-1/4 xl:w-1/5 lg:pr-4 xl:pr-6">
+                    <div className="w-full min-w-0">
                         <FilterSidebar
                             categories={categoriesForFilter}
                             selectedCategory={selectedCategory}
@@ -155,7 +156,7 @@ export function ShopPageClient({
                     </div>
 
                     {/* Content */}
-                    <div className="w-full lg:w-3/4 xl:w-4/5">
+                    <div className="w-full min-w-0">
                         {paginatedProducts.length > 0 ? (
                             <>
                                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">

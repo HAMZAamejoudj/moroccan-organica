@@ -127,7 +127,7 @@ const ProductCard = ({
         ) : (
           <p className="heading-card text-foreground font-bold mb-2">{title}</p>
         )}
-        <p className="text-body-sm text-muted-foreground line-clamp-3 grow">
+        <p className="text-sm text-muted-foreground font-sans h-[2.8em] leading-[1.4] overflow-hidden">
           {description}
         </p>
       </div>

@@ -87,13 +87,13 @@ export function AdminSidebar({ collapsed = false, onToggle, lang = 'en' }: Admin
         {!collapsed && (
           <div className="flex items-center gap-3 flex-1">
             <div className="h-12 w-auto overflow-hidden flex items-center justify-start relative">
-              <img src="/images/logo.png" alt="Logo" className="h-full w-auto object-contain" />
+              <img src="/images/logo.webp" alt="Logo" className="h-full w-auto object-contain" />
             </div>
           </div>
         )}
         {collapsed && (
           <div className="h-9 w-9 overflow-hidden flex items-center justify-center">
-            <img src="/images/logo.png" alt="Logo" className="h-full w-auto object-contain" />
+            <img src="/images/logo.webp" alt="Logo" className="h-full w-auto object-contain" />
           </div>
         )}
         {!collapsed && (

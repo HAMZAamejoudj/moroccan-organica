@@ -32,9 +32,14 @@
     },
     "contact": {
       "title": "Nous contacter",
-      "address": "Lot 377 N°3/6 sidi ghanem Zone industriel , 40110 marrakesh",
+      "address": "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Maroc",
       "phone": "+212 648-273228",
-      "email": "inquiry@moroccanorganica.com"
+      "email": "inquiry@moroccanorganica.com",
+      "emails": [
+        "inquiry@moroccanorganica.com",
+        "orders@moroccanorganica.com",
+        "contact@moroccanorganica.com"
+      ]
     },
     "links": {
       "blog": {
@@ -46,7 +51,7 @@
           },
           {
             "name": "Fournisseur marocain de confiance en ingrédients beauté",
-            "href": "/blog-details/trusted-moroccan-beauty-ingredient-supplier-2026-guide"
+            "href": "/blog-details/trusted-moroccan-beauty-ingredient-supplier-for-global-brands-2026-guide"
           },
           {
             "name": "Bienfaits de la poudre d’indigo marocain (Nila)",
@@ -83,15 +88,19 @@
           },
           {
             "name": "Contrôle qualité",
-            "href": "#"
+            "href": "/organica/quality-control"
           },
           {
             "name": "Échantillon gratuit",
-            "href": "#"
+            "href": "/organica/free-sample"
           },
           {
             "name": "FAQ",
             "href": "/faq"
+          },
+          {
+            "name": "Nous contacter",
+            "href": "/contact"
           }
         ]
       },
@@ -104,19 +113,19 @@
           },
           {
             "name": "Huile de graines de figue de barbarie bio en gros",
-            "href": "/organica/argan-oil-of-morocco"
+            "href": "/organica/organic-prickly-pear-seed-oil-wholesale"
           },
           {
             "name": "Savon noir marocain bio en gros",
-            "href": "/organica/argan-oil-of-morocco"
+            "href": "/organica/moroccan-black-soap-suppliers-wholesale-africa-benefits"
           },
           {
             "name": "Eau de rose naturelle bio pure",
-            "href": "/organica/argan-oil-of-morocco"
+            "href": "/organica/wholesale-pure-rosewater-from-morocco-organic-natural"
           },
           {
             "name": "Argile ghassoul en poudre marocaine",
-            "href": "/organica/argan-oil-of-morocco"
+            "href": "/organica/moroccan-rhassoul-clay-powder-bulk-wholesale-suppliers"
           }
         ]
       }

@@ -4,7 +4,7 @@ export const aboutPageData = {
         title: "Welcome to MoroccanOrganica",
         subtitle: "Your trusted source for premium Moroccan organic beauty products.",
         description: "Our company provides different Moroccan organic products and services, including private label solutions for our worldwide customers. We deal with international countries all over the world — in Europe, Asia, America, Australia, and Africa.",
-        bgImage: "/images/moroccan-organica-beauty-about.jpg"
+        bgImage: "/images/moroccan-organica-beauty-about.webp"
     },
     wholesale: {
         title: "WHOLESALE OF ORGANIC COSMETICS PRODUCTS",
@@ -132,6 +132,6 @@ export const aboutPageData = {
         title: "Wholesale Opportunities",
         description: "Whether you're a small business or a large retailer, we offer competitive wholesale prices and flexible shipping options to suit your needs. Join us in spreading the beauty of organic Moroccan products to the world.",
         cta: "Get in Touch",
-        bgImage: "/images/about/warehouse.jpg"
+        bgImage: "/images/about/warehouse.webp"
     }
 };

@@ -100,10 +100,10 @@ const SocialProofSection = ({ data }: SocialProofSectionProps) => {
             <div className="relative aspect-[2.5/1] sm:aspect-[3.5/1] w-full min-h-[320px] sm:min-h-[360px] transform transition-all duration-700">
               <Image
                 src={reviewImages[currentIndex]}
-                alt={`Customer review snapshot ${currentIndex + 1}`}
+                alt={`Verified Google customer review ${currentIndex + 1} for Moroccan Organica`}
                 fill
+                sizes="(max-width: 768px) 100vw, 900px"
                 className="object-contain transition-all duration-700 brightness-[1.02]"
-                priority
               />
             </div>
           </div>

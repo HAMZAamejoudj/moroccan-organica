@@ -51,7 +51,7 @@
         "trust": {
             "logistics": "Global Logistics",
             "certified": "USDA Certified",
-            "moq": "MOQ 100 Units"
+            "moq": "MOQ 50 Pcs"
         }
     },
     "about": {
@@ -268,6 +268,33 @@
         "title": "Follow Our Journey",
         "description": "Behind the scenes of sustainable sourcing, from field to shipment",
         "cta": "FOLLOW ON INSTAGRAM"
+    },
+    "videoSection": {
+        "badge": "Pure Moroccan Argan Oil",
+        "title": "Watch Our Production & Export Journey",
+        "subtitle": "From traditional hand-sorting of argan kernels to mechanical cold-pressing, laboratory filtration, and certified worldwide bulk delivery.",
+        "features": [
+            {
+                "step": "01",
+                "title": "Hand-Selected Kernels",
+                "desc": "Sorted traditionally by Moroccan artisans for uncompromised purity."
+            },
+            {
+                "step": "02",
+                "title": "100% Cold-Pressed",
+                "desc": "Mechanical extra-virgin extraction with zero chemicals or high heat."
+            },
+            {
+                "step": "03",
+                "title": "Lab Tested & Certified",
+                "desc": "ECOCERT & USDA certified, supported by full COA, SDS, and MSDS documentation."
+            },
+            {
+                "step": "04",
+                "title": "Shipped Worldwide",
+                "desc": "By DHL, FedEx & air/sea cargo with full international export compliance."
+            }
+        ]
     },
     "professionalCta": {
         "title": "YOU ARE A PROFESSIONAL IN THE COSMETIC SECTOR ?",

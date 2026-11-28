@@ -73,7 +73,7 @@ const copy = {
         price: "Price",
         certification: "Certification",
         fulfillment: "Fulfillment",
-        fulfillmentValue: "Ships within 4-9 business days",
+        fulfillmentValue: "Ships within 3-7 business days",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToShop: "Back to shop",
         viewDetails: "View Details",
@@ -94,7 +94,7 @@ const copy = {
         price: "السعر",
         certification: "الشهادات",
         fulfillment: "التجهيز والشحن",
-        fulfillmentValue: "الشحن خلال 4 - 9 أيام عمل",
+        fulfillmentValue: "الشحن خلال 3 - 7 أيام عمل",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToProducts: "الرجوع لأورغانيكا",
         viewDetails: "عرض التفاصيل",
@@ -114,7 +114,7 @@ const copy = {
         price: "Prix",
         certification: "Certifications",
         fulfillment: "Expédition",
-        fulfillmentValue: "Expédié sous 4 à 9 jours ouvrés",
+        fulfillmentValue: "Expédié sous 3 à 7 jours ouvrés",
         certificationValue: "ISO 22716 · ECOCERT · USDA Organic. COA.SDS.",
         backToProducts: "Retour à Organica",
         viewDetails: "Voir les détails",
@@ -297,10 +297,8 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
                     {/* Right Content Area */}
                     <article className="space-y-10 order-1 lg:order-2">
                         {/* Main Product Display */}
-                        <div className="space-y-2">
-                            <div className="rounded-3xl overflow-hidden shadow-2xl shadow-emerald-950/5 border border-emerald-50 bg-white">
-                                <ProductImageGallery images={galleryImages} alt={localizedName} />
-                            </div>
+                        <div className="space-y-4">
+                            <ProductImageGallery images={galleryImages} alt={localizedName} />
 
                             <div className="space-y-2">
                                 <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#606C38] leading-tight uppercase tracking-tight">

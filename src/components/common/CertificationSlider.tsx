@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 const logos = [
-    "/images/slider/1.webp",
-    "/images/slider/2.webp",
-    "/images/slider/3.webp",
-    "/images/slider/4.webp",
-    "/images/slider/5.webp",
-    "/images/slider/6.webp",
+    "/images/slider/usda-organic-certified.webp",
+    "/images/slider/ab-agriculture-biologique-certified.webp",
+    "/images/slider/fda-certified.webp",
+    "/images/slider/ccis-marrakech-certified.webp",
+    "/images/slider/eacce-morocco-certified.webp",
+    "/images/slider/morocco-organic-certified.webp",
 ];
 
 export default function CertificationSlider() {
@@ -31,12 +31,12 @@ export default function CertificationSlider() {
                                     <Image
                                         src={logoSrc}
                                         alt={
-                                            logoSrc.includes("1.webp") ? "moroccan organic USDA certified" :
-                                                logoSrc.includes("2.webp") ? "moroccan organic AB certified" :
-                                                    logoSrc.includes("3.webp") ? "moroccan organic FDA certified" :
-                                                        logoSrc.includes("4.webp") ? "moroccan organic Chamber of Commerce and Industry and Trade Marrakech certified" :
-                                                            logoSrc.includes("5.webp") ? "moroccan organic EACCE certified" :
-                                                                logoSrc.includes("6.webp") ? "moroccan organic certified" :
+                                            logoSrc.includes("usda-organic-certified.webp") ? "moroccan organic USDA certified" :
+                                                logoSrc.includes("ab-agriculture-biologique-certified.webp") ? "moroccan organic AB certified" :
+                                                    logoSrc.includes("fda-certified.webp") ? "moroccan organic FDA certified" :
+                                                        logoSrc.includes("ccis-marrakech-certified.webp") ? "moroccan organic Chamber of Commerce and Industry and Trade Marrakech certified" :
+                                                            logoSrc.includes("eacce-morocco-certified.webp") ? "moroccan organic EACCE certified" :
+                                                                logoSrc.includes("morocco-organic-certified.webp") ? "moroccan organic certified" :
                                                                     `Certification logo ${idx + 1}`
                                         }
                                         fill

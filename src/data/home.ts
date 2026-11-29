@@ -28,28 +28,28 @@ export const homePageData = {
                 heading: "We Can Ship Our Organic Products to the",
                 highlight: "USA",
                 description: "We are able to ship our argan oil by air cargo worldwide with a short transit time.",
-                image: "/images/slider/slide_fda-certified.webp"
+                image: "/images/slider/slide_3.webp"
             },
             {
                 badge: "Premium Quality",
                 heading: "Pure Prickly Pear Seed Oil",
                 highlight: "Wholesale Suppliers",
                 description: "High grade cosmetic Prickly pear cactus seeds oil production.",
-                image: "/images/slider/slide_ccis-marrakech-certified.webp"
+                image: "/images/slider/slide_4.webp"
             },
             {
                 badge: "Mineral Rich",
                 heading: "Moroccan Rhassoul Clay in Powder",
                 highlight: "100% Organic",
                 description: "Moroccan Rhassoul clay is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/blog/rhassoul-clay-chunks.webp"
+                image: "/images/slider/slide_5.webp"
             },
             {
                 badge: "Traditional Spa",
                 heading: "Moroccan Black Soap",
                 highlight: "Wholesale in Africa",
                 description: "Moroccan BLACK SOAP with vitamin E is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/slider/slide_morocco-organic-certified.webp"
+                image: "/images/slider/slide_6.webp"
             }
         ],
         cta: {

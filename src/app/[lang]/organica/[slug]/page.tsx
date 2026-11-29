@@ -290,7 +290,7 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
                     {/* Left Sidebar - Quote Form */}
                     <aside className="space-y-8 order-2 lg:order-1">
                         <div className="sticky top-24">
-                            <WholesaleQuoteForm lang={lang} productName={localizedName || ""} />
+                            <WholesaleQuoteForm lang={lang} productName={localizedName || ""} slug={slug} />
                         </div>
                     </aside>
 

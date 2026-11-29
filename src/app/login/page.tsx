@@ -19,14 +19,14 @@ export default function LoginPage() {
         setIsLoading(true)
 
         try {
-            console.log('Attempting login for:', data.email)
+            const email = (data.email || '').trim().toLowerCase()
+            const password = (data.password || '').trim()
+
             const result = await signIn('credentials', {
-                email: data.email,
-                password: data.password,
+                email,
+                password,
                 redirect: false,
             })
-
-            console.log('Login result:', result)
 
             if (result?.error) {
                 setError(lang === 'ar' ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة' : 'Invalid email or password')
@@ -34,8 +34,10 @@ export default function LoginPage() {
             }
 
             if (result?.ok) {
-                // Force a hard refresh or ensure router is ready
-                window.location.href = `/admin`
+                const searchParams = new URLSearchParams(window.location.search)
+                const from = searchParams.get('from')
+                const destination = (from && from.startsWith('/admin')) ? from : '/admin'
+                window.location.href = destination
             }
         } catch (err) {
             console.error('Login error:', err)

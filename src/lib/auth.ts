@@ -17,18 +17,22 @@ export const authOptions: NextAuthOptions = {
                     throw new Error('Invalid credentials');
                 }
 
+                const emailClean = credentials.email.trim().toLowerCase();
+                const passwordClean = credentials.password.trim();
+                const targetEmail = (emailClean === 'admin@moroccanorganica.com') ? 'admin@moroccan-organica.com' : emailClean;
+
                 const { data: user, error } = await supabaseAdmin
                     .from('User')
                     .select('*')
-                    .eq('email', credentials.email)
-                    .single();
+                    .eq('email', targetEmail)
+                    .maybeSingle();
 
                 if (error || !user || !user.password) {
                     throw new Error('Invalid credentials');
                 }
 
                 const isPasswordValid = await bcrypt.compare(
-                    credentials.password,
+                    passwordClean,
                     user.password
                 );
 

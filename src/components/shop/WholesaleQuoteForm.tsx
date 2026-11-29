@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 interface QuoteFormProps {
     lang: string;
     productName: string;
+    slug?: string;
 }
 
 const copy = {
@@ -67,7 +68,7 @@ const copy = {
     }
 } as const;
 
-export function WholesaleQuoteForm({ lang, productName }: QuoteFormProps) {
+export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [formData, setFormData] = useState({
@@ -79,6 +80,12 @@ export function WholesaleQuoteForm({ lang, productName }: QuoteFormProps) {
         destination: "",
         message: "",
     });
+
+    const isKessa =
+        Boolean(slug && slug.toLowerCase().includes('kessa')) ||
+        productName.toLowerCase().includes('kessa') ||
+        productName.toLowerCase().includes('gant') ||
+        productName.includes('كيسة');
 
     const t = (copy as any)[lang] || copy.en;
 
@@ -210,8 +217,7 @@ export function WholesaleQuoteForm({ lang, productName }: QuoteFormProps) {
                             className="block h-10 w-full truncate overflow-hidden whitespace-nowrap rounded-md border border-emerald-100/50 bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <option value={productName}>{productName}</option>
-                            <option value="Organic Virgin">Organic Virgin</option>
-                            <option value="Deodorized">Deodorized</option>
+                            {!isKessa && <option value="Organic Virgin">Organic Virgin</option>}
                         </select>
                     </div>
                     <div className="space-y-1.5">

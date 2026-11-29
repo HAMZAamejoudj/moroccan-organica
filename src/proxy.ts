@@ -10,15 +10,20 @@ export async function proxy(req: NextRequest) {
     const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin/');
 
     if (isAuthPage || isAdminPage) {
+        const isSecure = req.cookies.has('__Secure-next-auth.session-token');
         const token = await getToken({
             req,
             secret: process.env.NEXTAUTH_SECRET,
+            cookieName: isSecure ? '__Secure-next-auth.session-token' : 'next-auth.session-token',
         });
         const isAuth = !!token;
 
         if (isAuthPage) {
             if (isAuth) {
-                return NextResponse.redirect(new URL('/admin', req.url));
+                const searchParams = req.nextUrl.searchParams;
+                const from = searchParams.get('from');
+                const destination = (from && from.startsWith('/admin')) ? from : '/admin';
+                return NextResponse.redirect(new URL(destination, req.url));
             }
             return NextResponse.next();
         }

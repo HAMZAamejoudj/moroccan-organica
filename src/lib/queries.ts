@@ -261,7 +261,7 @@ async function _getTopSaleProducts(lang: string) {
 export const getTopSaleProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getTopSaleProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `topsale-v9-${lang}`],
+        [CACHE_TAGS.PRODUCTS, `topsale-v18-${lang}`],
         { tags: [CACHE_TAGS.PRODUCTS], revalidate: 60 }
     )();
 

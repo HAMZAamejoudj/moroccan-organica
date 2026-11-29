@@ -309,7 +309,7 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                                     className="w-full h-auto object-contain scale-110 sm:scale-125"
                                 />
                                 <Image
-                                    src="/images/footer/62a382de6209494ec2b1708morocco-organic-certified.webp"
+                                    src="/images/footer/stripe-secure-payment.webp"
                                     alt="stripe"
                                     title="Secure Payment Methods - Stripe"
                                     width={640}

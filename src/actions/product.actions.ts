@@ -237,8 +237,8 @@ export async function getProductBySlug(slug: string, lang: LanguageCode = 'en'):
 
   const cachedResult = await unstable_cache(
     getFromDb,
-    ['product-by-slug', slug, lang],
-    { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${slug}`], revalidate: 2592000 }
+    ['product-by-slug-v6', slug, lang],
+    { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${slug}`], revalidate: 60 }
   )();
 
   // If cache returned null, fallback to DB directly to ensure we don't serve a stale "not found"

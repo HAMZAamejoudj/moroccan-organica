@@ -222,7 +222,7 @@ async function _getTopSaleProducts(lang: string) {
             .eq('placement', 'topsale')
             .eq('isAvailable', true)
             .order('createdAt', { ascending: false })
-            .limit(24);
+            .limit(100);
 
         if (error || !products) return [];
 
@@ -236,6 +236,8 @@ async function _getTopSaleProducts(lang: string) {
 
             return {
                 id: p.id,
+                categoryId: p.categoryId,
+                categorySlug: catTrans.slug || '',
                 title: trans.name || "Untitled Product",
                 description: trans.description || "",
                 badge: "Top Seller",
@@ -261,12 +263,96 @@ async function _getTopSaleProducts(lang: string) {
 export const getTopSaleProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getTopSaleProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `topsale-v19-${lang}`],
+        [CACHE_TAGS.PRODUCTS, `topsale-v23-${lang}`],
         { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
     )();
 
     if (cachedResult && cachedResult.length > 0) return cachedResult;
     return await _getTopSaleProducts(lang);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// WHOLESALE PRODUCTS (products page & navbar mega menu)
+// ─────────────────────────────────────────────────────────────────────────────
+
+const WHOLESALE_CATEGORY_IDS = [
+    'cat_natural_oils',
+    'cat_face_serums',
+    'cat_creams',
+    'cat_body_scrubs',
+    'cat_face_masks',
+    'cat_hydrolats'
+];
+
+async function _getWholesaleProducts(lang: string) {
+    try {
+        const { data: products, error } = await supabase
+            .from('Product')
+            .select(`
+                id,
+                categoryId,
+                basePrice,
+                placement,
+                isAvailable,
+                createdAt,
+                category:Category(id, image, translations:CategoryTranslation(language, name, slug)),
+                translations:ProductTranslation(language, name, slug, description),
+                images:ProductImage(url, isPrimary),
+                variants:ProductVariant(price, sizeName)
+            `)
+            .neq('placement', 'shop')
+            .or(`placement.eq.topsale,categoryId.in.(${WHOLESALE_CATEGORY_IDS.join(',')})`)
+            .eq('isAvailable', true)
+            .order('createdAt', { ascending: false })
+            .limit(100);
+
+        if (error || !products) return [];
+
+        return products.map((p: any) => {
+            const trans = p.translations?.find((t: any) => t.language === lang) || p.translations?.[0] || {};
+            const transEn = p.translations?.find((t: any) => t.language === 'en') || p.translations?.[0] || {};
+            const transAr = p.translations?.find((t: any) => t.language === 'ar') || p.translations?.[0] || {};
+            const catTrans = p.category?.translations?.find((t: any) => t.language === lang) || p.category?.translations?.[0] || {};
+            const image = getValidImageUrl(p.images?.[0]?.url || p.category?.image);
+            const variant = p.variants?.[0];
+
+            return {
+                id: p.id,
+                categoryId: p.categoryId,
+                categorySlug: catTrans.slug || '',
+                title: trans.name || "Untitled Product",
+                description: trans.description || "",
+                badge: p.placement === 'topsale' ? "Top Seller" : (catTrans.name || "Wholesale"),
+                image: image,
+                slug: trans.slug || transEn.slug || p.id,
+                category: catTrans.name || "Category",
+                price: variant ? Number(variant.price) : Number(p.basePrice),
+                volume: variant ? variant.sizeName : "Standard",
+                name: trans.name || transEn.name || "Product",
+                nameAr: transAr.name || trans.name || "Product",
+                descriptionEn: transEn.description || "",
+                descriptionAr: transAr.description || "",
+                gallery: [image],
+                notes: [],
+                basePath: 'organica',
+                placement: p.placement || 'organica',
+            };
+        });
+    } catch (error) {
+        console.error("Error fetching wholesale products:", error);
+        return [];
+    }
+}
+
+export const getWholesaleProducts = async (lang: string) => {
+    const cachedResult = await unstable_cache(
+        () => _getWholesaleProducts(lang),
+        [CACHE_TAGS.PRODUCTS, `wholesale-v4-${lang}`],
+        { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
+    )();
+
+    if (cachedResult && cachedResult.length > 0) return cachedResult;
+    return await _getWholesaleProducts(lang);
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

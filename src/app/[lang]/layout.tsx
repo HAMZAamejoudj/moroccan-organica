@@ -4,7 +4,7 @@ import { Inter, Playfair_Display, Cairo } from "next/font/google";
 import { Providers } from "@/app/providers";
 import { getDictionary } from '@/lib/dictionaries';
 import { LayoutContent } from "@/components/common/LayoutContent";
-import { getTopSaleProducts, getGlobalSeoSettings } from "@/lib/queries";
+import { getWholesaleProducts, getGlobalSeoSettings } from "@/lib/queries";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
@@ -96,7 +96,7 @@ export default async function RootLayout({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang, 'common') as any;
-  const topProducts = await getTopSaleProducts(lang);
+  const topProducts = await getWholesaleProducts(lang);
 
   return (
     <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>

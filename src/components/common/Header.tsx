@@ -1,12 +1,21 @@
 "use client";
 
-import { Menu, X, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+    Menu,
+    X,
+    ChevronDown,
+    ChevronRight,
+    ChevronLeft,
+    ArrowRight,
+    ArrowLeft
+} from "lucide-react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { benefitsData } from "@/data/benefits";
 import { getLocalizedHref } from "@/lib/utils";
+import { groupProductsForNavbar } from "@/data/categories";
 
 const LanguageSwitcher = dynamic(() => import("./LanguageSwitcher"), {
     ssr: false,
@@ -16,13 +25,12 @@ const CartDrawer = dynamic(() => import("@/components/shop/CartDrawer"), {
     ssr: false,
 });
 
-
 type Dict = Record<string, unknown>;
 
 interface HeaderProps {
     dict: Dict;
     lang: string;
-    topProducts?: { title: string; slug: string }[];
+    topProducts?: any[];
 }
 
 const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
@@ -30,6 +38,8 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
+    const [activeCategory, setActiveCategory] = useState<string>('cat_natural_oils');
+    const [openMobileCategory, setOpenMobileCategory] = useState<string | null>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -42,7 +52,6 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
 
     const isRTL = lang === 'ar';
     const t = (key: string): string => {
-        // Simple property accessor for nested keys like 'nav.home'
         const keys = key.split('.');
         let value: unknown = dict;
         for (const k of keys) {
@@ -51,14 +60,12 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
         return typeof value === 'string' ? value : key;
     };
 
-    const productDropdownItems = topProducts.length > 0
-        ? topProducts.map(p => ({ name: p.title, href: getLocalizedHref(`/organica/${p.slug}`, lang) }))
-        : [
-            { name: t('products.essentialOils'), href: getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang) },
-            { name: t('products.vegetableOils'), href: getLocalizedHref('/organica/argan-oil-of-morocco', lang) },
-            { name: t('products.driedPlants'), href: getLocalizedHref('/organica/organic-prickly-pear-seed-oil-wholesale', lang) },
-            { name: t('products.wellness'), href: getLocalizedHref('/organica/wholesale-pure-rosewater-from-morocco-organic-natural', lang) },
-        ];
+    // Group top products into the 5 Main Categories
+    const categorizedMenu = useMemo(() => {
+        return groupProductsForNavbar(topProducts, lang);
+    }, [topProducts, lang]);
+
+    const activeGroup = categorizedMenu.find(c => c.id === activeCategory) || categorizedMenu[0];
 
     const benefitsDropdownItems = [
         ...benefitsData.map(benefit => {
@@ -77,11 +84,18 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
 
     const navLinks = [
         { name: t('nav.home'), href: getLocalizedHref('/', lang), isRoute: true, title: "Home page" },
-        { name: t('nav.products'), href: getLocalizedHref('/wholesale-of-moroccan-skincare', lang), isRoute: true, hasDropdown: true, dropdownItems: productDropdownItems, title: "Products" },
+        {
+            name: t('nav.products'),
+            href: getLocalizedHref('/wholesale-of-moroccan-skincare', lang),
+            isRoute: true,
+            hasDropdown: true,
+            isMegaMenu: true,
+            title: "Products"
+        },
         { name: t('nav.about'), href: getLocalizedHref('/organica/about-organica-group-sarl', lang), isRoute: true, title: t('nav.aboutTitle') || "About our company" },
         { name: t('nav.blog'), href: getLocalizedHref('/blog', lang), isRoute: true, title: "Blog" },
         { name: t('nav.privateLabel'), href: getLocalizedHref('/organica/argan-oil-private-label-manufacturer', lang), isRoute: true, title: "Private label" },
-        { name: t('nav.benefits'), href: getLocalizedHref('/organica/Benefits-Using-Natural-Beauty-Products', lang), isRoute: true, hasDropdown: true, dropdownItems: benefitsDropdownItems, title: "Benefits" },
+        { name: t('nav.benefits'), href: getLocalizedHref('/organica/Benefits-Using-Natural-Beauty-Products', lang), isRoute: true, hasDropdown: true, isMegaMenu: false, dropdownItems: benefitsDropdownItems, title: "Benefits" },
         { name: t('nav.shop'), href: getLocalizedHref('/shop', lang), isRoute: true, title: "Shop" },
         { name: t('nav.contact'), href: getLocalizedHref('/contact', lang), isRoute: true, title: "Get in touch" },
     ];
@@ -109,7 +123,6 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
             )
         },
     ];
-
 
     return (
         <header
@@ -142,36 +155,132 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                 onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.name)}
                                 onMouseLeave={() => setOpenDropdown(null)}
                             >
-                                {link.isRoute ? (
-                                    <Link
-                                        href={link.href}
-                                        title={link.title}
-                                        className={`flex items-center gap-1 text-sm 2xl:text-base font-semibold text-white uppercase tracking-wider hover:text-primary transition-colors duration-200 cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}
+                                <Link
+                                    href={link.href}
+                                    title={link.title}
+                                    className={`flex items-center gap-1 text-sm 2xl:text-base font-semibold text-white uppercase tracking-wider hover:text-primary transition-colors duration-200 cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}
+                                >
+                                    {link.name}
+                                    {link.hasDropdown && (
+                                        <ChevronDown
+                                            className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
+                                        />
+                                    )}
+                                </Link>
+
+                                {/* PRODUCTS MEGA MENU DROPDOWN */}
+                                {link.hasDropdown && link.isMegaMenu && openDropdown === link.name && (
+                                    <div
+                                        className={`absolute top-full pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-200 ${
+                                            isRTL
+                                                ? 'right-0 xl:-right-44 2xl:-right-52'
+                                                : 'left-0 xl:-left-44 2xl:-left-52'
+                                        }`}
                                     >
-                                        {link.name}
-                                        {link.hasDropdown && (
-                                            <ChevronDown
-                                                className={`w-3 h-3 opacity-70 transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
-                                            />
-                                        )}
-                                    </Link>
-                                ) : (
-                                    <a
-                                        href={link.href}
-                                        title={link.title}
-                                        className={`flex items-center gap-1 text-xs 2xl:text-sm font-semibold text-white uppercase tracking-wider hover:text-primary transition-colors duration-200 cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}
-                                    >
-                                        {link.name}
-                                        {link.hasDropdown && (
-                                            <ChevronDown
-                                                className={`w-3 h-3 opacity-70 transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
-                                            />
-                                        )}
-                                    </a>
+                                        <div className="bg-secondary/98 backdrop-blur-md border border-border/20 rounded-2xl shadow-2xl overflow-hidden w-[900px] xl:w-[980px] 2xl:w-[1060px] max-w-[calc(100vw-48px)]">
+                                            <div className={`flex ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                                {/* Left Column: Categories List */}
+                                                <div className="w-80 2xl:w-88 flex-shrink-0 bg-black/40 border-r border-border/10 p-4 space-y-1.5">
+                                                    <div className={`px-3 py-2 text-xs font-bold uppercase tracking-wider text-muted-foreground ${isRTL ? 'text-right' : 'text-left'}`}>
+                                                        {lang === 'ar' ? 'الفئات الرئيسية' : lang === 'fr' ? 'Catégories Principales' : 'Main Categories'}
+                                                    </div>
+
+                                                    {categorizedMenu.map((cat) => {
+                                                        const isSelected = activeCategory === cat.id;
+                                                        return (
+                                                            <div
+                                                                key={cat.id}
+                                                                onMouseEnter={() => setActiveCategory(cat.id)}
+                                                                className={`group flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-all duration-150 ${isSelected
+                                                                    ? 'bg-primary/20 text-white font-semibold shadow-sm border border-primary/40'
+                                                                    : 'text-gray-300 hover:text-white hover:bg-white/5 border border-transparent'
+                                                                    } ${isRTL ? 'flex-row-reverse text-right' : 'text-left'}`}
+                                                            >
+                                                                <span className="text-sm 2xl:text-base font-semibold leading-tight">
+                                                                    {cat.name}
+                                                                </span>
+
+                                                                {isRTL ? (
+                                                                    <ChevronLeft className={`w-4 h-4 transition-transform ${isSelected ? 'text-primary transform -translate-x-0.5' : 'text-gray-500 opacity-60'}`} />
+                                                                ) : (
+                                                                    <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-primary transform translate-x-0.5' : 'text-gray-500 opacity-60'}`} />
+                                                                )}
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+
+                                                {/* Right Column: Products of Active Category */}
+                                                <div className="flex-1 p-6 2xl:p-7 overflow-y-auto max-h-[520px] 2xl:max-h-[580px] bg-secondary/30 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
+                                                    {/* Active Category Header */}
+                                                    <div className={`flex items-center justify-between pb-3.5 mb-4 border-b border-border/10 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                                        <div className={isRTL ? 'text-right' : 'text-left'}>
+                                                            <h4 className="text-base 2xl:text-lg font-bold text-white tracking-wide">
+                                                                {activeGroup?.name}
+                                                            </h4>
+                                                        </div>
+                                                        <Link
+                                                            href={getLocalizedHref(`/wholesale-of-moroccan-skincare?category=${activeGroup?.slug}`, lang)}
+                                                            onClick={() => setOpenDropdown(null)}
+                                                            className={`text-xs 2xl:text-sm font-semibold text-primary hover:text-primary/80 transition-colors flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                                        >
+                                                            <span>{lang === 'ar' ? 'عرض في الكتالوج' : lang === 'fr' ? 'Voir dans le catalogue' : 'View in catalog'}</span>
+                                                            {isRTL ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                                                        </Link>
+                                                    </div>
+
+                                                    {/* Products Grid directly (Clean & Simple) */}
+                                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 2xl:gap-3.5">
+                                                        {activeGroup?.allProducts.map((prod) => (
+                                                            <Link
+                                                                key={prod.slug}
+                                                                href={getLocalizedHref(prod.href, lang)}
+                                                                onClick={() => setOpenDropdown(null)}
+                                                                className={`group flex items-center gap-3 p-2.5 2xl:p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] border border-white/5 hover:border-primary/40 transition-all duration-150 ${isRTL ? 'text-right' : 'text-left'}`}
+                                                            >
+                                                                {prod.image ? (
+                                                                    <div className="relative w-14 h-14 2xl:w-16 2xl:h-16 rounded-lg overflow-hidden bg-black/40 flex-shrink-0 border border-border/20 shadow-sm">
+                                                                        <Image
+                                                                            src={prod.image}
+                                                                            alt={prod.name}
+                                                                            fill
+                                                                            sizes="64px"
+                                                                            className="object-cover group-hover:scale-105 transition-transform duration-200"
+                                                                        />
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="w-14 h-14 2xl:w-16 2xl:h-16 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary font-bold text-xs">
+                                                                        MO
+                                                                    </div>
+                                                                )}
+                                                                <span className="text-xs 2xl:text-sm font-semibold text-gray-100 group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                                                                    {prod.name}
+                                                                </span>
+                                                            </Link>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {/* Bottom Bar */}
+                                            <div className={`px-6 py-3.5 bg-black/60 border-t border-border/10 flex items-center justify-between text-xs 2xl:text-sm text-muted-foreground ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                                <span>
+                                                    {lang === 'ar' ? 'مستحضرات تجميل مغربية عضوية 100% معتمدة بالجملة' : lang === 'fr' ? 'Cosmétiques marocains 100% bio et certifiés pour la vente en gros' : '100% Certified organic Moroccan cosmetics available for wholesale & bulk'}
+                                                </span>
+                                                <Link
+                                                    href={getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}
+                                                    onClick={() => setOpenDropdown(null)}
+                                                    className="font-bold text-primary hover:underline flex items-center gap-1"
+                                                >
+                                                    <span>{lang === 'ar' ? 'عرض الكتالوج الكامل ←' : lang === 'fr' ? 'Catalogue complet de gros →' : 'Explore Full Wholesale Range →'}</span>
+                                                </Link>
+                                            </div>
+                                        </div>
+                                    </div>
                                 )}
 
-                                {/* Dropdown Menu */}
-                                {link.hasDropdown && openDropdown === link.name && (
+                                {/* STANDARD DROPDOWN (Benefits, etc.) */}
+                                {link.hasDropdown && !link.isMegaMenu && openDropdown === link.name && (
                                     <div
                                         className={`absolute top-full pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-200 ${isRTL ? 'right-0' : 'left-0'}`}
                                     >
@@ -246,27 +355,87 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                 />
                                             </button>
 
-                                            {/* Mobile Dropdown Items */}
-                                            <div
-                                                className={`transition-all duration-300 ease-in-out ${openMobileDropdown === link.name ? 'max-h-[300px] overflow-y-auto opacity-100' : 'max-h-0 overflow-hidden opacity-0'
-                                                    }`}
-                                            >
-                                                <div className={`flex flex-col gap-1 py-2 ${isRTL ? 'pr-4' : 'pl-4'}`}>
-                                                    {link.dropdownItems?.map((item) => (
-                                                        <Link
-                                                            key={`${item.href}-${item.name}`}
-                                                            href={item.href}
-                                                            className={`text-sm text-gray-400 hover:text-primary transition-colors duration-150 py-1.5 cursor-pointer ${isRTL ? 'text-right' : 'text-left'}`}
-                                                            onClick={() => setIsMenuOpen(false)}
-                                                        >
-                                                            {item.name}
-                                                        </Link>
-                                                    ))}
+                                            {/* Mobile Mega Dropdown for Products */}
+                                            {link.isMegaMenu && (
+                                                <div
+                                                    className={`transition-all duration-300 ease-in-out ${openMobileDropdown === link.name ? 'max-h-[600px] overflow-y-auto opacity-100' : 'max-h-0 overflow-hidden opacity-0'
+                                                        }`}
+                                                >
+                                                    <div className={`space-y-1.5 py-2 ${isRTL ? 'pr-3' : 'pl-3'}`}>
+                                                        {categorizedMenu.map((group) => {
+                                                            const isCatOpen = openMobileCategory === group.id;
+                                                            return (
+                                                                <div key={group.id} className="border-b border-border/10 last:border-b-0 py-1">
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => setOpenMobileCategory(isCatOpen ? null : group.id)}
+                                                                        className={`w-full flex items-center justify-between py-2 text-xs font-semibold text-gray-200 hover:text-primary transition-colors ${isRTL ? 'flex-row-reverse text-right' : 'text-left'}`}
+                                                                    >
+                                                                        <span className="text-xs font-semibold">
+                                                                            {group.name}
+                                                                        </span>
+                                                                        <ChevronDown className={`w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${isCatOpen ? 'rotate-180 text-primary' : ''}`} />
+                                                                    </button>
 
+                                                                    {isCatOpen && (
+                                                                        <div className={`space-y-1.5 py-2 ${isRTL ? 'pr-3' : 'pl-3'}`}>
+                                                                            {group.allProducts.map((prod) => (
+                                                                                <Link
+                                                                                    key={prod.slug}
+                                                                                    href={getLocalizedHref(prod.href, lang)}
+                                                                                    onClick={() => setIsMenuOpen(false)}
+                                                                                    className={`block py-1 text-xs text-gray-300 hover:text-primary transition-colors ${isRTL ? 'text-right' : 'text-left'}`}
+                                                                                >
+                                                                                    {prod.name}
+                                                                                </Link>
+                                                                            ))}
+                                                                            <Link
+                                                                                href={getLocalizedHref(`/wholesale-of-moroccan-skincare?category=${group.slug}`, lang)}
+                                                                                onClick={() => setIsMenuOpen(false)}
+                                                                                className={`inline-flex items-center gap-1 text-[11px] font-semibold text-primary underline pt-1 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                                                            >
+                                                                                <span>{lang === 'ar' ? 'عرض كل منتجات الفئة' : lang === 'fr' ? 'Voir tous les produits de cette catégorie' : 'View all category products'}</span>
+                                                                                {isRTL ? <ChevronLeft className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
+                                                                            </Link>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            );
+                                                        })}
+
+                                                        <Link
+                                                            href={getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}
+                                                            onClick={() => setIsMenuOpen(false)}
+                                                            className="block text-center mt-3 py-2 px-3 rounded-md bg-primary/20 text-primary text-xs font-bold hover:bg-primary/30 transition-colors"
+                                                        >
+                                                            {lang === 'ar' ? 'تصفح دليل منتجات الجملة بالكامل' : lang === 'fr' ? 'Explorer tout le catalogue de gros' : 'Explore Full Wholesale Catalog'}
+                                                        </Link>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            )}
+
+                                            {/* Mobile Standard Dropdown (Benefits) */}
+                                            {!link.isMegaMenu && (
+                                                <div
+                                                    className={`transition-all duration-300 ease-in-out ${openMobileDropdown === link.name ? 'max-h-[300px] overflow-y-auto opacity-100' : 'max-h-0 overflow-hidden opacity-0'
+                                                        }`}
+                                                >
+                                                    <div className={`flex flex-col gap-1 py-2 ${isRTL ? 'pr-4' : 'pl-4'}`}>
+                                                        {link.dropdownItems?.map((item) => (
+                                                            <Link
+                                                                key={`${item.href}-${item.name}`}
+                                                                href={item.href}
+                                                                className={`text-sm text-gray-400 hover:text-primary transition-colors duration-150 py-1.5 cursor-pointer ${isRTL ? 'text-right' : 'text-left'}`}
+                                                                onClick={() => setIsMenuOpen(false)}
+                                                            >
+                                                                {item.name}
+                                                            </Link>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
                                         </div>
-                                    ) : link.isRoute ? (
+                                    ) : (
                                         <Link
                                             href={link.href}
                                             title={link.title}
@@ -275,15 +444,6 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                         >
                                             {link.name}
                                         </Link>
-                                    ) : (
-                                        <a
-                                            href={link.href}
-                                            title={link.title}
-                                            className={`flex items-center gap-1 text-sm font-medium text-white uppercase tracking-wide hover:text-primary transition-colors duration-200 py-2 cursor-pointer ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
-                                            onClick={() => setIsMenuOpen(false)}
-                                        >
-                                            {link.name}
-                                        </a>
                                     )}
                                 </div>
                             ))}

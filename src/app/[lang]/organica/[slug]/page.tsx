@@ -14,9 +14,8 @@ import InnerHero from "@/components/common/InnerHero";
 import { HtmlContent } from "@/components/common/HtmlContent";
 import { getLocalizedHref } from "@/lib/utils";
 import { buildAlternates, buildLocalizedAlternates } from "@/lib/seo/alternates";
-import { breadcrumbSchema, webPageSchema, renderSchemas } from "@/lib/seo/schemas";
+import { breadcrumbSchema, webPageSchema, renderSchemas, extractFaqsFromHtml, faqPageSchema } from "@/lib/seo/schemas";
 import { supabase } from "@/lib/supabase";
-import Script from "next/script";
 
 export const revalidate = 2592000; // 30 days ISR (on-demand revalidation handles edits)
 export const dynamicParams = true;
@@ -212,7 +211,7 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
         notFound();
     }
 
-    // Redirect logic for different placements
+    // Redirect retail shop items to /shop/[slug]; all wholesale products have non-shop placement
     if (product.placement === 'shop') {
         redirect(getLocalizedHref(`/shop/${slug}`, lang));
     }
@@ -250,27 +249,35 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
     const pageUrl = `https://www.moroccanorganica.com${getLocalizedHref(`/organica/${slug}`, lang)}`;
     const homeLabel = lang === 'ar' ? 'الرئيسية' : lang === 'fr' ? 'Accueil' : 'Home';
     const productsLabel = lang === 'ar' ? 'المنتجات' : lang === 'fr' ? 'Produits' : 'Products';
+    const faqItems = extractFaqsFromHtml(localizedDetails);
+    const faqSchemaObj = faqItems.length > 0 ? faqPageSchema(faqItems) : null;
+    const schemasToRender: object[] = [
+        breadcrumbSchema([
+            { name: homeLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
+            { name: productsLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}` },
+            { name: localizedName || "", url: pageUrl },
+        ]),
+        {
+            ...webPageSchema(
+                product.metaTitle || localizedH1 || localizedName || "",
+                product.metaDesc || localizedDescription || "",
+                pageUrl,
+                "ItemPage"
+            ),
+            inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
+            ...(product.keywords ? { keywords: product.keywords } : {}),
+            ...(product.image ? { primaryImageOfPage: { "@type": "ImageObject", url: product.image.startsWith('http') ? product.image : `https://www.moroccanorganica.com${product.image}` } } : {}),
+        },
+        ...(faqSchemaObj ? [faqSchemaObj] : []),
+    ];
 
     return (
         <main dir={isRTL ? "rtl" : "ltr"} className="pb-12 md:pb-20 bg-[#fefcf8]">
-            <Script
+            <script
                 id={`organica-product-schema-${product.id}`}
-                strategy="afterInteractive"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: renderSchemas(
-                        breadcrumbSchema([
-                            { name: homeLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
-                            { name: productsLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}` },
-                            { name: localizedName || "", url: pageUrl },
-                        ]),
-                        webPageSchema(
-                            product.metaTitle || localizedH1 || localizedName || "",
-                            product.metaDesc || localizedDescription || "",
-                            pageUrl,
-                            "ItemPage"
-                        )
-                    )
+                    __html: renderSchemas(...schemasToRender)
                 }}
             />
             <InnerHero

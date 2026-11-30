@@ -143,7 +143,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <PrivateLabelSection data={privateLabelData} />
       <TrustedSupplierSection data={categoriesData} />
-      <ProductsSection data={productsData} />
+      <ProductsSection data={productsData} showCategories={false} layout="none" />
       <PressFeatureSection data={pressFeatureData} />
       <SocialProofSection data={socialProofData} />
       <TrustSection data={trustData} />

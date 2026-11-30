@@ -214,7 +214,7 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
                             name="type"
                             value={formData.type}
                             onChange={handleChange}
-                            className="block h-10 w-full truncate overflow-hidden whitespace-nowrap rounded-md border border-emerald-100/50 bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                            className="block h-10 w-full truncate rounded-md border border-emerald-100/50 bg-background px-3 py-2 text-xs sm:text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <option value={productName}>{productName}</option>
                             {!isKessa && <option value="Organic Virgin">Organic Virgin</option>}

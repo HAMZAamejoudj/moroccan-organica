@@ -62,6 +62,7 @@ export interface ShopProductDB {
     fr: string;
     ar: string;
   };
+  categoryId?: string;
   category: string;
   categorySlug: string;
   categoryColor?: string;

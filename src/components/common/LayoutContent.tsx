@@ -10,7 +10,7 @@ interface LayoutContentProps {
   children: React.ReactNode;
   dict: Record<string, unknown>;
   lang: string;
-  topProducts?: { title: string; slug: string }[];
+  topProducts?: any[];
 }
 
 export function LayoutContent({ children, dict, lang, topProducts = [] }: LayoutContentProps) {

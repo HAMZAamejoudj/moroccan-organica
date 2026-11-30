@@ -92,6 +92,7 @@ export function HtmlContent({ html, className, dir }: HtmlContentProps) {
             ref={containerRef}
             className={className}
             dir={dir}
+            suppressHydrationWarning
             dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
         />
     );

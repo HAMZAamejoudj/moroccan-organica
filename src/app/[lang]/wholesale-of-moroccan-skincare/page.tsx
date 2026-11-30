@@ -1,5 +1,5 @@
 import { getDictionary } from "@/lib/dictionaries";
-import { getGlobalSeoSettings, getTopSaleProducts } from "@/lib/queries";
+import { getGlobalSeoSettings, getWholesaleProducts } from "@/lib/queries";
 import { Metadata } from "next";
 import InnerHero from "@/components/common/InnerHero";
 import ProductsSection from "@/components/sections/ProductsSection";
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function WholesaleSkincarePage({ params }: { params: Promise<{ lang: string }> }) {
     const { lang } = await params;
     const dict = await getDictionary(lang, 'home') as any;
-    const topSaleProducts = await getTopSaleProducts(lang);
+    const wholesaleProducts = await getWholesaleProducts(lang);
 
     const heroTitle = lang === 'ar' ? "تجارة الجملة لمستحضرات التجميل المغربية" :
         lang === 'fr' ? "Vente en gros de cosmétiques marocains" :
@@ -54,7 +54,7 @@ export default async function WholesaleSkincarePage({ params }: { params: Promis
         title: sectionTitle,
         highlight: "",
         description: "",
-        items: topSaleProducts.length > 0 ? topSaleProducts : homePageData.productsSection.items.map((item, i) => ({
+        items: wholesaleProducts.length > 0 ? wholesaleProducts : homePageData.productsSection.items.map((item, i) => ({
             ...item,
             ...dict.productsSection.items?.[i] || {}
         }))
@@ -72,7 +72,7 @@ export default async function WholesaleSkincarePage({ params }: { params: Promis
                 ]}
             />
 
-            <ProductsSection data={productsData} />
+            <ProductsSection data={productsData} showCategories={true} layout="sidebar" />
         </main>
     );
 }

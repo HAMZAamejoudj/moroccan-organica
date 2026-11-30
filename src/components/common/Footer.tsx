@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin, MessageCircle, type LucideProps } from "lucide-react";
+import { Mail, MapPin, MessageCircle, ChevronDown, ChevronUp, type LucideProps } from "lucide-react";
 import { getLocalizedHref } from "@/lib/utils";
 
 type LinkItem = { href: string; name: string };
@@ -92,12 +93,39 @@ const XIcon = (props: LucideProps) => (
     </svg>
 );
 
+const footerLabels: Record<string, { showMore: (count: number) => string; showLess: string; viewAll: string }> = {
+    en: {
+        showMore: (count) => `+ Show more (${count})`,
+        showLess: "- Show less",
+        viewAll: "View all wholesale products →",
+    },
+    fr: {
+        showMore: (count) => `+ Afficher plus (${count})`,
+        showLess: "- Afficher moins",
+        viewAll: "Voir tous les produits en gros →",
+    },
+    ar: {
+        showMore: (count) => `+ عرض المزيد (${count})`,
+        showLess: "- عرض أقل",
+        viewAll: "عرض جميع منتجات الجملة ←",
+    },
+};
+
 const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { footer?: FooterContent }, lang: string, topProducts?: { title: string; slug: string }[] }) => {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const INITIAL_COUNT = 7;
+
     const content = (dict as { footer?: FooterContent }).footer ?? (dict as FooterContent);
 
     const productLinks = topProducts.length > 0
         ? topProducts.map(p => ({ name: p.title, href: `/organica/${p.slug}` }))
         : content.links.products.items;
+
+    const filteredProducts = productLinks.filter((item: LinkItem) => item.href && item.href !== '#');
+    const hasMoreProducts = filteredProducts.length > INITIAL_COUNT;
+    const remainingCount = filteredProducts.length - INITIAL_COUNT;
+    const displayedProducts = isExpanded ? filteredProducts : filteredProducts.slice(0, INITIAL_COUNT);
+    const currentLabels = footerLabels[lang] || footerLabels.en;
 
     const contactEmails = Array.from(
         new Set([
@@ -263,8 +291,8 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                             {content.links.products.title}
                             <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-12 h-px bg-[#b87717] border-b border-dashed border-[#b87717]"></span>
                         </h3>
-                        <ul className="space-y-2 mb-6">
-                            {productLinks.filter((item: LinkItem) => item.href && item.href !== '#').map((item: LinkItem, i: number) => (
+                        <ul className="space-y-2 mb-3">
+                            {displayedProducts.map((item: LinkItem, i: number) => (
                                 <li key={i}>
                                     <Link href={getLocalizedHref(item.href, lang)} className="text-xs text-white/70 hover:text-white transition-colors flex items-center justify-center sm:justify-start gap-2 group italic line-clamp-1">
                                         <span className="w-1 h-1 bg-white/30 rounded-full group-hover:w-2 group-hover:bg-white transition-all duration-300"></span>
@@ -273,6 +301,35 @@ const Footer = ({ dict, lang, topProducts = [] }: { dict: FooterContent | { foot
                                 </li>
                             ))}
                         </ul>
+
+                        {hasMoreProducts && (
+                            <div className="mb-4 flex flex-col items-center sm:items-start gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsExpanded(prev => !prev)}
+                                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5b85a] hover:text-[#ffd699] py-1.5 px-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 transition-all duration-300 shadow-sm cursor-pointer"
+                                    aria-expanded={isExpanded}
+                                >
+                                    <span>
+                                        {isExpanded
+                                            ? currentLabels.showLess
+                                            : currentLabels.showMore(remainingCount)}
+                                    </span>
+                                    {isExpanded ? (
+                                        <ChevronUp className="w-3.5 h-3.5" />
+                                    ) : (
+                                        <ChevronDown className="w-3.5 h-3.5" />
+                                    )}
+                                </button>
+
+                                <Link
+                                    href={getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}
+                                    className="text-[11px] text-white/60 hover:text-white transition-colors underline-offset-2 hover:underline inline-flex items-center gap-1"
+                                >
+                                    {currentLabels.viewAll}
+                                </Link>
+                            </div>
+                        )}
 
                         {/* Transport Partner Widget */}
                         <div className="mt-6">

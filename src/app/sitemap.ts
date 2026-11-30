@@ -4,7 +4,7 @@ import { BASE_URL } from '@/lib/seo/alternates';
 import { MetadataRoute } from 'next';
 
 // Cache sitemap for 1 hour at the Edge CDN (reduces Supabase load & Vercel CPU)
-export const revalidate = 3600;
+export const revalidate = 2592000;
 
 const LANGUAGES = ['en', 'fr', 'ar'] as const;
 type Lang = (typeof LANGUAGES)[number];

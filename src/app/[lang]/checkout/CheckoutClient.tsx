@@ -237,6 +237,11 @@ export function CheckoutClient({ dict, lang }: CheckoutClientProps) {
                 const result = await response.json();
 
                 if (response.ok && result.success) {
+                    if (result.orderSucceeded === false) {
+                        clearCart();
+                        setStripeError(result.error || "Payment successful but failed to save order. Our team will contact you.");
+                        return;
+                    }
                     // Clear cart and redirect to success page
                     clearCart();
                     router.push(`/${lang}/checkout/success?orderId=${result.orderId || result.orderReference}`);

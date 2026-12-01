@@ -51,6 +51,61 @@ function generateOrderReference(): string {
     return `MO-${year}-${random}`;
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function resolveProductVariant(rawId: string): Promise<{ id: string; sizeName: string | null } | null> {
+    if (rawId.includes('__')) {
+        const [prodPart, varPart] = rawId.split('__');
+
+        if (varPart && UUID_REGEX.test(varPart)) {
+            const { data } = await supabaseAdmin
+                .from('ProductVariant')
+                .select('id, sizeName')
+                .eq('id', varPart)
+                .maybeSingle();
+            if (data) return data;
+        }
+
+        if (prodPart && UUID_REGEX.test(prodPart)) {
+            if (varPart) {
+                const { data } = await supabaseAdmin
+                    .from('ProductVariant')
+                    .select('id, sizeName')
+                    .eq('productId', prodPart)
+                    .eq('sizeName', varPart)
+                    .limit(1)
+                    .maybeSingle();
+                if (data) return data;
+            }
+
+            const { data } = await supabaseAdmin
+                .from('ProductVariant')
+                .select('id, sizeName')
+                .eq('productId', prodPart)
+                .limit(1)
+                .maybeSingle();
+            if (data) return data;
+        }
+    }
+
+    if (UUID_REGEX.test(rawId)) {
+        const { data } = await supabaseAdmin
+            .from('ProductVariant')
+            .select('id, sizeName')
+            .or(`id.eq.${rawId},productId.eq.${rawId}`)
+            .limit(1)
+            .maybeSingle();
+        if (data) return data;
+    }
+
+    const { data: vBySku } = await supabaseAdmin
+        .from('ProductVariant')
+        .select('id, sizeName')
+        .eq('sku', rawId)
+        .maybeSingle();
+    return vBySku;
+}
+
 /**
  * Create a new order in the database
  */
@@ -105,21 +160,7 @@ export async function createOrder(input: CreateOrderInput): Promise<{
         }
 
         const orderItemsData = await Promise.all(input.items.map(async (item) => {
-            let { data: variant, error: varError } = await supabaseAdmin
-                .from('ProductVariant')
-                .select('id, sizeName')
-                .or(`id.eq.${item.productId},productId.eq.${item.productId}`)
-                .limit(1)
-                .maybeSingle();
-
-            if (!variant) {
-                const { data: vBySku } = await supabaseAdmin
-                    .from('ProductVariant')
-                    .select('id, sizeName')
-                    .eq('sku', item.productId)
-                    .maybeSingle();
-                variant = vBySku;
-            }
+            const variant = await resolveProductVariant(item.productId);
 
             if (!variant) {
                 throw new Error(`No valid variant found for: ${item.productId}`);

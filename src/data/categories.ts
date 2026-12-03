@@ -201,6 +201,27 @@ export const MAIN_CATEGORIES: CategoryDefinition[] = [
       },
     ],
   },
+  {
+    id: 'cat_amlo',
+    slug: 'amlo',
+    number: 7,
+    name: {
+      en: 'Amlo',
+      ar: 'أملو',
+      fr: 'Amlou',
+    },
+    subcategories: [
+      {
+        id: 'moroccan-amlou',
+        slug: 'moroccan-amlou',
+        name: {
+          en: 'Moroccan Amlou',
+          ar: 'أملو مغربي أصيل',
+          fr: 'Amlou Marocain',
+        },
+      },
+    ],
+  },
 ];
 
 // Product slug to category & subcategory mapping
@@ -260,6 +281,11 @@ export const PRODUCT_TO_SUBCATEGORY_MAP: Record<string, { categoryId: string; su
   'moroccan-sidr-jujubier-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
   'moroccan-sweet-basil-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
   'moroccan-licorice-reglisse-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
+
+  // 7. Amlo
+  'moroccan-amlou-with-almond-and-honey': { categoryId: 'cat_amlo', subcategoryId: 'moroccan-amlou' },
+  'amlou-marocain-amandes-et-miel': { categoryId: 'cat_amlo', subcategoryId: 'moroccan-amlou' },
+  'moroccan-amlou-almond-honey-ar': { categoryId: 'cat_amlo', subcategoryId: 'moroccan-amlou' },
 };
 
 /**

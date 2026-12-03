@@ -281,7 +281,8 @@ const WHOLESALE_CATEGORY_IDS = [
     'cat_creams',
     'cat_body_scrubs',
     'cat_face_masks',
-    'cat_hydrolats'
+    'cat_hydrolats',
+    'cat_amlo'
 ];
 
 async function _getWholesaleProducts(lang: string) {

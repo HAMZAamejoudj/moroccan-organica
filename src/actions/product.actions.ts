@@ -59,9 +59,14 @@ function transformToShopProduct(product: any, preferredLang: LanguageCode = 'en'
   const variantPrices = variants
     .map((v: any) => Number(v.price))
     .filter((n: number) => !Number.isNaN(n));
-  const displayPrice = variantPrices.length > 0
-    ? Math.min(...variantPrices)
-    : Number(product.basePrice);
+  const fiveLiterVariant = variants.find((v: any) =>
+    typeof v.sizeName === 'string' && v.sizeName.toLowerCase().includes('5 l')
+  );
+  const displayPrice = product.categoryId === 'cat_hydrolats' && fiveLiterVariant
+    ? Number(fiveLiterVariant.price)
+    : variantPrices.length > 0
+      ? Math.min(...variantPrices)
+      : Number(product.basePrice);
   const displayStock = variants.length > 0
     ? variants.reduce((sum: number, v: any) => sum + (Number(v.stock) || 0), 0)
     : product.stock;

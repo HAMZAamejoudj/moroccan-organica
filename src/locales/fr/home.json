@@ -320,7 +320,38 @@
     "brandText2": "Personnalisez vos produits en ajoutant votre logo et votre branding pour créer une ligne de marque blanche distinctive. Que votre projet porte sur l’huile d’argan, l’eau de rose, l’huile de figue de barbarie, la poudre de Nila, la poudre d’Aker Fassi ou des essentiels de soins naturels, nous fournissons une solution de bout en bout pour lancer votre marque avec une origine authentique. Notre équipe design vous accompagne tout au long du processus, avec des conseils experts pour développer une gamme alignée sur vos objectifs business.",
     "brandText3": "Associez‑vous à Organica Group, fabricant de confiance, pour enrichir votre marque avec des produits naturels de haute qualité, combinant authenticité, qualité certifiée et production fiable en marque blanche sur chaque article.",
     "countriesServed": "Pays servis",
-    "globalExport": "Prêts pour l’export mondial"
+    "globalExport": "Prêts pour l’export mondial",
+    "scrubsShowcase": {
+      "badge": "Collection Botanique Signature",
+      "title": "Gommages Exfoliants",
+      "highlight": "Artisanaux du Maroc",
+      "description1": "Élaborés en petits lots à partir des trésors botaniques les plus précieux du Maroc, nos gommages visage et corps allient l’héritage ancestral du hammam aux standards cosmétiques internationaux. Disponibles en vrac (bulk) ou personnalisés sous votre propre marque blanche.",
+      "description2": "Chaque formule est 100 % naturelle, sans colorants synthétiques ni parabènes, et enrichie en huiles végétales pressées à froid et extraits minéraux pour exfolier en douceur, illuminer et nourrir intensément la peau.",
+      "items": [
+        {
+          "name": "Gommage au Nila Bleu du Sahara",
+          "desc": "Unifie le teint, adoucit le grain de peau et ravive l’éclat naturel.",
+          "color": "#283891"
+        },
+        {
+          "name": "Gommage à l’Argile Ghassoul de l’Atlas",
+          "desc": "Purifie les pores, absorbe l’excès de sébum et reminéralise l’épiderme.",
+          "color": "#6B5744"
+        },
+        {
+          "name": "Gommage aux Pépins de Figue de Barbarie",
+          "desc": "Exfoliation riche en antioxydants et vitamine E pour une peau ferme et souple.",
+          "color": "#4E7A3A"
+        },
+        {
+          "name": "Gommage Pur à l’Aker Fassi",
+          "desc": "Infusion de coquelicot et d’écorce de grenade pour un éclat rosé lumineux.",
+          "color": "#8E2438"
+        }
+      ],
+      "imageBadge": "100 % Botanique Pur · Vrac & Marque Blanche",
+      "cta": "Découvrir la Collection"
+    }
   },
   "vision": {
     "title": "VISION MOROCCAN ORGANICA",

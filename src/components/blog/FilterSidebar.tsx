@@ -20,6 +20,7 @@ export interface FilterSidebarProps {
   onSearchChange?: (value: string) => void;
   minPrice?: number;
   maxPrice?: number;
+  maxPriceLimit?: number;
   onPriceChange?: (min: number, max: number) => void;
   translations: {
     title: string;
@@ -47,13 +48,15 @@ export function FilterSidebar({
   onSearchChange,
   minPrice,
   maxPrice,
+  maxPriceLimit,
   onPriceChange,
   translations,
 }: FilterSidebarProps) {
+  const effectiveMaxLimit = Math.max(1, maxPriceLimit ?? maxPrice ?? 1000);
   const [isCategoryOpen, setIsCategoryOpen] = useState(true);
   const [isPriceOpen, setIsPriceOpen] = useState(true);
   const [localMinPrice, setLocalMinPrice] = useState(minPrice ?? 0);
-  const [localMaxPrice, setLocalMaxPrice] = useState(maxPrice ?? 1000);
+  const [localMaxPrice, setLocalMaxPrice] = useState(maxPrice ?? effectiveMaxLimit);
   const [localSearch, setLocalSearch] = useState(searchValue);
 
   useEffect(() => {
@@ -71,10 +74,16 @@ export function FilterSidebar({
   };
 
   const handlePriceChange = () => {
-    onPriceChange?.(localMinPrice, localMaxPrice);
+    const safeMin = Math.max(0, Math.min(localMinPrice, effectiveMaxLimit));
+    const safeMax = Math.max(safeMin, Math.min(localMaxPrice, effectiveMaxLimit));
+    setLocalMinPrice(safeMin);
+    setLocalMaxPrice(safeMax);
+    onPriceChange?.(safeMin, safeMax);
   };
 
-  const hasActiveFilters = selectedCategory || localSearch || (localMinPrice > 0) || (localMaxPrice < 1000);
+  const isPriceFiltered = (minPrice ?? 0) > 0 || (maxPrice !== undefined && maxPrice < effectiveMaxLimit);
+  const isPriceDirty = localMinPrice !== (minPrice ?? 0) || localMaxPrice !== (maxPrice ?? effectiveMaxLimit);
+  const hasActiveFilters = Boolean(selectedCategory || localSearch || isPriceFiltered);
 
   return (
     <aside
@@ -195,31 +204,84 @@ export function FilterSidebar({
           </button>
 
           {isPriceOpen && (
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
-              {/* Price Range Display */}
-              <div className="text-sm font-semibold text-slate-900 mb-4">
-                {translations.from || "From"} ${localMinPrice} {translations.to || "to"} ${localMaxPrice}+
+            <div className="space-y-4 rounded-xl border border-slate-200/90 bg-slate-50/40 p-4">
+              {/* Min / Max Numeric Inputs */}
+              <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+                <div className="space-y-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {translations.from || "From"}
+                  </label>
+                  <div className="relative flex items-center">
+                    <span className="absolute left-2.5 text-xs font-semibold text-slate-400 pointer-events-none">$</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={localMaxPrice}
+                      value={localMinPrice}
+                      onChange={(e) => {
+                        const val = Math.max(0, Math.min(Number(e.target.value) || 0, localMaxPrice));
+                        setLocalMinPrice(val);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handlePriceChange();
+                      }}
+                      className="w-full h-9 pl-6 pr-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-800 tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <span className="pb-2 text-slate-300 font-medium select-none">—</span>
+
+                <div className="space-y-1">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    {translations.to || "To"}
+                  </label>
+                  <div className="relative flex items-center">
+                    <span className="absolute left-2.5 text-xs font-semibold text-slate-400 pointer-events-none">$</span>
+                    <input
+                      type="number"
+                      min={localMinPrice}
+                      max={effectiveMaxLimit}
+                      value={localMaxPrice}
+                      onChange={(e) => {
+                        const raw = Number(e.target.value);
+                        const val = Number.isNaN(raw) ? effectiveMaxLimit : Math.max(0, Math.min(raw, effectiveMaxLimit));
+                        setLocalMaxPrice(val);
+                      }}
+                      onBlur={() => {
+                        if (localMaxPrice < localMinPrice) setLocalMaxPrice(localMinPrice);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') handlePriceChange();
+                      }}
+                      className="w-full h-9 pl-6 pr-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-800 tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+                    />
+                  </div>
+                </div>
               </div>
 
-              {/* Range Slider */}
+              {/* Dual-Handle Range Slider */}
               <PriceRangeSlider
                 min={0}
-                max={maxPrice || 1000}
+                max={effectiveMaxLimit}
                 minValue={localMinPrice}
                 maxValue={localMaxPrice}
                 onMinChange={(value) => setLocalMinPrice(value)}
                 onMaxChange={(value) => setLocalMaxPrice(value)}
               />
 
-              {/* Go Button */}
-              <div className="flex justify-end pt-2">
-                <Button
-                  onClick={handlePriceChange}
-                  className="px-6 py-2 h-9 bg-slate-100 hover:bg-primary hover:text-white text-slate-700 rounded-lg text-sm font-medium transition-colors"
-                >
-                  {translations.go || "Go"}
-                </Button>
-              </div>
+              {/* Apply Button */}
+              <Button
+                onClick={handlePriceChange}
+                className={cn(
+                  "w-full h-9 rounded-lg text-sm font-semibold transition-all duration-200",
+                  isPriceDirty
+                    ? "bg-primary text-white hover:bg-primary/90 shadow-sm"
+                    : "bg-primary/10 text-primary hover:bg-primary hover:text-white"
+                )}
+              >
+                {translations.go || "Apply"}
+              </Button>
             </div>
           )}
         </div>
@@ -227,7 +289,7 @@ export function FilterSidebar({
 
       {/* Clear Filters */}
       {hasActiveFilters && (
-        <div className="px-4 pb-5">
+        <div className="px-4 pb-5 pt-3">
           <Button
             variant="ghost"
             size="sm"
@@ -238,8 +300,8 @@ export function FilterSidebar({
               }
               if (onPriceChange) {
                 setLocalMinPrice(0);
-                setLocalMaxPrice(1000);
-                onPriceChange(0, 1000);
+                setLocalMaxPrice(effectiveMaxLimit);
+                onPriceChange(0, effectiveMaxLimit);
               }
             }}
             className="w-full text-slate-500 hover:text-red-500 hover:bg-red-50 rounded-lg text-xs"

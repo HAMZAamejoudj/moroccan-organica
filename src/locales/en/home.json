@@ -315,6 +315,37 @@
         "brandText2": "Customize your products by adding your logo and branding to create a distinctive private label line. Whether your project focuses on argan oil, rose water, prickly pear seed oil, Nila powder, Aker Fassi powder, or natural skincare essentials, we provide an end-to-end solution to bring your brand to market with authentic origin. Our professional design team supports you throughout the process, offering expert guidance in developing a unique range of health, beauty, and wellness products aligned with your business goals.",
         "brandText3": "Partner with Organica Group, a trusted manufacturer, to enrich your brand with high-quality natural products, combining authenticity, certified quality, and reliable private label production in every item.",
         "countriesServed": "Countries Served",
-        "globalExport": "Global Export Ready"
+        "globalExport": "Global Export Ready",
+        "scrubsShowcase": {
+            "badge": "Signature Botanical Collection",
+            "title": "Artisanal Moroccan",
+            "highlight": "Exfoliating Scrubs",
+            "description1": "Crafted in small batches from Morocco's rarest botanicals, our exfoliating body and facial scrubs blend ancestral hammam heritage with certified modern cosmetic formulation. Available in bulk supply or fully customized with your private label packaging.",
+            "description2": "Each formula is 100% natural, free from synthetic dyes and parabens, and enriched with cold-pressed botanical oils and mineral-rich extracts to gently polish, brighten, and deeply nourish the skin.",
+            "items": [
+                {
+                    "name": "Sahara Blue Nila Scrub",
+                    "desc": "Brightens complexion, softens rough texture, and restores natural radiance.",
+                    "color": "#283891"
+                },
+                {
+                    "name": "Atlas Ghassoul Clay Scrub",
+                    "desc": "Detoxifies pores, absorbs excess sebum, and remineralizes skin.",
+                    "color": "#6B5744"
+                },
+                {
+                    "name": "Prickly Pear Seed Scrub",
+                    "desc": "Antioxidant-rich exfoliation with Vitamin E for firm, supple skin.",
+                    "color": "#4E7A3A"
+                },
+                {
+                    "name": "Pure Aker Fassi Scrub",
+                    "desc": "Poppy petal & pomegranate infusion for a healthy, rosy glow.",
+                    "color": "#8E2438"
+                }
+            ],
+            "imageBadge": "100% Pure Botanicals · Bulk & Private Label",
+            "cta": "Explore Collection in Shop"
+        }
     }
 }

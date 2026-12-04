@@ -141,7 +141,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       />
       <Hero data={heroData} lang={lang} />
 
-      <PrivateLabelSection data={privateLabelData} />
+      <PrivateLabelSection data={privateLabelData} lang={lang} />
       <TrustedSupplierSection data={categoriesData} />
       <ProductsSection data={productsData} showCategories={false} layout="none" />
       <PressFeatureSection data={pressFeatureData} />

@@ -33,7 +33,7 @@ export function ShopPageClient({
     }, [initialProducts]);
 
     const [minPrice, setMinPrice] = useState(0);
-    const [maxPrice, setMaxPrice] = useState(1000);
+    const [maxPrice, setMaxPrice] = useState(calculatedMaxPrice);
 
     // Update max price when products change
     React.useEffect(() => {
@@ -134,6 +134,7 @@ export function ShopPageClient({
                             }}
                             minPrice={minPrice}
                             maxPrice={maxPrice}
+                            maxPriceLimit={calculatedMaxPrice}
                             onPriceChange={(min, max) => {
                                 setMinPrice(min);
                                 setMaxPrice(max);

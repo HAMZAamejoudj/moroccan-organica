@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, Send, MessageCircle } from "lucide-react";
+import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 
 interface FreeSampleFormProps {
   lang: string;
@@ -91,6 +92,9 @@ export function FreeSampleForm({ lang }: FreeSampleFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const [honeypot, setHoneypot] = useState("");
 
   const toggleProduct = (prod: string) => {
     setSelectedProducts((prev) =>
@@ -100,8 +104,14 @@ export function FreeSampleForm({ lang }: FreeSampleFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
     setErrorMsg("");
+
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
+      setErrorMsg("Please complete the security verification before submitting.");
+      return;
+    }
+
+    setSubmitting(true);
 
     try {
       const res = await fetch("/api/contact", {
@@ -116,13 +126,20 @@ export function FreeSampleForm({ lang }: FreeSampleFormProps) {
           quantity: volume,
           destination: country,
           message: `FREE SAMPLE REQUEST\nCompany: ${company}\nCountry: ${country}\nEstimated Volume: ${volume}\nProducts: ${selectedProducts.join(", ")}\nNotes: ${notes || "None"}`,
+          turnstileToken,
+          website: honeypot,
         }),
       });
 
-      if (!res.ok) throw new Error("Failed");
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Failed");
+      setTurnstileToken("");
+      setTurnstileReset((prev) => prev + 1);
       setSubmitted(true);
-    } catch {
-      setErrorMsg(t.error);
+    } catch (err) {
+      setTurnstileToken("");
+      setTurnstileReset((prev) => prev + 1);
+      setErrorMsg(err instanceof Error && err.message !== "Failed" ? err.message : t.error);
     } finally {
       setSubmitting(false);
     }
@@ -265,6 +282,25 @@ export function FreeSampleForm({ lang }: FreeSampleFormProps) {
           className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#14332a]"
         />
       </div>
+
+      <input
+        type="text"
+        name="website"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
+      <TurnstileWidget
+        onVerify={setTurnstileToken}
+        onExpire={() => setTurnstileToken("")}
+        onError={() => setTurnstileToken("")}
+        resetSignal={turnstileReset}
+        lang={lang}
+      />
 
       {errorMsg && <p className="text-sm text-red-600 font-medium">{errorMsg}</p>}
 

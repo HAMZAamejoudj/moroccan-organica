@@ -2,16 +2,59 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { buildAutoReplyEmail } from '@/lib/emails/auto-reply';
+import { verifyTurnstileToken } from '@/lib/turnstile';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, phone, company, message, type, liters, destination, product, formType } = body;
+    const {
+      name,
+      email,
+      phone,
+      company,
+      message,
+      type,
+      liters,
+      destination,
+      product,
+      formType,
+      turnstileToken,
+      website,
+    } = body;
+
+    // Honeypot check: silently accept bot submissions without sending emails
+    if (typeof website === 'string' && website.trim().length > 0) {
+      return NextResponse.json({ success: true, message: 'Email sent successfully!' });
+    }
+
+    // Cloudflare Turnstile verification
+    const clientIp =
+      req.headers.get('cf-connecting-ip') ||
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      req.headers.get('x-real-ip') ||
+      null;
+
+    const turnstileResult = await verifyTurnstileToken(turnstileToken, clientIp);
+    if (!turnstileResult.success) {
+      return NextResponse.json(
+        { error: turnstileResult.error || 'Security verification failed.' },
+        { status: 400 }
+      );
+    }
 
     // Basic validation - message is optional for quote forms
     if (!name || !email) {
       return NextResponse.json(
         { error: 'Name and email are required fields.' },
+        { status: 400 }
+      );
+    }
+
+    if (typeof email !== 'string' || !EMAIL_REGEX.test(email.trim())) {
+      return NextResponse.json(
+        { error: 'Please provide a valid email address.' },
         { status: 400 }
       );
     }

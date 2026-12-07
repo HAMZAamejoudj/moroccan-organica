@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Send, PackageCheck } from "lucide-react";
+import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 
 interface RFQFormContent {
   title?: string;
@@ -41,6 +42,10 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const [honeypot, setHoneypot] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -53,6 +58,13 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg("");
+
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
+      setErrorMsg("Please complete the security verification before submitting.");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -68,7 +80,9 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
             Message:
             ${formData.message}
             `,
-        formType: "quote"
+        formType: "quote",
+        turnstileToken,
+        website: honeypot,
       };
 
       const response = await fetch('/api/contact', {
@@ -86,6 +100,8 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
       }
 
       setIsSuccess(true);
+      setTurnstileToken("");
+      setTurnstileReset((prev) => prev + 1);
       setFormData({
         name: "",
         email: "",
@@ -100,7 +116,9 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
       setTimeout(() => setIsSuccess(false), 5000);
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert('Failed to send message. Please try again later.');
+      setTurnstileToken("");
+      setTurnstileReset((prev) => prev + 1);
+      setErrorMsg(error instanceof Error ? error.message : 'Failed to send message. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -242,6 +260,28 @@ const RFQSection = ({ data, aboutData }: { data: RFQContent; aboutData: AboutCon
                       className="bg-background resize-none"
                     />
                   </div>
+
+                  <input
+                    type="text"
+                    name="website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
+                  <TurnstileWidget
+                    onVerify={setTurnstileToken}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => setTurnstileToken("")}
+                    resetSignal={turnstileReset}
+                  />
+
+                  {errorMsg && (
+                    <p className="text-sm text-red-600 font-medium">{errorMsg}</p>
+                  )}
 
                   <button
                     type="submit"

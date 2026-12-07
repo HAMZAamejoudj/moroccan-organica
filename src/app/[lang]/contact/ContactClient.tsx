@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 
 interface ContactInfoItem {
     type: string;
@@ -85,6 +86,10 @@ const iconMap: Record<string, IconComponent> = {
 export default function ContactClient({ data, dict }: ContactClientProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const [turnstileReset, setTurnstileReset] = useState(0);
+    const [honeypot, setHoneypot] = useState("");
+    const [errorMsg, setErrorMsg] = useState("");
 
     const [formData, setFormData] = useState({
         name: "",
@@ -110,6 +115,13 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setErrorMsg("");
+
+        if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
+            setErrorMsg("Please complete the security verification before submitting.");
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
@@ -121,7 +133,9 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
                 body: JSON.stringify({
                     ...formData,
                     product: "General Inquiry",
-                    formType: "general"
+                    formType: "general",
+                    turnstileToken,
+                    website: honeypot,
                 }),
             });
 
@@ -132,6 +146,8 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
             }
 
             setIsSuccess(true);
+            setTurnstileToken("");
+            setTurnstileReset(prev => prev + 1);
             setFormData({
                 name: "",
                 email: "",
@@ -146,8 +162,9 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
             setTimeout(() => setIsSuccess(false), 5000);
         } catch (error) {
             console.error('Error submitting form:', error);
-            // Optionally set an error state here to display to the user
-            alert('Failed to send message. Please try again later.');
+            setTurnstileToken("");
+            setTurnstileReset(prev => prev + 1);
+            setErrorMsg(error instanceof Error ? error.message : 'Failed to send message. Please try again later.');
         } finally {
             setIsSubmitting(false);
         }
@@ -405,6 +422,28 @@ export default function ContactClient({ data, dict }: ContactClientProps) {
                                             className="bg-muted border-border focus:border-primary resize-none rounded-2xl p-4"
                                         />
                                     </div>
+
+                                    <input
+                                        type="text"
+                                        name="website"
+                                        value={honeypot}
+                                        onChange={(e) => setHoneypot(e.target.value)}
+                                        tabIndex={-1}
+                                        autoComplete="off"
+                                        aria-hidden="true"
+                                        className="hidden"
+                                    />
+
+                                    <TurnstileWidget
+                                        onVerify={setTurnstileToken}
+                                        onExpire={() => setTurnstileToken("")}
+                                        onError={() => setTurnstileToken("")}
+                                        resetSignal={turnstileReset}
+                                    />
+
+                                    {errorMsg && (
+                                        <p className="text-sm text-red-600 font-medium">{errorMsg}</p>
+                                    )}
 
                                     <Button
                                         type="submit"

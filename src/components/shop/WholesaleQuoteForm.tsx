@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, PackageCheck, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 
 interface QuoteFormProps {
     lang: string;
@@ -71,6 +72,10 @@ const copy = {
 export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const [turnstileReset, setTurnstileReset] = useState(0);
+    const [honeypot, setHoneypot] = useState("");
+    const [errorMsg, setErrorMsg] = useState("");
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -91,6 +96,13 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setErrorMsg("");
+
+        if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
+            setErrorMsg("Please complete the security verification before submitting.");
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
@@ -102,7 +114,9 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
                 body: JSON.stringify({
                     ...formData,
                     product: productName,
-                    formType: "quote"
+                    formType: "quote",
+                    turnstileToken,
+                    website: honeypot,
                 }),
             });
 
@@ -112,6 +126,8 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
             }
 
             setIsSuccess(true);
+            setTurnstileToken("");
+            setTurnstileReset(prev => prev + 1);
             setFormData({
                 name: "",
                 email: "",
@@ -123,7 +139,9 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
             });
         } catch (error) {
             console.error('Error submitting form:', error);
-            alert('Failed to send message. Please try again later.');
+            setTurnstileToken("");
+            setTurnstileReset(prev => prev + 1);
+            setErrorMsg(error instanceof Error ? error.message : 'Failed to send message. Please try again later.');
         } finally {
             setIsSubmitting(false);
         }
@@ -260,6 +278,29 @@ export function WholesaleQuoteForm({ lang, productName, slug }: QuoteFormProps) 
                         className="bg-background border-emerald-100/50 resize-none"
                     />
                 </div>
+
+                <input
+                    type="text"
+                    name="website"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                />
+
+                <TurnstileWidget
+                    onVerify={setTurnstileToken}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => setTurnstileToken("")}
+                    resetSignal={turnstileReset}
+                    lang={lang}
+                />
+
+                {errorMsg && (
+                    <p className="text-sm text-red-600 font-medium">{errorMsg}</p>
+                )}
 
                 <button
                     type="submit"

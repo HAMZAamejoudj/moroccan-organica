@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import TrustedSupplierSection from "@/components/sections/TrustedSupplierSection";
+import { OrganicSectionTransition } from "@/components/common/OrganicSectionTransition";
 import ProductsSection from "@/components/sections/ProductsSection";
 import PrivateLabelSection from "@/components/sections/PrivateLabelSection";
 import PressFeatureSection from "@/components/sections/PressFeatureSection";
@@ -139,11 +140,45 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           )
         }}
       />
-      <Hero data={heroData} lang={lang} />
+      <div className="relative z-10">
+        <Hero data={heroData} lang={lang} />
+        {/* Seamless Organic Curved Mist Transition into #E7EFD0 (zero straight horizontal line) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-0 w-full h-9 sm:h-20 z-[15]"
+        >
+          <defs>
+            <linearGradient id="heroOrganicMist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FFFFFA" stopOpacity="0.55" />
+              <stop offset="45%" stopColor="#F5F8E8" stopOpacity="0.88" />
+              <stop offset="100%" stopColor="#E7EFD0" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 45 C280 115 520 15 800 70 S1200 125 1440 40 V160 H0Z"
+            fill="url(#heroOrganicMist)"
+          />
+        </svg>
+      </div>
 
-      <PrivateLabelSection data={privateLabelData} lang={lang} />
-      <TrustedSupplierSection data={categoriesData} />
-      <ProductsSection data={productsData} showCategories={false} layout="none" />
+      <div
+        className="organic-home-experience relative isolate overflow-x-clip"
+        style={{
+          background: `
+            radial-gradient(ellipse at 0% 35%, rgba(197, 217, 163, 0.28), transparent 42%),
+            radial-gradient(ellipse at 100% 65%, rgba(197, 217, 163, 0.28), transparent 42%),
+            linear-gradient(180deg, #E7EFD0 0%, #FAFBF0 18%, #F2F6E2 45%, #FAFBF0 72%, #E7EFD0 88%, #F4F6ED 100%)
+          `,
+        }}
+      >
+        <PrivateLabelSection data={privateLabelData} lang={lang} />
+        <OrganicSectionTransition variant="C" />
+        <TrustedSupplierSection data={categoriesData} />
+        <OrganicSectionTransition variant="D" />
+        <ProductsSection data={productsData} showCategories={false} layout="none" transparentBackground={true} />
+      </div>
       <PressFeatureSection data={pressFeatureData} />
       <SocialProofSection data={socialProofData} />
       <TrustSection data={trustData} />

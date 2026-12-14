@@ -2,10 +2,12 @@
 
 import { useState, ReactNode } from "react";
 import { motion, MotionProps, AnimatePresence } from "framer-motion";
-import { Leaf, Handshake, Heart, Check, ArrowRight, LucideIcon, ChevronDown } from "lucide-react";
+import { Handshake, Heart, ArrowRight, ChevronDown } from "lucide-react";
+import { StampCheckIcon } from "@/components/common/StampCheckIcon";
 import Image from "next/image";
 import Link from "next/link";
 import CertificationSlider from "@/components/common/CertificationSlider";
+import JourneyStickyGrid from "@/components/sections/JourneyStickyGrid";
 
 interface Principle {
     title: string;
@@ -80,6 +82,14 @@ interface AboutPageData {
         title: string;
         description: string;
     };
+    globalReach?: {
+        title: string;
+        subtitle: string;
+        ctaTitle: string;
+        ctaDescription: string;
+        ctaButton: string;
+        originLabel?: string;
+    };
 }
 
 interface AboutClientProps {
@@ -88,13 +98,40 @@ interface AboutClientProps {
     lang: string;
 }
 
-const principleIcons: Record<string, LucideIcon> = {
-    "Quality": Leaf,
+const QualitySealIcon = ({ className = "w-7 h-7" }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+    >
+        <path
+            d="M12 2l1.8 1.2 2.15-.26 1.06 1.9 2.06.7.12 2.16 1.5 1.56-.84 2.01.64 2.08-1.61 1.45-.26 2.15-2.09.57-1.2 1.81L12 18.9l-2.33.43-1.2-1.81-2.09-.57-.26-2.15-1.61-1.45.64-2.08-.84-2.01 1.5-1.56.12-2.16 2.06-.7 1.06-1.9L10.2 3.2 12 2z"
+            fill="currentColor"
+        />
+        <path
+            d="M8.5 17.5L7 22l3-1.5L11.5 22l.5-3.5M15.5 17.5L17 22l-3-1.5L12.5 22l-.5-3.5"
+            fill="currentColor"
+        />
+        <circle cx="12" cy="10.6" r="4.3" fill="#ffffff" />
+        <path
+            d="M10.1 10.7l1.3 1.3 2.8-2.8"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
+const principleIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+    "Quality": QualitySealIcon,
     "Ethics": Handshake,
     "Authenticity": Heart,
 };
 
-const defaultIcons = [Leaf, Handshake, Heart];
+const defaultIcons = [QualitySealIcon, Handshake, Heart];
 
 export default function AboutClient({ data, dict, lang }: AboutClientProps) {
     const [openPromise, setOpenPromise] = useState<string | null>(null);
@@ -118,6 +155,14 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
         offer: { ...data.offer, ...dict.offer },
         partnership: { ...data.partnership, ...dict.partnership },
         wholesale: { ...data.wholesale, ...dict.wholesale },
+        globalReach: {
+            title: dict.globalReach?.title ?? "From Marrakech, Morocco to the World",
+            subtitle: dict.globalReach?.subtitle ?? "Direct export from our Marrakech facility with fast lead times and hassle-free customs clearance.",
+            ctaTitle: dict.globalReach?.ctaTitle ?? "Partner With Marrakech's Leading Exporter",
+            ctaDescription: dict.globalReach?.ctaDescription ?? "We ship certified organic Moroccan oils, clays, and skincare directly from Marrakech, Morocco to brands, spas, and distributors across Europe, the UK, the USA, and worldwide.",
+            ctaButton: dict.globalReach?.ctaButton ?? "Contact Our Marrakech Team",
+            originLabel: dict.globalReach?.originLabel ?? "Marrakech, Morocco",
+        },
     };
 
     const renderWithHighlights = (text: string) => {
@@ -316,47 +361,13 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                 </div>
             </section>
 
-            {/* Section D: Timeline */}
-            <section className="py-10 md:py-14 lg:py-16 bg-muted/30">
-                <div className="container-main">
-                    <motion.div className="text-center mb-12" {...fadeInUp}>
-                        <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
-                            {content.journey.label}
-                        </span>
-                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-                            {content.journey.title}
-                        </h2>
-                    </motion.div>
-
-                    <div className="relative max-w-4xl mx-auto">
-                        <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-linear-to-b from-bronze/50 via-bronze to-bronze/50 -translate-x-1/2" />
-
-                        <div className="space-y-6 md:space-y-0">
-                            {content.journey.timeline.map((item: TimelineItem, index: number) => (
-                                <motion.div
-                                    key={item.year}
-                                    className={`relative md:flex items-center md:min-h-[120px] ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                                        }`}
-                                    initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                >
-                                    <div className={`md:w-1/2 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
-                                        <div className="bg-card rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-border">
-                                            <span className="text-primary font-bold text-3xl font-serif">{item.year}</span>
-                                            <h3 className="font-serif text-lg font-semibold text-foreground mt-2">{item.title}</h3>
-                                            <p className="text-sm text-muted-foreground mt-1">{item.description}</p>
-                                        </div>
-                                    </div>
-                                    <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-bronze border-4 border-card shadow-lg z-10" />
-                                    <div className="hidden md:block md:w-1/2" />
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* Section D: Our Journey — Sticky Grid Scroll Storytelling */}
+            <JourneyStickyGrid
+                label={content.journey.label}
+                title={content.journey.title}
+                timeline={content.journey.timeline}
+                lang={lang}
+            />
 
 
 
@@ -441,7 +452,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                     <div className="p-6 flex items-start gap-4">
                                         <div className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${isOpen ? "bg-primary text-white" : "bg-primary/10 text-primary group-hover:bg-primary/20"
                                             }`}>
-                                            <Check className="w-6 h-6" />
+                                            <StampCheckIcon className="w-6 h-6" />
                                         </div>
 
                                         <div className="flex-1 pt-1">
@@ -498,6 +509,155 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                             ])}
                         </p>
                     </motion.div>
+                </div>
+            </section>
+
+            {/* Section G2: A Global Reach */}
+            <section
+                className="py-16 md:py-24 text-white overflow-hidden"
+                style={{ backgroundColor: "#339D35" }}
+            >
+                <div className="container-main">
+                    <motion.div className="mb-10" {...fadeInUp}>
+                        <span className="inline-block text-[#fef08a] font-semibold text-xs uppercase tracking-widest mb-2">
+                            {content.globalReach.originLabel}
+                        </span>
+                        <h2 className="font-serif text-3xl md:text-5xl font-bold text-white mb-3">
+                            {content.globalReach.title}
+                        </h2>
+                        <p className="text-white/90 text-base md:text-lg max-w-2xl">
+                            {content.globalReach.subtitle}
+                        </p>
+                    </motion.div>
+
+                    <div className="grid lg:grid-cols-12 gap-6 items-end">
+                        <motion.div
+                            className="lg:col-span-3 space-y-4 order-2 lg:order-1"
+                            {...fadeInUp}
+                        >
+                            <h3 className="font-serif text-2xl font-bold text-[#fef08a]">
+                                {content.globalReach.ctaTitle}
+                            </h3>
+                            <p className="text-white/90 text-sm md:text-base leading-relaxed">
+                                {content.globalReach.ctaDescription}
+                            </p>
+                            <div className="pt-2">
+                                <Link
+                                    href={`/${lang}/contact`}
+                                    className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#14332a] hover:bg-[#0e241d] text-white font-semibold text-sm md:text-base transition-colors shadow-lg"
+                                >
+                                    {content.globalReach.ctaButton}
+                                </Link>
+                            </div>
+                        </motion.div>
+
+                        <motion.div
+                            className="lg:col-span-9 order-1 lg:order-2 relative lg:scale-105 lg:origin-right"
+                            initial={{ opacity: 0, scale: 0.96 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.6 }}
+                        >
+                            <img
+                                src="/images/about/global-reach-map.svg"
+                                alt={content.globalReach.title}
+                                className="w-full h-auto object-contain"
+                                loading="lazy"
+                            />
+
+                            {/* Animated Export Routes & Red Morocco Highlight Overlay */}
+                            <svg
+                                viewBox="0 0 1542.98 890.93"
+                                className="absolute inset-0 w-full h-full pointer-events-none"
+                                aria-hidden="true"
+                            >
+                                {/* Full Morocco Map Image */}
+                                <image
+                                    href="/images/about/morocco-map.png"
+                                    x="648"
+                                    y="338"
+                                    width="102"
+                                    height="102"
+                                    preserveAspectRatio="xMidYMid meet"
+                                />
+
+                                {/* Animated Export Routes & Pulsing Destination Hubs */}
+                                {[
+                                    { id: "route-usa", d: "M 718 366 Q 555 235 394 302", cx: 394, cy: 302, dur: 1.6 },
+                                    { id: "route-caribbean", d: "M 718 366 Q 565 375 435 445", cx: 435, cy: 445, dur: 1.75 },
+                                    { id: "route-south-america", d: "M 718 366 Q 585 450 515 620", cx: 515, cy: 620, dur: 1.9 },
+                                    { id: "route-eu", d: "M 718 366 Q 748 295 812 271", cx: 812, cy: 271, dur: 1.4 },
+                                    { id: "route-north-asia", d: "M 718 366 Q 860 220 1020 210", cx: 1020, cy: 210, dur: 1.7 },
+                                    { id: "route-gulf", d: "M 718 366 Q 845 365 955 415", cx: 955, cy: 415, dur: 1.5 },
+                                    { id: "route-africa", d: "M 718 366 Q 815 495 835 645", cx: 835, cy: 645, dur: 1.85 },
+                                    { id: "route-asia", d: "M 718 366 Q 945 275 1170 375", cx: 1170, cy: 375, dur: 1.8 },
+                                    { id: "route-australia", d: "M 718 366 Q 1085 445 1310 665", cx: 1310, cy: 665, dur: 2.1 },
+                                ].map((route, idx) => (
+                                    <g key={route.id}>
+                                        <motion.path
+                                            id={route.id}
+                                            d={route.d}
+                                            fill="none"
+                                            stroke="#f59e0b"
+                                            strokeWidth="3.5"
+                                            strokeDasharray="10 10"
+                                            strokeLinecap="round"
+                                            animate={{ strokeDashoffset: [0, -40] }}
+                                            transition={{ duration: route.dur, repeat: Infinity, ease: "linear" }}
+                                        />
+                                        <motion.circle
+                                            cx={route.cx}
+                                            cy={route.cy}
+                                            r="14"
+                                            fill="#f59e0b"
+                                            animate={{ scale: [0.85, 1.5, 0.85], opacity: [0.45, 0.12, 0.45] }}
+                                            transition={{ duration: 2.2, delay: idx * 0.18, repeat: Infinity, ease: "easeInOut" }}
+                                            style={{ transformOrigin: `${route.cx}px ${route.cy}px` }}
+                                        />
+                                        <circle
+                                            cx={route.cx}
+                                            cy={route.cy}
+                                            r="8.5"
+                                            fill="#14332a"
+                                            stroke="#FFFFFF"
+                                            strokeWidth="2.5"
+                                        />
+                                    </g>
+                                ))}
+
+                                {/* Small Marrakech Location Pin (keeps Morocco flag & star visible) */}
+                                <g transform="translate(710, 349) scale(0.7)">
+                                    <path
+                                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                                        fill="#14332a"
+                                        stroke="#FFFFFF"
+                                        strokeWidth="2"
+                                    />
+                                    <circle cx="12" cy="9" r="2.5" fill="#f59e0b" />
+                                </g>
+                            </svg>
+
+                            {/* Marrakech, Morocco Label (positioned in ocean to keep Morocco fully visible) */}
+                            <div
+                                className="absolute -translate-x-full -translate-y-1/2 flex items-center gap-1.5 pointer-events-none z-10 pr-3"
+                                style={{ left: "44.5%", top: "41.5%" }}
+                            >
+                                <span className="bg-[#C1272D] border border-white text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-lg whitespace-nowrap">
+                                    {content.globalReach.originLabel}
+                                </span>
+                            </div>
+
+                            {/* Asia Label */}
+                            <div
+                                className="absolute -translate-x-1/2 -translate-y-7 pointer-events-none"
+                                style={{ left: "75.8%", top: "42%" }}
+                            >
+                                <span className="bg-[#14332a] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow whitespace-nowrap">
+                                    ASIA
+                                </span>
+                            </div>
+                        </motion.div>
+                    </div>
                 </div>
             </section>
 

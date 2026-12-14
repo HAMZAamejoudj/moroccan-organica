@@ -7,6 +7,8 @@ import { useParams } from "next/navigation";
 import { useCart } from "@/components/shop/CartContext";
 import type { ShopProduct } from "@/data/shop-products";
 import { getLocalizedHref, getValidImageUrl } from "@/lib/utils";
+import { TiltCard } from "@/components/ui/tilt-card";
+import { CursorSpotlight } from "@/components/ui/cursor-spotlight";
 
 interface ProductCardProps {
   image: string | StaticImageData;
@@ -70,7 +72,9 @@ const ProductCard = ({
   };
 
   return (
-    <div className="group flex flex-col h-full bg-card rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+    <TiltCard maxRotateX={10} maxRotateY={5} className="h-full">
+      <CursorSpotlight radiusClass="rounded-lg" className="h-full">
+        <div className="group flex flex-col h-full bg-card rounded-lg overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
       {/* Image - Aspect Ratio */}
       <div className="relative aspect-square rounded-xl overflow-hidden bg-muted/20">
         {slug ? (
@@ -131,7 +135,9 @@ const ProductCard = ({
           {description}
         </p>
       </div>
-    </div>
+        </div>
+      </CursorSpotlight>
+    </TiltCard>
   );
 };
 

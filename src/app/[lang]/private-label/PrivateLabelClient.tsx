@@ -3,7 +3,6 @@
 import { motion, MotionProps } from "framer-motion";
 import {
     Download,
-    CheckCircle,
     Leaf,
     Sparkles,
     Droplets,
@@ -18,6 +17,7 @@ import {
     DollarSign
 } from "lucide-react";
 import Image from "next/image";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 import Link from "next/link";
 import { getLocalizedHref } from "@/lib/utils";
 
@@ -400,7 +400,7 @@ export default function PrivateLabelClient({ data, dict, lang }: PrivateLabelCli
                                         transition={{ delay: index * 0.05, duration: 0.4 }}
                                     >
                                         <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 bg-primary/10 text-primary">
-                                            <CheckCircle className="w-6 h-6" />
+                                            <VerifiedBadgeIcon className="w-6 h-6" />
                                         </div>
                                         <span className="text-foreground text-base md:text-lg font-medium leading-snug">{advantage}</span>
                                     </motion.div>

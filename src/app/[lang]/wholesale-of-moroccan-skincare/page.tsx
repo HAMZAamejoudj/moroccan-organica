@@ -1,8 +1,7 @@
 import { getDictionary } from "@/lib/dictionaries";
 import { getGlobalSeoSettings, getWholesaleProducts } from "@/lib/queries";
 import { Metadata } from "next";
-import InnerHero from "@/components/common/InnerHero";
-import ProductsSection from "@/components/sections/ProductsSection";
+import WholesaleCatalogClient from "@/components/products/WholesaleCatalogClient";
 import { homePageData } from "@/data/home";
 import { getLocalizedHref } from "@/lib/utils";
 import { buildAlternates } from "@/lib/seo/alternates";
@@ -48,31 +47,24 @@ export default async function WholesaleSkincarePage({ params }: { params: Promis
         lang === 'fr' ? "Produits les plus vendus" :
             "TOP SELLING PRODUCTS";
 
-    const productsData = {
-        ...homePageData.productsSection,
-        ...dict.productsSection,
-        title: sectionTitle,
-        highlight: "",
-        description: "",
-        items: wholesaleProducts.length > 0 ? wholesaleProducts : homePageData.productsSection.items.map((item, i) => ({
-            ...item,
-            ...dict.productsSection.items?.[i] || {}
-        }))
-    };
+    const items = wholesaleProducts.length > 0 ? wholesaleProducts : homePageData.productsSection.items.map((item, i) => ({
+        ...item,
+        ...dict.productsSection.items?.[i] || {}
+    }));
+
+    const eyebrowBadge = (dict.productsSection?.badge as string) || homePageData.productsSection.badge || "Our Product Range";
 
     return (
-        <main className="min-h-screen bg-background">
-            <InnerHero
-                title={heroTitle}
-                badge={lang === 'ar' ? "الأفضل" : lang === 'fr' ? "Meilleurs" : "Best Sale"}
-                backgroundImage="/moroccan-beauty-products-wholesale.webp"
-                breadcrumbs={[
-                    { label: lang === 'ar' ? 'الرئيسية' : 'Home', href: getLocalizedHref('/', lang) },
-                    { label: heroTitle, href: getLocalizedHref('/wholesale-of-moroccan-skincare', lang) }
-                ]}
-            />
-
-            <ProductsSection data={productsData} showCategories={true} layout="sidebar" />
-        </main>
+        <WholesaleCatalogClient
+            heroTitle={heroTitle}
+            eyebrowBadge={eyebrowBadge}
+            sectionTitle={sectionTitle}
+            bannerImage="/moroccan-beauty-products-wholesale.webp"
+            breadcrumbs={[
+                { label: lang === 'ar' ? 'الرئيسية' : 'Home', href: getLocalizedHref('/', lang) },
+                { label: heroTitle, href: getLocalizedHref('/wholesale-of-moroccan-skincare', lang) }
+            ]}
+            items={items}
+        />
     );
 }

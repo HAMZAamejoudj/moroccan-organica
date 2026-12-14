@@ -102,18 +102,60 @@ export function ShopPageClient({
     });
 
     return (
-        <main className="min-h-screen bg-slate-50/50">
-            <ShopHero
-                title={dict.title as string}
-                subtitle={dict.subtitle as string}
-                lang={lang}
+        <main
+            className="shop-page relative isolate min-h-screen overflow-x-clip"
+            style={{
+                background: `
+                    radial-gradient(ellipse at 8% 5%, rgba(165, 196, 126, 0.55), transparent 36%),
+                    radial-gradient(ellipse at 95% 12%, rgba(190, 215, 150, 0.45), transparent 36%),
+                    radial-gradient(ellipse at 50% 25%, #F8F9EC 0%, transparent 65%),
+                    linear-gradient(180deg, #E7EED0 0%, #F7F8EC 35%, #F5F7E9 75%, #DCE8C5 100%)
+                `,
+            }}
+        >
+            {/* Decorative Botanical Corner Layers (stationary, non-interactive) */}
+            <img
+                src="/images/shop-botanical-top-left.webp"
+                alt=""
+                aria-hidden="true"
+                style={{ width: 'clamp(90px, 16vw, 250px)' }}
+                className="pointer-events-none select-none absolute top-[74px] sm:top-[82px] -left-2 sm:-left-3 z-0 h-auto object-contain opacity-85 sm:opacity-95"
+            />
+            <img
+                src="/images/shop-botanical-top-right.webp"
+                alt=""
+                aria-hidden="true"
+                style={{ width: 'clamp(85px, 15vw, 240px)' }}
+                className="pointer-events-none select-none absolute top-[74px] sm:top-[82px] -right-1 sm:-right-2 z-0 h-auto object-contain opacity-85 sm:opacity-95"
+            />
+            <img
+                src="/images/shop-botanical-bottom-left.webp"
+                alt=""
+                aria-hidden="true"
+                style={{ width: 'clamp(85px, 14vw, 210px)' }}
+                className="pointer-events-none select-none absolute -bottom-2 sm:-bottom-3 -left-2 sm:-left-3 z-0 h-auto object-contain opacity-80 sm:opacity-95"
+            />
+            <img
+                src="/images/shop-botanical-bottom-right.webp"
+                alt=""
+                aria-hidden="true"
+                style={{ width: 'clamp(90px, 14vw, 215px)' }}
+                className="pointer-events-none select-none absolute -bottom-2 sm:-bottom-3 -right-1 sm:-right-2 z-0 h-auto object-contain opacity-80 sm:opacity-95"
             />
 
-            <div className="container mx-auto px-4 py-10 md:py-12">
-                <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)] items-start gap-8 lg:gap-10">
-                    {/* Sidebar */}
-                    <div className="w-full min-w-0">
-                        <FilterSidebar
+            <div className="relative z-10">
+                <ShopHero
+                    title={dict.title as string}
+                    subtitle={dict.subtitle as string}
+                    lang={lang}
+                />
+
+                <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 pb-28 pt-4 md:pb-32 md:pt-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)] items-start gap-7 lg:gap-8">
+                        {/* Sidebar */}
+                        <div className="w-full min-w-0">
+                            <FilterSidebar
+                                variant="botanical"
                             categories={categoriesForFilter}
                             selectedCategory={selectedCategory}
                             onCategoryChange={(cat) => {
@@ -160,7 +202,7 @@ export function ShopPageClient({
                     <div className="w-full min-w-0">
                         {paginatedProducts.length > 0 ? (
                             <>
-                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-7">
                                     {paginatedProducts.map((product) => (
                                         <ShopCard
                                             key={product.id}
@@ -176,6 +218,7 @@ export function ShopPageClient({
                                 {filteredProducts.length > productsPerPage && (
                                     <div className="flex justify-center pt-10">
                                         <BlogPagination
+                                            variant="botanical"
                                             currentPage={currentPage}
                                             totalPages={totalPages}
                                             onPageChange={setCurrentPage}
@@ -196,6 +239,7 @@ export function ShopPageClient({
                             />
                         )}
                     </div>
+                </div>
                 </div>
             </div>
         </main>

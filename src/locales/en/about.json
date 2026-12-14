@@ -75,6 +75,11 @@
         "year": "2025",
         "title": "Industrial Growth & Global Presence",
         "description": "Scaling production capacity to meet worldwide demand while maintaining strict quality and sustainability standards."
+      },
+      {
+        "year": "2026",
+        "title": "Global Innovation & Sustainable Leadership",
+        "description": "Expanding automated cold-press extraction, EU/US regulatory private-label packaging, and direct worldwide logistics from Marrakech."
       }
     ]
   },
@@ -129,5 +134,13 @@
     "title": "Wholesale Opportunities",
     "description": "Whether you're a small business or a large retailer, we offer competitive wholesale prices and flexible shipping options to suit your needs. Our team ensures timely deliveries, high-quality products, and personalized service for each wholesale partner. Join us in spreading the beauty of organic Moroccan products to the world. Get in touch today to explore our wholesale offerings and bring authentic Moroccan beauty to your customers!",
     "cta": "Get in Touch"
+  },
+  "globalReach": {
+    "title": "From Marrakech, Morocco to the World",
+    "subtitle": "Direct export from our Marrakech facility with fast lead times and hassle-free customs clearance.",
+    "ctaTitle": "Partner With Marrakech's Leading Exporter",
+    "ctaDescription": "We ship certified organic Moroccan oils, clays, and skincare directly from Marrakech, Morocco to brands, spas, and distributors across Europe, the UK, the USA, and worldwide.",
+    "ctaButton": "Contact Our Marrakech Team",
+    "originLabel": "Marrakech, Morocco"
   }
 }

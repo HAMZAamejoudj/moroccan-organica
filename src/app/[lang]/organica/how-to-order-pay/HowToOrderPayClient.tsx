@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StampCheckIcon } from "@/components/common/StampCheckIcon";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
     MessageSquare, 
@@ -795,7 +796,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                                                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground">
                                                     {step.bullets.map((bullet, bIdx) => (
                                                         <li key={bIdx} className="flex items-start gap-2.5">
-                                                            <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                                                            <StampCheckIcon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                                                             <span className="leading-snug">{bullet}</span>
                                                         </li>
                                                     ))}
@@ -932,7 +933,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                                     <ul className="space-y-2.5 text-sm text-muted-foreground">
                                         {t.plBullets.map((bullet, idx) => (
                                             <li key={idx} className="flex items-start gap-2">
-                                                <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                                                <StampCheckIcon className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                                                 <span>{bullet}</span>
                                             </li>
                                         ))}
@@ -969,7 +970,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                                     <ul className="space-y-2.5 text-sm text-muted-foreground">
                                         {t.bulkBullets.map((bullet, idx) => (
                                             <li key={idx} className="flex items-start gap-2">
-                                                <Check className="w-4 h-4 text-muted-foreground/80 shrink-0 mt-0.5" />
+                                                <StampCheckIcon className="w-4 h-4 text-muted-foreground/80 shrink-0 mt-0.5" />
                                                 <span>{bullet}</span>
                                             </li>
                                         ))}

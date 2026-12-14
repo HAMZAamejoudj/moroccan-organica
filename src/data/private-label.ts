@@ -112,6 +112,16 @@ export const privateLabelData = {
         title: "Export Regulation Notice",
         description: "Customs do not allow the export of unlabeled cosmetic products. All products must have at least removable stickers to avoid customs issues. We provide labeling in multiple languages at no extra cost."
     },
+    labelDesign: {
+        label: "Label Design & Compliance",
+        title: "Custom Commercial Labels Meeting EU & US Standards",
+        description: "We can provide you with a dedicated graphic designer to create your commercial brand labels in full compliance with all European (EU) and American (US/FDA) cosmetic regulations—including batch numbers, expiration dates, INCI ingredient lists, and required export markings.",
+        highlights: [
+            "Dedicated Label Designer",
+            "EU & US / FDA Standards",
+            "Batch Number & Expiry Date"
+        ]
+    },
     cta: {
         title: "Ready to Start?",
         description: "Organica Group is your flexible manufacturing partner. From 50 pieces to thousands, we support your growth every step of the way.",

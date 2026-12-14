@@ -9,14 +9,17 @@ export interface BlogPaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  variant?: 'default' | 'botanical';
 }
 
 export function BlogPagination({
   currentPage,
   totalPages,
   onPageChange,
+  variant = 'default',
 }: BlogPaginationProps) {
   if (totalPages <= 1) return null;
+  const isBotanical = variant === 'botanical';
 
   const getVisiblePages = () => {
     return Array.from({ length: totalPages }, (_, i) => i + 1).filter((page) => {
@@ -30,13 +33,19 @@ export function BlogPagination({
   const visiblePages = getVisiblePages();
 
   return (
-    <div className="flex items-center justify-center gap-3 mt-16">
+    <div className="flex items-center justify-center gap-3 mt-12">
       <Button
         variant="outline"
         size="icon"
         disabled={currentPage === 1}
         onClick={() => onPageChange(currentPage - 1)}
-        className="rounded-full border-slate-200"
+        aria-label="Previous page"
+        className={cn(
+          'rounded-full transition-colors',
+          isBotanical
+            ? 'bg-[#FFFEF7] border-[#DCE4CE] text-[#2A4C35] hover:border-[#739653] hover:text-[#153B24] hover:bg-[#F3F7E8]'
+            : 'border-slate-200'
+        )}
       >
         <ChevronLeft className="h-5 w-5" />
       </Button>
@@ -44,7 +53,7 @@ export function BlogPagination({
       {visiblePages.map((page, idx, arr) => (
         <React.Fragment key={page}>
           {idx > 0 && arr[idx - 1] !== page - 1 && (
-            <span className="px-1 text-slate-400">...</span>
+            <span className={cn('px-1', isBotanical ? 'text-[#6D8371]' : 'text-slate-400')}>...</span>
           )}
           <Button
             variant={currentPage === page ? 'default' : 'outline'}
@@ -53,8 +62,12 @@ export function BlogPagination({
             className={cn(
               'h-11 w-11 rounded-full font-semibold transition-all duration-300',
               currentPage === page
-                ? 'bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20'
-                : 'border-slate-200 text-slate-600 hover:border-primary hover:text-primary'
+                ? isBotanical
+                  ? 'bg-[#2E6A41] hover:bg-[#153B24] text-white border-[#2E6A41] shadow-md shadow-[#153B24]/15'
+                  : 'bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20'
+                : isBotanical
+                  ? 'bg-[#FFFEF7] border-[#DCE4CE] text-[#2A4C35] hover:border-[#739653] hover:text-[#153B24] hover:bg-[#F3F7E8]'
+                  : 'border-slate-200 text-slate-600 hover:border-primary hover:text-primary'
             )}
           >
             {page}
@@ -67,7 +80,13 @@ export function BlogPagination({
         size="icon"
         disabled={currentPage === totalPages}
         onClick={() => onPageChange(currentPage + 1)}
-        className="rounded-full border-slate-200"
+        aria-label="Next page"
+        className={cn(
+          'rounded-full transition-colors',
+          isBotanical
+            ? 'bg-[#FFFEF7] border-[#DCE4CE] text-[#2A4C35] hover:border-[#739653] hover:text-[#153B24] hover:bg-[#F3F7E8]'
+            : 'border-slate-200'
+        )}
       >
         <ChevronRight className="h-5 w-5" />
       </Button>

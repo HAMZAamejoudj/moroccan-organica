@@ -2,6 +2,7 @@
 
 import { SafeImage } from '@/components/ui/safe-image';
 import React, { useState } from 'react';
+import { CursorSpotlight } from '@/components/ui/cursor-spotlight';
 
 interface ProductImageGalleryProps {
   images: string[];
@@ -15,7 +16,10 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
   return (
     <div className="space-y-4 flex flex-col items-center w-full">
       <div className="w-full flex justify-center">
-        <div className="relative rounded-2xl border border-emerald-100/70 bg-white shadow-sm overflow-hidden w-fit max-w-full flex items-center justify-center">
+        <CursorSpotlight
+          radiusClass="rounded-2xl"
+          className="relative rounded-2xl border border-emerald-100/70 bg-white shadow-sm overflow-hidden w-fit max-w-full flex items-center justify-center"
+        >
           <SafeImage
             src={activeImage}
             alt={alt}
@@ -25,7 +29,7 @@ export function ProductImageGallery({ images, alt }: ProductImageGalleryProps) {
             className="w-auto h-auto max-h-[360px] sm:max-h-[420px] lg:max-h-[460px] max-w-full object-contain block transition-transform duration-300 hover:scale-[1.01]"
             priority
           />
-        </div>
+        </CursorSpotlight>
       </div>
 
       {images.length > 1 && (

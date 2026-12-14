@@ -2,7 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Package, Mail, ArrowLeft } from "lucide-react";
+import { Package, Mail, ArrowLeft } from "lucide-react";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 import Link from "next/link";
 
 interface CheckoutSuccessClientProps {
@@ -23,7 +24,7 @@ export function CheckoutSuccessClient({ dict, lang, orderId }: CheckoutSuccessCl
                         {/* Success Icon */}
                         <div className="flex justify-center">
                             <div className="w-20 h-20 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center">
-                                <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
+                                <VerifiedBadgeIcon className="w-12 h-12" />
                             </div>
                         </div>
 

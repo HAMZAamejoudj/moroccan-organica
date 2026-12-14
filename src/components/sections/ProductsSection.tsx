@@ -47,12 +47,14 @@ interface ProductsSectionProps {
   data: ProductsContent;
   showCategories?: boolean;
   layout?: "sidebar" | "tabs" | "none";
+  transparentBackground?: boolean;
 }
 
 function ProductsSectionInner({
   data,
   showCategories = true,
   layout = "sidebar",
+  transparentBackground = false,
 }: ProductsSectionProps) {
   const content = data;
   const params = useParams();
@@ -156,7 +158,12 @@ function ProductsSectionInner({
   const isSidebarLayout = showCategories && layout === "sidebar";
 
   return (
-    <section id="products" className="section-padding bg-muted pt-6 md:pt-10">
+    <section
+      id="products"
+      className={`section-padding pt-6 md:pt-10 ${
+        transparentBackground ? "bg-transparent relative z-[2]" : "bg-muted"
+      }`}
+    >
       <div className="container-main">
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-10 md:mb-12">

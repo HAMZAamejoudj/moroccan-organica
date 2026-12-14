@@ -4,7 +4,7 @@ import React from 'react';
 import { JSONContent } from '@tiptap/core';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { BlogPostFull } from '@/types/blog';
 
 import { getValidImageUrl, getLocalizedHref } from '@/lib/utils';
@@ -49,37 +49,46 @@ export function BlogCard({ post, lang, translations }: BlogCardProps) {
   const description = descriptionSource ? descriptionSource.slice(0, 150) : '';
 
   return (
-    <article className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300">
-      <Link href={getLocalizedHref(`/blog-details/${post.slug}`, lang)} className="relative h-64 overflow-hidden">
-        <Image
-          src={imgSrc}
-          alt={title}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-          onError={() => setImgSrc(DEFAULT_IMAGE)}
-        />
-      </Link>
+    <article className="group flex flex-col h-full bg-[#FAFAEF] rounded-2xl overflow-hidden border border-[#D5DFC1] shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)] hover:-translate-y-1 hover:border-[#91B66D] hover:shadow-[0_14px_30px_-10px_rgba(21,59,36,0.16)] transition-all duration-300">
+      <div className="p-2.5 pb-0">
+        <Link
+          href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}
+          className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EEF3DF]"
+        >
+          <Image
+            src={imgSrc}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 380px"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            onError={() => setImgSrc(DEFAULT_IMAGE)}
+          />
+        </Link>
+      </div>
 
-      <div className={`flex flex-col flex-1 p-6 ${isArabic ? 'text-right' : ''}`} dir={isArabic ? 'rtl' : 'ltr'}>
-
+      <div className={`flex flex-col flex-1 p-5 pt-4 ${isArabic ? 'text-right' : ''}`} dir={isArabic ? 'rtl' : 'ltr'}>
         <Link href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}>
-          <p className="text-xl font-playfair font-bold text-slate-900 mb-3 group-hover:text-[#BC6C25] transition-colors line-clamp-2 min-h-[56px]">
+          <h2 className="text-lg sm:text-xl font-playfair font-bold text-[#153B24] mb-2.5 group-hover:text-[#2E6A41] transition-colors line-clamp-2 min-h-[52px]">
             {title}
-          </p>
+          </h2>
         </Link>
 
-        <p className="text-slate-600 text-sm line-clamp-2 mb-6 min-h-[44px]">
+        <p className="text-[#425B47] text-sm leading-relaxed line-clamp-2 mb-5 min-h-[44px]">
           {description}
         </p>
 
-        <div className="mt-auto flex items-center justify-end pt-4 border-t border-slate-50">
+        <div className="mt-auto flex items-center justify-end pt-3.5 border-t border-[#E6EDD9]">
           <Link
             href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}
-            className="text-[#BC6C25] text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all"
+            className="text-[#153B24] group-hover:text-[#2E6A41] text-sm font-semibold flex items-center gap-1.5 transition-colors"
           >
-            {translations.readMore}
+            <span>{translations.readMore}</span>
             <span className="sr-only">: {title}</span>
-            <ArrowRight className="h-4 w-4" />
+            {isArabic ? (
+              <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
+            ) : (
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            )}
           </Link>
         </div>
       </div>

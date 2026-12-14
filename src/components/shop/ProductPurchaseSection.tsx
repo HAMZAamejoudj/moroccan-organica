@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useCart } from "@/components/shop/CartContext";
+import { MagneticButton } from "@/components/ui/magnetic-button";
+import { CursorSpotlight } from "@/components/ui/cursor-spotlight";
 import type { ShopProductDB } from "@/types/product";
 import type { ShopProduct } from "@/data/shop-products";
 import { Check, ShoppingCart, MessageCircle } from "lucide-react";
@@ -340,34 +342,39 @@ export default function ProductPurchaseSection({
       </div>
 
       {/* Enlarged Specifications Box */}
-      <div className="rounded-3xl border border-emerald-100 bg-white/90 p-6 shadow-sm">
+      <CursorSpotlight
+        radiusClass="rounded-3xl"
+        className="rounded-3xl border border-emerald-100 bg-white/90 p-6 shadow-sm"
+      >
         <p className="text-sm md:text-base font-semibold uppercase tracking-[0.25em] text-emerald-600">
           {t.specs}
         </p>
         <p className="mt-2 text-base md:text-lg font-medium text-emerald-950/90 leading-relaxed">
           {t.certificationValue}
         </p>
-      </div>
+      </CursorSpotlight>
 
       {/* Action Buttons: Add to Cart & Chat on WhatsApp */}
       <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          className="flex-1 min-w-[220px] rounded-full border border-transparent bg-emerald-800 px-6 py-3.5 text-center text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-emerald-700 active:scale-[0.98] flex items-center justify-center gap-2"
-        >
-          {isAdded ? (
-            <>
-              <Check className="w-4 h-4 text-emerald-200" />
-              <span>{isRTL ? "تمت الإضافة للسلة!" : "Added to Cart!"}</span>
-            </>
-          ) : (
-            <>
-              <ShoppingCart className="w-4 h-4" />
-              <span>{t.addToCart}</span>
-            </>
-          )}
-        </button>
+        <MagneticButton className="flex-1 min-w-[220px]">
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="w-full rounded-full border border-transparent bg-emerald-800 px-6 py-3.5 text-center text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-emerald-700 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {isAdded ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-200" />
+                <span>{isRTL ? "تمت الإضافة للسلة!" : "Added to Cart!"}</span>
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="w-4 h-4" />
+                <span>{t.addToCart}</span>
+              </>
+            )}
+          </button>
+        </MagneticButton>
 
         <a
           href={whatsappUrl}

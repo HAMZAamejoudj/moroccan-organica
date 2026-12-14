@@ -1,15 +1,15 @@
 import React from 'react';
-import { Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { Leaf } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { getLocalizedHref } from '@/lib/utils';
 
 interface BlogHeroProps {
   title: string;
   subtitle: string;
-  searchPlaceholder: string;
-  searchValue: string;
-  onSearchChange: (value: string) => void;
+  searchPlaceholder?: string;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
   banner?: {
     title: string;
     subtitle: string;
@@ -22,58 +22,62 @@ interface BlogHeroProps {
 export function BlogHero({
   title,
   subtitle,
-  searchPlaceholder,
-  searchValue,
-  onSearchChange,
   banner,
   lang,
   backgroundImage = '/blog.webp',
 }: BlogHeroProps) {
+  const isRTL = lang === 'ar';
+
   return (
     <section
-      className="text-white py-20 md:py-32 pt-36 md:pt-48 relative overflow-hidden"
-      style={{
-        backgroundImage: `url('${backgroundImage}')`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
+      dir={isRTL ? 'rtl' : 'ltr'}
+      className="relative pt-24 pb-8 md:pt-28 md:pb-10"
     >
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-black/50" />
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full -ml-48 -mb-48 blur-3xl" />
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 text-center relative z-10">
+        <div className="max-w-4xl mx-auto">
+          {/* Compact preservation of original /blog.webp emblem */}
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <span
+              aria-hidden="true"
+              className="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-[#739653]/65"
+            />
+            <div className="relative h-7 w-7 overflow-hidden rounded-full border border-[#D5DFC1] shadow-xs">
+              <Image
+                src={backgroundImage}
+                alt={banner?.title || title}
+                fill
+                sizes="28px"
+                className="object-cover"
+              />
+            </div>
+            <span
+              aria-hidden="true"
+              className="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-[#739653]/65"
+            />
+          </div>
 
-      <div className="container mx-auto px-4 text-center relative z-10">
-        <div className="max-w-5xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-8 leading-tight uppercase tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-[42px] font-serif font-bold mb-3.5 leading-tight uppercase tracking-tight text-[#153B24]">
             {banner?.title || title}
           </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
+
+          {/* Subtle Botanical Divider */}
+          <div className="flex items-center justify-center gap-2.5 mb-3.5" aria-hidden="true">
+            <span className="h-px w-10 bg-[#C5D9A3]" />
+            <Leaf className="h-4 w-4 text-[#5D8A3E]" />
+            <span className="h-px w-10 bg-[#C5D9A3]" />
+          </div>
+
+          <p className="text-sm sm:text-base md:text-lg text-[#2A4C35] max-w-2xl mx-auto mb-6 font-medium leading-relaxed">
             {banner?.subtitle || subtitle}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
+          <div className="flex items-center justify-center">
             <Link
               href={getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang)}
-              className="btn-accent py-4 px-10 rounded-xl text-lg font-bold uppercase tracking-wide"
+              className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#E6B84C] to-[#D4A032] px-7 py-3 text-sm sm:text-base font-bold uppercase tracking-wide text-[#153B24] shadow-sm hover:brightness-105 transition-all"
             >
               {banner?.button || "Shop Now"}
             </Link>
-          </div>
-        </div>
-
-        <div className="max-w-xl mx-auto">
-          <div className="relative group">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-primary group-focus-within:text-accent transition-colors" />
-            <Input
-              type="text"
-              placeholder={searchPlaceholder}
-              value={searchValue}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="pl-14 pr-6 h-14 text-base rounded-full bg-white text-slate-900 border-0 shadow-xl focus-visible:ring-2 focus-visible:ring-accent placeholder:text-slate-400 transition-all"
-            />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 
 interface AboutSectionData {
   image: string;
@@ -72,7 +72,7 @@ const AboutSection = ({ data }: AboutSectionProps) => {
             <ul className="space-y-4 mb-8">
               {content.features.map((feature: string, index: number) => (
                 <li key={index} className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                  <VerifiedBadgeIcon className="w-5 h-5 mt-0.5 shrink-0" />
                   <span className="text-foreground">{feature}</span>
                 </li>
               ))}

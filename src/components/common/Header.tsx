@@ -7,12 +7,14 @@ import {
     ChevronRight,
     ChevronLeft,
     ArrowRight,
-    ArrowLeft
+    ArrowLeft,
+    ShoppingBag
 } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { benefitsData } from "@/data/benefits";
 import { getLocalizedHref } from "@/lib/utils";
 import { groupProductsForNavbar } from "@/data/categories";
@@ -34,6 +36,7 @@ interface HeaderProps {
 }
 
 const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
+    const pathname = usePathname() || "/";
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -83,7 +86,6 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
     ];
 
     const navLinks = [
-        { name: t('nav.home'), href: getLocalizedHref('/', lang), isRoute: true, title: "Home page" },
         {
             name: t('nav.products'),
             href: getLocalizedHref('/wholesale-of-moroccan-skincare', lang),
@@ -125,45 +127,82 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
     ];
 
     return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 border-b border-border/10 transition-all duration-300 ${isScrolled
-                ? "bg-secondary/95 backdrop-blur-md shadow-lg"
-                : "bg-secondary/95"
-                }`}
-        >
-            <div className="container mx-auto px-4">
-                <div className="flex items-center justify-between h-16 md:h-20">
-                    {/* Logo */}
-                    <Link href={getLocalizedHref('/', lang)} className="flex items-center cursor-pointer">
+        <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pt-2.5 pointer-events-none">
+            <div
+                className={`pointer-events-auto relative mx-auto max-w-[1480px] transition-all duration-300 border border-emerald-400/20 rounded-2xl ${isScrolled
+                    ? "shadow-[0_12px_32px_-10px_rgba(0,0,0,0.75)]"
+                    : "shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]"
+                    }`}
+                style={{
+                    background:
+                        "linear-gradient(90deg, rgba(10,19,13,0.97) 0%, rgba(16,32,21,0.96) 50%, rgba(10,19,13,0.97) 100%)",
+                    backdropFilter: "blur(14px)",
+                }}
+            >
+                {/* Subtle luxury top & bottom hairline accents */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+                >
+                    <div
+                        className="absolute inset-x-10 top-0 h-px"
+                        style={{ background: "linear-gradient(90deg, transparent, rgba(212,162,89,0.28), rgba(74,222,128,0.28), transparent)" }}
+                    />
+                    <div
+                        className="absolute inset-x-10 bottom-0 h-px"
+                        style={{ background: "linear-gradient(90deg, transparent, rgba(74,222,128,0.4), rgba(212,162,89,0.25), transparent)" }}
+                    />
+                </div>
+
+                <div className="relative z-10 px-4 lg:px-6 2xl:px-8">
+                <div className="flex items-center justify-between gap-4 xl:gap-5 2xl:gap-8 h-[68px] lg:h-[72px]">
+                    {/* Group 1 (Left): Logo */}
+                    <Link href={getLocalizedHref('/', lang)} className="flex items-center cursor-pointer shrink-0">
                         <Image
                             src="/images/logo.webp"
                             alt="Moroccan Organica"
                             title="Moroccan Organica - Organic Beauty Products"
-                            width={160}
-                            height={48}
+                            width={220}
+                            height={52}
                             priority
-                            className="h-10 md:h-12 w-auto object-contain"
+                            className="h-9 lg:h-10 2xl:h-11 w-auto max-w-[180px] 2xl:max-w-[215px] object-contain"
                         />
                     </Link>
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden xl:flex items-center gap-4 2xl:gap-6">
-                        {navLinks.map((link) => (
+                    {/* Group 2 (Center): Desktop Navigation */}
+                    <nav className="hidden xl:flex flex-1 items-center justify-center gap-1.5 xl:gap-2.5 2xl:gap-5 min-w-0">
+                        {navLinks.map((link) => {
+                            const isShop = link.href === getLocalizedHref('/shop', lang);
+                            const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+
+                            return (
                             <div
                                 key={link.href + link.name}
-                                className="relative"
+                                className="relative shrink-0"
                                 onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.name)}
                                 onMouseLeave={() => setOpenDropdown(null)}
                             >
                                 <Link
                                     href={link.href}
                                     title={link.title}
-                                    className={`flex items-center gap-1 text-sm 2xl:text-base font-semibold text-white uppercase tracking-wider hover:text-primary transition-colors duration-200 cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}
+                                    className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[12.5px] xl:text-[13px] 2xl:text-[14px] font-semibold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
+                                        isShop
+                                            ? "rounded-full px-4 py-1.5 text-[#14281b] font-bold shadow-[0_2px_12px_rgba(212,168,79,0.35)] hover:brightness-105"
+                                            : isActive
+                                                ? "rounded-xl px-2.5 2xl:px-3.5 py-1.5 bg-[#1a3d1f]/80 text-white border border-[#4ade80]/45 shadow-[0_0_12px_rgba(74,222,128,0.25)]"
+                                                : "rounded-xl px-2.5 2xl:px-3.5 py-1.5 text-white/90 hover:text-white hover:bg-white/5 border border-transparent"
+                                    } ${isRTL ? 'flex-row-reverse' : ''}`}
+                                    style={
+                                        isShop
+                                            ? { background: "linear-gradient(135deg, #ecd086 0%, #d4a84f 55%, #c29136 100%)" }
+                                            : undefined
+                                    }
                                 >
-                                    {link.name}
+                                    {isShop && <ShoppingBag className="w-4 h-4 shrink-0 text-[#14281b]" strokeWidth={2.2} />}
+                                    <span>{link.name}</span>
                                     {link.hasDropdown && (
                                         <ChevronDown
-                                            className={`w-3.5 h-3.5 opacity-70 transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
+                                            className={`w-3.5 h-3.5 shrink-0 opacity-75 transition-transform duration-200 ${openDropdown === link.name ? 'rotate-180' : ''}`}
                                         />
                                     )}
                                 </Link>
@@ -177,7 +216,12 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                 : 'left-0 xl:-left-44 2xl:-left-52'
                                         }`}
                                     >
-                                        <div className="bg-secondary/98 backdrop-blur-md border border-border/20 rounded-2xl shadow-2xl overflow-hidden w-[900px] xl:w-[980px] 2xl:w-[1060px] max-w-[calc(100vw-48px)]">
+                                        <div
+                                            className="border border-emerald-400/20 rounded-2xl shadow-2xl overflow-hidden w-[900px] xl:w-[980px] 2xl:w-[1060px] max-w-[calc(100vw-48px)] backdrop-blur-xl"
+                                            style={{
+                                                background: "linear-gradient(135deg, rgba(10,19,13,0.98) 0%, rgba(16,32,21,0.97) 100%)",
+                                            }}
+                                        >
                                             <div className={`flex ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                                                 {/* Left Column: Categories List */}
                                                 <div className="w-80 2xl:w-88 flex-shrink-0 bg-black/40 border-r border-border/10 p-4 space-y-1.5">
@@ -279,45 +323,53 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                     </div>
                                 )}
 
-                                {/* STANDARD DROPDOWN (Benefits, etc.) */}
+                                {/* STANDARD DROPDOWN (Benefits - 2-column grid) */}
                                 {link.hasDropdown && !link.isMegaMenu && openDropdown === link.name && (
                                     <div
-                                        className={`absolute top-full pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-200 ${isRTL ? 'right-0' : 'left-0'}`}
+                                        className={`absolute top-full pt-2.5 z-50 animate-in fade-in slide-in-from-top-1 duration-200 ${isRTL ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}
                                     >
-                                        <div className="bg-secondary border border-border/20 rounded-lg shadow-xl min-w-[240px] max-h-[400px] overflow-y-auto py-1 scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent">
-                                            {link.dropdownItems?.map((item) => (
-                                                <Link
-                                                    key={`${item.href}-${item.name}`}
-                                                    href={item.href}
-                                                    onClick={() => setOpenDropdown(null)}
-                                                    className={`block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-primary/20 transition-colors duration-150 cursor-pointer ${isRTL ? 'text-right' : 'text-left'}`}
-                                                >
-                                                    {item.name}
-                                                </Link>
-                                            ))}
+                                        <div
+                                            className="border border-emerald-400/20 rounded-2xl shadow-2xl w-[560px] lg:w-[640px] max-w-[calc(100vw-48px)] p-4 backdrop-blur-xl"
+                                            style={{
+                                                background: "linear-gradient(135deg, rgba(10,19,13,0.98) 0%, rgba(16,32,21,0.97) 100%)",
+                                            }}
+                                        >
+                                            <div className="grid grid-cols-2 gap-2">
+                                                {link.dropdownItems?.map((item) => (
+                                                    <Link
+                                                        key={`${item.href}-${item.name}`}
+                                                        href={item.href}
+                                                        onClick={() => setOpenDropdown(null)}
+                                                        className={`block px-3.5 py-2.5 rounded-xl text-sm text-gray-200 hover:text-white hover:bg-emerald-500/15 border border-transparent hover:border-emerald-400/25 transition-all duration-150 cursor-pointer ${isRTL ? 'text-right' : 'text-left'}`}
+                                                    >
+                                                        {item.name}
+                                                    </Link>
+                                                ))}
+                                            </div>
                                         </div>
                                     </div>
                                 )}
                             </div>
-                        ))}
+                            );
+                        })}
                     </nav>
 
-                    {/* Right Section */}
-                    <div className="hidden xl:flex items-center gap-3 2xl:gap-5">
+                    {/* Group 3 (Right): Utilities */}
+                    <div className="hidden xl:flex items-center shrink-0 gap-2.5 2xl:gap-4 pl-3.5 2xl:pl-5 border-l border-emerald-400/20">
                         <LanguageSwitcher />
                         <CartDrawer isRTL={isRTL} lang={lang} />
-                        <div className="flex items-center gap-2 2xl:gap-3">
+                        <div className="flex items-center gap-2">
                             {socialLinks.map((social) => (
                                 <Link
                                     key={social.href}
                                     href={social.href}
                                     target="_blank"
-                                    className="w-11 h-11 flex items-center justify-center transition-transform duration-200 hover:scale-105"
+                                    className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110 hover:bg-white/10"
                                     aria-label={social.label}
                                     title={social.label}
                                     style={{ color: social.color }}
                                 >
-                                    {social.icon("w-5 h-5")}
+                                    {social.icon("w-[18px] h-[18px]")}
                                 </Link>
                             ))}
                         </div>
@@ -473,6 +525,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                         </div>
                     </nav>
                 )}
+                </div>
             </div>
         </header>
     );

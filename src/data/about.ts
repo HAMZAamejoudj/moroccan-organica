@@ -78,6 +78,11 @@ export const aboutPageData = {
                 year: "2025",
                 title: "Industrial Growth & Global Presence",
                 description: "Scaling production capacity to meet worldwide demand while maintaining strict quality and sustainability standards."
+            },
+            {
+                year: "2026",
+                title: "Global Innovation & Sustainable Leadership",
+                description: "Expanding automated cold-press extraction, EU/US regulatory private-label packaging, and direct worldwide logistics from Marrakech."
             }
         ]
     },

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, FileCheck2, FlaskConical, PackageCheck, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, FileCheck2, FlaskConical, PackageCheck, ArrowRight } from "lucide-react";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 import InnerHero from "@/components/common/InnerHero";
 import { getLocalizedHref } from "@/lib/utils";
 import { buildAlternates } from "@/lib/seo/alternates";
@@ -231,7 +232,7 @@ export default async function QualityControlPage({ params }: { params: Promise<{
         <div className="container-main max-w-5xl mx-auto px-4">
           <div className="rounded-2xl bg-white border border-emerald-900/10 p-6 md:p-10 shadow-sm">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14332a]/10 text-[#14332a] text-xs font-bold uppercase tracking-wider mb-4">
-              <CheckCircle2 className="w-4 h-4 text-[#b87717]" />
+              <VerifiedBadgeIcon className="w-4 h-4 shrink-0" />
               {t.summaryBadge}
             </span>
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#14332a] mb-4">

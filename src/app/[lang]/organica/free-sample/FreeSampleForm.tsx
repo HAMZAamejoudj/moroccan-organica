@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Send, MessageCircle } from "lucide-react";
+import { Send, MessageCircle } from "lucide-react";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 import { TurnstileWidget } from "@/components/common/TurnstileWidget";
 
 interface FreeSampleFormProps {
@@ -152,7 +153,7 @@ export function FreeSampleForm({ lang }: FreeSampleFormProps) {
   if (submitted) {
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center space-y-4">
-        <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto" />
+        <VerifiedBadgeIcon className="w-12 h-12 mx-auto" />
         <h3 className="font-serif text-2xl font-bold text-[#14332a]">{t.successTitle}</h3>
         <p className="text-slate-700 max-w-lg mx-auto">{t.successBody}</p>
         <a

@@ -3,9 +3,7 @@
 import { motion, MotionProps } from "framer-motion";
 import {
     Download,
-    CheckCircle,
-    Leaf,
-    Sparkles,
+    Sun,
     Droplets,
     Shield,
     ClipboardList,
@@ -18,6 +16,7 @@ import {
     DollarSign
 } from "lucide-react";
 import Image from "next/image";
+import { VerifiedBadgeIcon } from "@/components/common/VerifiedBadgeIcon";
 import Link from "next/link";
 import { getLocalizedHref } from "@/lib/utils";
 
@@ -97,6 +96,12 @@ interface PrivateLabelData {
         title: string;
         description: string;
     };
+    labelDesign?: {
+        label: string;
+        title: string;
+        description: string;
+        highlights: string[];
+    };
     cta: {
         title: string;
         description: string;
@@ -110,8 +115,35 @@ interface PrivateLabelClientProps {
     lang: string;
 }
 
+const QualitySealIcon = ({ className = "w-7 h-7" }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+    >
+        <path
+            d="M12 2l1.8 1.2 2.15-.26 1.06 1.9 2.06.7.12 2.16 1.5 1.56-.84 2.01.64 2.08-1.61 1.45-.26 2.15-2.09.57-1.2 1.81L12 18.9l-2.33.43-1.2-1.81-2.09-.57-.26-2.15-1.61-1.45.64-2.08-.84-2.01 1.5-1.56.12-2.16 2.06-.7 1.06-1.9L10.2 3.2 12 2z"
+            fill="currentColor"
+        />
+        <path
+            d="M8.5 17.5L7 22l3-1.5L11.5 22l.5-3.5M15.5 17.5L17 22l-3-1.5L12.5 22l-.5-3.5"
+            fill="currentColor"
+        />
+        <circle cx="12" cy="10.6" r="4.3" fill="#ffffff" />
+        <path
+            d="M10.1 10.7l1.3 1.3 2.8-2.8"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        />
+    </svg>
+);
+
 const statIcons = [Users, Award, DollarSign];
-const featureIcons = [Leaf, Sparkles, Droplets, Shield];
+const featureIcons = [QualitySealIcon, Sun, Droplets, Shield];
 const processIcons = [ClipboardList, Palette, Cog];
 
 export default function PrivateLabelClient({ data, dict, lang }: PrivateLabelClientProps) {
@@ -157,6 +189,12 @@ export default function PrivateLabelClient({ data, dict, lang }: PrivateLabelCli
             conditions: data.terms.conditions.map((c, i) => ({ ...c, ...(dict.terms?.conditions?.[i] || {}) }))
         },
         compliance: { ...data.compliance, ...dict.compliance },
+        labelDesign: {
+            label: dict.labelDesign?.label ?? data.labelDesign?.label ?? "Label Design & Compliance",
+            title: dict.labelDesign?.title ?? data.labelDesign?.title ?? "Custom Commercial Labels Meeting EU & US Standards",
+            description: dict.labelDesign?.description ?? data.labelDesign?.description ?? "",
+            highlights: dict.labelDesign?.highlights ?? data.labelDesign?.highlights ?? []
+        },
         cta: { ...data.cta, ...dict.cta },
     };
 
@@ -400,7 +438,7 @@ export default function PrivateLabelClient({ data, dict, lang }: PrivateLabelCli
                                         transition={{ delay: index * 0.05, duration: 0.4 }}
                                     >
                                         <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 bg-primary/10 text-primary">
-                                            <CheckCircle className="w-6 h-6" />
+                                            <VerifiedBadgeIcon className="w-6 h-6" />
                                         </div>
                                         <span className="text-foreground text-base md:text-lg font-medium leading-snug">{advantage}</span>
                                     </motion.div>
@@ -506,6 +544,48 @@ export default function PrivateLabelClient({ data, dict, lang }: PrivateLabelCli
                     </div>
                 </div>
             </section>
+
+            {/* Section E2: Label Design & EU/US Compliance */}
+            {content.labelDesign.description && (
+                <section className="py-12 md:py-16 bg-muted/30">
+                    <div className="container-main">
+                        <motion.div
+                            className="max-w-4xl mx-auto bg-card border border-border rounded-2xl p-8 md:p-10 shadow-sm"
+                            {...fadeInUp}
+                        >
+                            <div className="flex flex-col md:flex-row gap-6 items-start">
+                                <div className="shrink-0 w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                                    <Palette className="w-7 h-7" />
+                                </div>
+                                <div className="flex-1">
+                                    <span className="inline-block text-primary font-semibold text-xs uppercase tracking-wider mb-2">
+                                        {content.labelDesign.label}
+                                    </span>
+                                    <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4">
+                                        {content.labelDesign.title}
+                                    </h2>
+                                    <p className="text-muted-foreground leading-relaxed text-base md:text-lg mb-6">
+                                        {content.labelDesign.description}
+                                    </p>
+                                    {content.labelDesign.highlights.length > 0 && (
+                                        <div className="grid sm:grid-cols-3 gap-3">
+                                            {content.labelDesign.highlights.map((item) => (
+                                                <div
+                                                    key={item}
+                                                    className="flex items-center gap-2.5 bg-background border border-border rounded-xl px-4 py-3"
+                                                >
+                                                    <VerifiedBadgeIcon className="w-4 h-4 shrink-0" />
+                                                    <span className="text-sm font-medium text-foreground">{item}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                </section>
+            )}
 
             {/* Section F: Compliance Alert */}
             <section className="py-12 bg-background">

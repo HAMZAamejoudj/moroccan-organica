@@ -25,29 +25,43 @@ export function ShopHero({
   return (
     <section
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="bg-primary/85 text-white py-12 md:py-16 pt-20 md:pt-24"
+      className="relative pt-24 pb-8 md:pt-28 md:pb-10"
     >
-      <div className="container mx-auto px-4 text-center">
-        <nav aria-label="Breadcrumb" className="mb-4 flex justify-center">
-          <ol className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80">
+      <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 text-center">
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-3 flex justify-center">
+          <ol className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#425B47]">
             <li>
-              <Link href={getLocalizedHref('/', lang)} className="hover:text-accent transition-colors">
+              <Link href={getLocalizedHref('/', lang)} className="hover:text-[#153B24] transition-colors">
                 {homeLabel}
               </Link>
             </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-accent font-medium" aria-current="page">
+            <li aria-hidden="true" className="text-[#739653]">/</li>
+            <li className="text-[#153B24] font-semibold" aria-current="page">
               {shopLabel}
             </li>
           </ol>
         </nav>
-        <p className="text-sm uppercase tracking-[0.3em] text-accent mb-3">
-          Organic · Fair Trade · Made in Morocco
-        </p>
-        <h1 className="text-3xl md:text-4xl font-playfair font-bold mb-4">
+
+        {/* Tagline with subtle golden lines */}
+        <div className="mb-3 flex items-center justify-center gap-3 sm:gap-4">
+          <span
+            aria-hidden="true"
+            className="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#C59A19]/65"
+          />
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#A87F12]">
+            Organic · Fair Trade · Made in Morocco
+          </p>
+          <span
+            aria-hidden="true"
+            className="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-[#C59A19]/65"
+          />
+        </div>
+
+        <h1 className="text-3xl md:text-4xl lg:text-[42px] leading-tight font-playfair font-bold text-[#153B24] mb-3.5">
           {title}
         </h1>
-        <p className="text-base md:text-lg text-white/90 max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base md:text-lg text-[#2A4C35] max-w-2xl mx-auto leading-relaxed">
           {subtitle}
         </p>
       </div>

@@ -75,6 +75,11 @@
         "year": "2025",
         "title": "Croissance industrielle & présence mondiale",
         "description": "Augmentation de la capacité de production pour répondre à la demande mondiale tout en maintenant des standards stricts de qualité et de durabilité."
+      },
+      {
+        "year": "2026",
+        "title": "Innovation Mondiale & Leadership Durable",
+        "description": "Expansion de l'extraction à froid automatisée, du packaging marque blanche conforme UE/USA et de la logistique directe depuis Marrakech."
       }
     ]
   },
@@ -129,5 +134,13 @@
     "title": "Opportunités de gros",
     "description": "Que vous soyez une petite structure ou un grand détaillant, nous offrons des prix de gros compétitifs et des options logistiques flexibles. Rejoignez‑nous pour faire découvrir la beauté des produits biologiques marocains au monde entier.",
     "cta": "Nous contacter"
+  },
+  "globalReach": {
+    "title": "De Marrakech, Maroc vers le Monde Entier",
+    "subtitle": "Exportation directe depuis notre site de Marrakech avec des délais rapides et un dédouanement sans tracas.",
+    "ctaTitle": "Collaborez avec le Leader de l'Export à Marrakech",
+    "ctaDescription": "Nous expédions nos huiles bio, argiles et soins marocains certifiés directement depuis Marrakech, Maroc vers l'Europe, le Royaume-Uni, les États-Unis et le monde entier.",
+    "ctaButton": "Contacter l'équipe à Marrakech",
+    "originLabel": "Marrakech, Maroc"
   }
 }

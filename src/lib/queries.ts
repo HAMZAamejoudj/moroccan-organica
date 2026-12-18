@@ -44,7 +44,7 @@ async function _getStaticPageBySystemName(systemName: string, lang: string) {
 export const getStaticPageBySystemName = async (systemName: string, lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getStaticPageBySystemName(systemName, lang),
-        [CACHE_TAGS.STATIC_PAGE(systemName), lang],
+        [CACHE_TAGS.STATIC_PAGE(systemName), `v2-${lang}`],
         { tags: [CACHE_TAGS.STATIC_PAGES, CACHE_TAGS.STATIC_PAGE(systemName)], revalidate: 2592000 }
     )();
 
@@ -263,7 +263,7 @@ async function _getTopSaleProducts(lang: string) {
 export const getTopSaleProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getTopSaleProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `topsale-v23-${lang}`],
+        [CACHE_TAGS.PRODUCTS, `topsale-v25-${lang}`],
         { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
     )();
 
@@ -348,7 +348,7 @@ async function _getWholesaleProducts(lang: string) {
 export const getWholesaleProducts = async (lang: string) => {
     const cachedResult = await unstable_cache(
         () => _getWholesaleProducts(lang),
-        [CACHE_TAGS.PRODUCTS, `wholesale-v4-${lang}`],
+        [CACHE_TAGS.PRODUCTS, `wholesale-v6-${lang}`],
         { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
     )();
 

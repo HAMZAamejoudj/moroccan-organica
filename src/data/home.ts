@@ -14,7 +14,7 @@ export const homePageData = {
                 heading: "ARGAN OIL OF ",
                 highlight: "Morocco",
                 description: "Argan oil for Hair, The Liquid Gold for your Skin, Hair, and Nails.",
-                image: "/images/slider/hero-authentic-argan-oil.webp"
+                image: "/images/slider/moroccan-argan-kernels-oil-wholesale.webp"
             },
             {
                 badge: "Global Export",
@@ -42,14 +42,14 @@ export const homePageData = {
                 heading: "Moroccan Rhassoul Clay in Powder",
                 highlight: "100% Organic",
                 description: "Moroccan Rhassoul clay is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/slider/slide_5.webp"
+                image: "/images/slider/moroccan-rhassoul-clay-wholesale.webp"
             },
             {
                 badge: "Traditional Spa",
                 heading: "Moroccan Black Soap",
                 highlight: "Wholesale in Africa",
                 description: "Moroccan BLACK SOAP with vitamin E is the best organic solution to keep your face and skin clean and soft.",
-                image: "/images/slider/slide_6.webp"
+                image: "/images/slider/moroccan-black-soap-beldi-wholesale.webp"
             }
         ],
         cta: {

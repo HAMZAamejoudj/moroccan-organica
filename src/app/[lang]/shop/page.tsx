@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getDictionary } from "@/lib/dictionaries";
 import { getProducts } from "@/actions/product.actions";
 import { getCategories } from "@/actions/category.actions";
@@ -14,16 +15,19 @@ type Params = Promise<{ lang: string }>;
 
 const SHOP_META_DEFAULTS = {
     en: {
-        title: "Shop Moroccan Organica - Premium Wholesale",
-        description: "Browse our collection of premium organic Moroccan products.",
+        title: "Wholesale Moroccan Cosmetics Shop | Bulk Argan Oil, Black Soap & Hydrosols",
+        description: "Buy wholesale Moroccan Argan oil, black soap, essential oils, hydrosols & botanical powders in bulk directly from Morocco. Certified organic & private label ready.",
+        directoryTitle: "Complete Wholesale Product Catalog Index",
     },
     fr: {
-        title: "Boutique Moroccan Organica - Vente en Gros Premium",
-        description: "Découvrez notre collection de produits cosmétiques bio marocains de première qualité.",
+        title: "Boutique Cosmétiques Marocains en Gros | Huile d’Argan, Savon Noir & Hydrolats",
+        description: "Achetez en gros huile d’argan bio, savon noir, huiles essentielles, hydrolats et poudres botaniques directement du Maroc. Vrac et marque blanche certifiés.",
+        directoryTitle: "Index Complet du Catalogue Grossiste",
     },
     ar: {
-        title: "متجر موروكان أورغانيكا - بيع بالجملة بريميوم",
-        description: "تصفح مجموعتنا المميزة من المنتجات المغربية العضوية الفاخرة.",
+        title: "متجر المنتجات المغربية بالجملة | زيت الأركان والصابون البلدي والمقطرات",
+        description: "تسوق بالجملة زيت الأركان المغربي العضوي، الصابون البلدي، الزيوت الأساسية، المقطرات والمساحيق الطبيعية مباشرة من المصنع بالمغرب مع التصدير والعلامة الخاصة.",
+        directoryTitle: "الفهرس الكامل لمنتجات المتجر بالجملة",
     },
 } as const;
 
@@ -48,8 +52,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const globalSeo = await getGlobalSeoSettings(lang);
     const defaults = SHOP_META_DEFAULTS[(lang as keyof typeof SHOP_META_DEFAULTS)] || SHOP_META_DEFAULTS.en;
 
-    const title = defaults.title;
-    const description = defaults.description;
+    const title = isValidMetaText(page?.translation?.metaTitle, 20) ? page!.translation!.metaTitle! : defaults.title;
+    const description = isValidMetaText(page?.translation?.metaDesc, 70)
+        ? clampMetaDescription(page!.translation!.metaDesc!)
+        : defaults.description;
     const keywords = page?.translation?.keywords || globalSeo?.translation?.defaultKeywords || "";
 
     return {
@@ -162,7 +168,7 @@ export default async function ShopPage({ params }: { params: Params }) {
     const homeLabel = lang === 'ar' ? 'الصفحة الرئيسية' : lang === 'fr' ? 'Accueil' : 'Home';
     const shopLabel = lang === 'ar' ? 'المتجر' : lang === 'fr' ? 'Boutique' : 'Shop';
 
-    const collectionProducts = slimProducts.slice(0, 30).map((p) => ({
+    const collectionProducts = slimProducts.map((p) => ({
         name: lang === 'ar' ? (p.nameAr || p.name) : lang === 'fr' ? (p.nameFr || p.name) : p.name,
         url: `https://www.moroccanorganica.com${getLocalizedHref(`/shop/${p.slug}`, lang)}`,
         image: p.image,
@@ -189,6 +195,37 @@ export default async function ShopPage({ params }: { params: Params }) {
                 categories={categories}
                 dict={dict as Record<string, unknown>}
             />
+            {/* Crawlable Wholesale Product Index — ensures 100% of paginated shop products have direct internal links for Googlebot */}
+            {slimProducts.length > 0 && (
+                <section className="bg-slate-50/70 border-t border-slate-200/70 py-8">
+                    <div className="container mx-auto px-4">
+                        <details className="group rounded-xl border border-slate-200/80 bg-white px-5 py-3.5 shadow-2xs">
+                            <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-semibold text-slate-700 hover:text-primary transition-colors">
+                                <span>{shopDefaults.directoryTitle} ({slimProducts.length})</span>
+                                <span className="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                            </summary>
+                            <nav aria-label={shopDefaults.directoryTitle} className="mt-4 pt-4 border-t border-slate-100">
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2 text-xs text-slate-600">
+                                    {slimProducts.map((p) => {
+                                        const pName = lang === 'ar' ? (p.nameAr || p.name) : lang === 'fr' ? (p.nameFr || p.name) : p.name;
+                                        return (
+                                            <li key={p.id} className="truncate">
+                                                <Link
+                                                    href={getLocalizedHref(`/shop/${p.slug}`, lang)}
+                                                    prefetch={false}
+                                                    className="hover:text-primary hover:underline transition-colors"
+                                                >
+                                                    {pName}
+                                                </Link>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </nav>
+                        </details>
+                    </div>
+                </section>
+            )}
         </>
     );
 }

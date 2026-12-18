@@ -301,7 +301,7 @@ function WholesaleCatalogInner({
                           {crumb.label}
                         </span>
                       ) : (
-                        <Link href={crumb.href} className="hover:text-[#153B24] transition-colors">
+                        <Link prefetch={false} href={crumb.href} className="hover:text-[#153B24] transition-colors">
                           {crumb.label}
                         </Link>
                       )}
@@ -530,7 +530,7 @@ function WholesaleCatalogInner({
                         )}
                       >
                         {/* Left Side — Product Photograph */}
-                        <Link
+                        <Link prefetch={false}
                           href={href}
                           aria-label={product.title}
                           className={cn(
@@ -542,7 +542,7 @@ function WholesaleCatalogInner({
                         >
                           <Image
                             src={product.imageSrc}
-                            alt={product.title}
+                            alt={`${product.title} - Moroccan Organica Wholesale`}
                             title={product.title}
                             fill
                             sizes={
@@ -557,7 +557,7 @@ function WholesaleCatalogInner({
                         {/* Right Side — Product Info + Circular Arrow */}
                         <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4 min-w-0">
                           <div>
-                            <Link href={href}>
+                            <Link prefetch={false} href={href}>
                               <h4 className="font-serif font-bold text-[#153B24] text-sm sm:text-[15px] leading-snug mb-1.5 group-hover:text-[#2E6A41] transition-colors line-clamp-2">
                                 {product.title}
                               </h4>
@@ -576,7 +576,7 @@ function WholesaleCatalogInner({
                             <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-[#5A745E] truncate">
                               {product.category}
                             </span>
-                            <Link
+                            <Link prefetch={false}
                               href={href}
                               aria-label={product.title}
                               className="h-7 w-7 shrink-0 rounded-full border border-[#C5D9A3] bg-white/70 flex items-center justify-center text-[#153B24] group-hover:bg-[#153B24] group-hover:text-white group-hover:border-[#153B24] transition-all duration-200"
@@ -665,7 +665,7 @@ function WholesaleCatalogInner({
               {/* Crawl-accessible links for all products across pages (SEO preservation) */}
               <div className="sr-only" aria-hidden="true">
                 {enrichedProducts.map((p) => (
-                  <Link key={`seo-${p.slug}`} href={getLocalizedHref(`/${p.basePath}/${p.slug}`, lang)}>
+                  <Link prefetch={false} key={`seo-${p.slug}`} href={getLocalizedHref(`/${p.basePath}/${p.slug}`, lang)}>
                     {p.title}
                   </Link>
                 ))}

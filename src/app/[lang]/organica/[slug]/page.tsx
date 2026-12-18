@@ -7,14 +7,13 @@ import { getProductBySlug, getRelatedProducts, getProducts } from "@/actions/pro
 import { getGlobalSeoSettings } from "@/lib/queries";
 import { Metadata } from "next";
 import AddToCartButton from "@/components/shop/AddToCartButton";
-import { ProductImageGallery } from "@/components/shop/ProductImageGallery";
 import { ShopProductDB } from "@/types/product";
 import { WholesaleQuoteForm } from "@/components/shop/WholesaleQuoteForm";
 import InnerHero from "@/components/common/InnerHero";
 import { HtmlContent } from "@/components/common/HtmlContent";
 import { getLocalizedHref } from "@/lib/utils";
 import { buildAlternates, buildLocalizedAlternates } from "@/lib/seo/alternates";
-import { breadcrumbSchema, webPageSchema, renderSchemas, extractFaqsFromHtml, faqPageSchema } from "@/lib/seo/schemas";
+import { breadcrumbSchema, webPageSchema, productSchema, renderSchemas, extractFaqsFromHtml, faqPageSchema } from "@/lib/seo/schemas";
 import { supabase } from "@/lib/supabase";
 
 export const revalidate = 2592000; // 30 days ISR (on-demand revalidation handles edits)
@@ -251,7 +250,24 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
     const productsLabel = lang === 'ar' ? 'المنتجات' : lang === 'fr' ? 'Produits' : 'Products';
     const faqItems = extractFaqsFromHtml(localizedDetails);
     const faqSchemaObj = faqItems.length > 0 ? faqPageSchema(faqItems) : null;
+    const seoImageAlt = localizedH1 || (isRTL
+        ? `${localizedName} بالجملة - مستحضرات تجميل مغربية عضوية من موروكان أورغانيكا`
+        : lang === 'fr'
+        ? `${localizedName} en Gros - Cosmétiques Bio Marocains par Moroccan Organica`
+        : `${localizedName} Wholesale - Authentic Moroccan Organic Cosmetics by Moroccan Organica`);
     const schemasToRender: object[] = [
+        productSchema({
+            name: localizedName || "",
+            description: (localizedDescription || "").replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 500),
+            image: product.image || "/images/logo.webp",
+            price: product.price || 18,
+            slug: slug,
+            lang: lang,
+            basePath: 'organica',
+            category: product.category,
+            sku: product.sku || product.id,
+            availability: product.isAvailable,
+        }),
         breadcrumbSchema([
             { name: homeLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/', lang)}` },
             { name: productsLabel, url: `https://www.moroccanorganica.com${getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}` },
@@ -281,7 +297,7 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
                 }}
             />
             <InnerHero
-                title={localizedDescription || localizedName || ""}
+                title={localizedName || ""}
                 description=""
                 badge={product.category}
                 backgroundImage={product.image || "/images/slider/hero-premium-organic-products.webp"}
@@ -305,12 +321,16 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
                     <article className="space-y-10 order-1 lg:order-2">
                         {/* Main Product Display */}
                         <div className="space-y-4">
-                            <ProductImageGallery images={galleryImages} alt={localizedName} />
-
-                            <div className="space-y-2">
+                            <div className="space-y-4">
                                 <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#606C38] leading-tight uppercase tracking-tight">
                                     {localizedH1 || localizedName}
                                 </h1>
+                                {localizedDescription && (
+                                    <HtmlContent
+                                        html={localizedDescription}
+                                        className="prose prose-emerald max-w-none text-slate-700 text-base md:text-lg leading-relaxed"
+                                    />
+                                )}
                             </div>
                         </div>
 

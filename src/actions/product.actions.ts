@@ -202,7 +202,7 @@ export async function getProducts(options?: {
 
   return unstable_cache(
     fetchProducts,
-    ['all-products-v2', options ? JSON.stringify(options) : 'default'],
+    ['all-products-v4', options ? JSON.stringify(options) : 'default'],
     { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
   )();
 }
@@ -243,7 +243,7 @@ export async function getProductBySlug(slug: string, lang: LanguageCode = 'en'):
 
   const cachedResult = await unstable_cache(
     getFromDb,
-    ['product-by-slug-v9', slug, lang],
+    ['product-by-slug-v10', slug, lang],
     { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${slug}`], revalidate: 2592000 }
   )();
 

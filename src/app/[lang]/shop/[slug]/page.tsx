@@ -120,16 +120,22 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         };
     }
 
-    const name = lang === 'ar' ? product.nameAr : product.name;
-    const description = lang === 'ar' ? product.descriptionAr : product.description;
+    const name = lang === 'ar' ? (product.nameAr || product.name) : (lang === 'fr' ? (product.nameFr || product.name) : product.name);
+    const description = lang === 'ar' ? (product.descriptionAr || product.description) : (lang === 'fr' ? (product.descriptionFr || product.description) : product.description);
+    const fallbackTitle = lang === 'ar'
+        ? `${name} بالجملة | موروكان أورغانيكا`
+        : lang === 'fr'
+        ? `${name} en Gros | Moroccan Organica`
+        : `${name} Wholesale | Bulk Morocco — Moroccan Organica`;
+    const cleanDesc = (product.metaDesc || description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
     return {
-        title: product.metaTitle || name,
-        description: product.metaDesc || description?.substring(0, 160),
+        title: product.metaTitle || fallbackTitle,
+        description: cleanDesc.substring(0, 160),
         keywords: product.keywords || undefined,
         openGraph: {
-            title: product.metaTitle || name,
-            description: product.metaDesc || description?.substring(0, 160),
+            title: product.metaTitle || fallbackTitle,
+            description: cleanDesc.substring(0, 160),
             images: product.ogImage ? [product.ogImage] : (product.image ? [product.image] : (globalSeo?.ogImage ? [globalSeo.ogImage] : [])),
             url: `https://www.moroccanorganica.com${getLocalizedHref(`/shop/${slug}`, lang)}`,
         },
@@ -286,30 +292,35 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
         minimumFractionDigits: 2,
     });
 
-    const localizedName = isRTL ? product.nameAr : product.name;
+    const localizedName = isRTL ? (product.nameAr || product.name) : (lang === 'fr' ? (product.nameFr || product.name) : product.name);
     const localizedH1 = isRTL ? product.h1Ar : (lang === 'fr' ? product.h1Fr : product.h1);
-    const localizedDescription = isRTL ? product.descriptionAr : product.description;
+    const localizedDescription = isRTL ? (product.descriptionAr || product.description) : (lang === 'fr' ? (product.descriptionFr || product.description) : product.description);
     const localizedDetails = isRTL ? product.detailsAr : (lang === 'fr' ? product.detailsFr : product.details);
+    const seoImageAlt = localizedH1 || (isRTL
+        ? `${localizedName} بالجملة - منتجات تجميل مغربية عضوية من موروكان أورغانيكا`
+        : lang === 'fr'
+        ? `${localizedName} en Gros - Cosmétiques Bio du Maroc par Moroccan Organica`
+        : `${localizedName} Wholesale - Authentic Organic Moroccan Cosmetics by Moroccan Organica`);
 
     const galleryImages = [product.image, ...product.gallery].filter(Boolean);
 
 
     return (
         <main dir={isRTL ? "rtl" : "ltr"} className="container-main pt-24 md:pt-28 pb-16 space-y-12">
-            {/* Product + Breadcrumb Structured Data */}
-            <Script
+            {/* Product + Breadcrumb Structured Data (Server-rendered in raw HTML for Googlebot) */}
+            <script
                 id="product-schema"
-                strategy="afterInteractive"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
                     __html: renderSchemas(
                         productSchema({
                             name: localizedName,
-                            description: (localizedDescription || '').substring(0, 500),
+                            description: (localizedDescription || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 500),
                             image: product.image,
                             price: product.price,
                             slug: slug,
                             lang: lang,
+                            basePath: 'shop',
                             category: product.category,
                             sku: product.sku || product.id,
                             availability: product.isAvailable,
@@ -325,13 +336,13 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
             <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
                 <ol className="flex flex-wrap items-center gap-2">
                     <li>
-                        <Link href={getLocalizedHref('/', lang)} className="hover:text-emerald-700 transition-colors">
+                        <Link href={getLocalizedHref('/', lang)} prefetch={false} className="hover:text-emerald-700 transition-colors">
                             {isRTL ? "الصفحة الرئيسية" : lang === 'fr' ? "Accueil" : "Home"}
                         </Link>
                     </li>
                     <li aria-hidden="true">/</li>
                     <li>
-                        <Link href={getLocalizedHref('/shop', lang)} className="hover:text-emerald-700 transition-colors">
+                        <Link href={getLocalizedHref('/shop', lang)} prefetch={false} className="hover:text-emerald-700 transition-colors">
                             {t.breadcrumbHome}
                         </Link>
                     </li>
@@ -341,7 +352,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
             </nav>
 
             <section className="grid gap-8 lg:gap-12 lg:grid-cols-2 items-start">
-                <ProductImageGallery images={galleryImages} alt={localizedName} />
+                <ProductImageGallery images={galleryImages} alt={seoImageAlt} />
 
                 <div className="flex flex-col gap-6">
                     <div>
@@ -374,26 +385,27 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
             <section className="space-y-6">
                 <div className="flex items-center justify-between">
                     <h2 className="heading-display text-2xl text-emerald-950">{t.relatedTitle}</h2>
-                    <Link href={getLocalizedHref('/shop', lang)} className="text-sm font-semibold text-emerald-700 hover:underline">
+                    <Link href={getLocalizedHref('/shop', lang)} prefetch={false} className="text-sm font-semibold text-emerald-700 hover:underline">
                         {t.backToShop}
                     </Link>
                 </div>
                 {relatedProducts.length > 0 ? (
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         {relatedProducts.map((item) => {
-                            const itemName = isRTL ? item.nameAr : item.name;
-                            const itemDesc = isRTL ? item.descriptionAr : item.description;
+                            const itemName = isRTL ? (item.nameAr || item.name) : (lang === 'fr' ? (item.nameFr || item.name) : item.name);
+                            const itemDesc = isRTL ? (item.descriptionAr || item.description) : (lang === 'fr' ? (item.descriptionFr || item.description) : item.description);
                             const itemHref = getLocalizedHref(`/shop/${item.slug}`, lang);
+                            const itemAlt = `${itemName} - Wholesale Moroccan Organica`;
 
                             return (
                                 <article
                                     key={item.id}
                                     className="group flex h-full flex-col rounded-2xl border border-emerald-100 bg-white/90 shadow-sm transition hover:-translate-y-1 hover:shadow-lg overflow-hidden"
                                 >
-                                    <Link href={itemHref} className="aspect-square overflow-hidden rounded-t-2xl relative block bg-slate-50/60 p-4" aria-label={itemName}>
+                                    <Link href={itemHref} prefetch={false} className="aspect-square overflow-hidden rounded-t-2xl relative block bg-slate-50/60 p-4" aria-label={itemName}>
                                         <Image
                                             src={item.image}
-                                            alt={itemName}
+                                            alt={itemAlt}
                                             fill
                                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                                             className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
@@ -404,7 +416,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
                                         <p className="text-xs uppercase tracking-[0.3em] text-emerald-500">
                                             {item.category}
                                         </p>
-                                        <Link href={itemHref} aria-label={itemName}>
+                                        <Link href={itemHref} prefetch={false} aria-label={itemName}>
                                             <h3 className="text-lg font-semibold text-emerald-900 group-hover:text-emerald-700 transition-colors line-clamp-2">
                                                 {itemName}
                                             </h3>
@@ -418,6 +430,7 @@ export default async function ProductDetailPage({ params }: { params: Params }) 
                                             </p>
                                             <Link
                                                 href={itemHref}
+                                                prefetch={false}
                                                 className="rounded-full border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:border-emerald-600 hover:text-emerald-900"
                                                 aria-label={`${t.viewDetails}: ${itemName}`}
                                             >

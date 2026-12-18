@@ -50,7 +50,7 @@ const SidebarItem: React.FC<SidebarItemExtendedProps> = ({
   collapsed = false,
 }) => {
   const content = (
-    <Link
+    <Link prefetch={false}
       href={href}
       onClick={onClick}
       className={cn(
@@ -161,7 +161,7 @@ export function BlogLayout({
           'flex h-20 items-center justify-between border-b border-slate-50 shrink-0',
           isSidebarCollapsed ? 'lg:px-4' : 'px-8'
         )}>
-          <Link
+          <Link prefetch={false}
             href="/blog/admin"
             className="flex items-center gap-3 group transition-all duration-300"
           >
@@ -286,7 +286,7 @@ export function BlogLayout({
               className="rounded-xl text-accent font-bold hover:bg-accent/5 gap-2"
               asChild
             >
-              <Link href="/blog" target="_blank">
+              <Link prefetch={false} href="/blog" target="_blank">
                 <span className="hidden sm:inline">View Blog</span>
                 <ChevronRight className="h-4 w-4" />
               </Link>

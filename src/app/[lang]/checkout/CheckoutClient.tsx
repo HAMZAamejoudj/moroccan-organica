@@ -333,7 +333,7 @@ export function CheckoutClient({ dict, lang }: CheckoutClientProps) {
                         <p className="text-muted-foreground mb-6">
                             {isRTL ? "أضف منتجات إلى سلة التسوق قبل إتمام الطلب" : "Add products to your cart before checkout"}
                         </p>
-                        <Link href={`/${lang}/shop`}>
+                        <Link prefetch={false} href={`/${lang}/shop`}>
                             <Button className="w-full">
                                 <ArrowLeft className="w-4 h-4 mr-2" />
                                 {dict.backToShop || "Back to Shop"}
@@ -738,11 +738,11 @@ export function CheckoutClient({ dict, lang }: CheckoutClientProps) {
 
                                     <p className="text-xs text-center text-muted-foreground mt-4">
                                         {dict.terms || "By placing your order, you agree to our"}{" "}
-                                        <Link href={`/${lang}/terms-conditions`} className="underline hover:text-primary">
+                                        <Link prefetch={false} href={`/${lang}/terms-conditions`} className="underline hover:text-primary">
                                             {dict.termsLink || "Terms of Service"}
                                         </Link>{" "}
                                         {dict.and || "and"}{" "}
-                                        <Link href={`/${lang}/privacy-policy`} className="underline hover:text-primary">
+                                        <Link prefetch={false} href={`/${lang}/privacy-policy`} className="underline hover:text-primary">
                                             {dict.privacyLink || "Privacy Policy"}
                                         </Link>
                                         .

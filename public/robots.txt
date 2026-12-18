@@ -1,20 +1,12 @@
-# Allow legitimate search engines
-User-agent: Googlebot
+﻿# All search engines AND all AI crawlers are allowed (SEO + visibility in ChatGPT, Perplexity, Claude, Gemini)
+User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login
 
-User-agent: Googlebot-Image
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: DuckDuckBot
-Allow: /
-
-# Block aggressive SEO scrapers & crawlers that waste CPU / bandwidth
+# Only aggressive SEO-tool scrapers are blocked (no search or AI value, just bandwidth drain)
 User-agent: AhrefsBot
 Disallow: /
 
@@ -30,23 +22,10 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-User-agent: Bytespider
-Disallow: /
-
 User-agent: DataForSeoBot
-Disallow: /
-
-User-agent: CCBot
 Disallow: /
 
 User-agent: BLEXBot
 Disallow: /
-
-# General rules for all crawlers
-User-agent: *
-Disallow: /admin
-Disallow: /admin/
-Disallow: /api/
-Disallow: /login
 
 Sitemap: https://www.moroccanorganica.com/sitemap.xml

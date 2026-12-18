@@ -269,7 +269,7 @@ export function BlogPageClient({
                             {/* Crawlable links for all articles across pages (SEO preservation) */}
                             <div className="sr-only" aria-hidden="true">
                                 {initialPosts.map((post) => (
-                                    <Link key={`seo-${post.id}`} href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}>
+                                    <Link prefetch={false} key={`seo-${post.id}`} href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}>
                                         {post.title}
                                     </Link>
                                 ))}

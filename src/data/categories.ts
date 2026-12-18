@@ -260,6 +260,12 @@ export const PRODUCT_TO_SUBCATEGORY_MAP: Record<string, { categoryId: string; su
   'moroccan-black-soap-suppliers-wholesale': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
   'authentic-moroccan-kessa-exfoliating-glove': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
   'aker-fassi-clay-pot-mini-tagine-lip-stain': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'moroccan-aker-fassi-sabounia-soap-mask-wholesale': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'sabounia-marocaine-aker-fassi-savon-masque-gros': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'moroccan-aker-fassi-sabounia-wholesale-ar': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'moroccan-nila-sabounia-blue-soap-mask-wholesale': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'sabounia-marocaine-nila-bleu-savon-masque-gros': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
+  'moroccan-nila-sabounia-wholesale-ar': { categoryId: 'cat_body_scrubs', subcategoryId: 'moroccan-hammam' },
 
   // 5. Face Masks -> Clay Masks
   'moroccan-ghassoul-clay-powder-wholesale': { categoryId: 'cat_face_masks', subcategoryId: 'clay-masks' },
@@ -281,6 +287,9 @@ export const PRODUCT_TO_SUBCATEGORY_MAP: Record<string, { categoryId: string; su
   'moroccan-sidr-jujubier-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
   'moroccan-sweet-basil-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
   'moroccan-licorice-reglisse-hydrosol-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'herbal-hydrosols' },
+  'moroccan-dried-damask-rosebuds-kelaat-mgouna-wholesale': { categoryId: 'cat_hydrolats', subcategoryId: 'floral-waters' },
+  'boutons-de-rose-de-damas-seches-maroc-gros': { categoryId: 'cat_hydrolats', subcategoryId: 'floral-waters' },
+  'moroccan-dried-damask-rosebuds-wholesale-ar': { categoryId: 'cat_hydrolats', subcategoryId: 'floral-waters' },
 
   // 7. Amlo
   'moroccan-amlou-with-almond-and-honey': { categoryId: 'cat_amlo', subcategoryId: 'moroccan-amlou' },

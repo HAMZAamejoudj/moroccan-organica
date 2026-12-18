@@ -94,13 +94,13 @@ export function CheckoutSuccessClient({ dict, lang, orderId }: CheckoutSuccessCl
 
                         {/* Action Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-                            <Link href={`/${lang}/shop`}>
+                            <Link prefetch={false} href={`/${lang}/shop`}>
                                 <Button variant="outline" className="w-full sm:w-auto">
                                     <ArrowLeft className="w-4 h-4 mr-2" />
                                     {isRTL ? "العودة إلى المتجر" : "Back to Shop"}
                                 </Button>
                             </Link>
-                            <Link href={`/${lang}`}>
+                            <Link prefetch={false} href={`/${lang}`}>
                                 <Button className="w-full sm:w-auto btn-accent">
                                     {isRTL ? "الصفحة الرئيسية" : "Home"}
                                 </Button>

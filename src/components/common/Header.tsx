@@ -157,7 +157,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                 <div className="relative z-10 px-4 lg:px-6 2xl:px-8">
                 <div className="flex items-center justify-between gap-4 xl:gap-5 2xl:gap-8 h-[68px] lg:h-[72px]">
                     {/* Group 1 (Left): Logo */}
-                    <Link href={getLocalizedHref('/', lang)} className="flex items-center cursor-pointer shrink-0">
+                    <Link prefetch={false} href={getLocalizedHref('/', lang)} className="flex items-center cursor-pointer shrink-0">
                         <Image
                             src="/images/logo.webp"
                             alt="Moroccan Organica"
@@ -182,7 +182,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                 onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.name)}
                                 onMouseLeave={() => setOpenDropdown(null)}
                             >
-                                <Link
+                                <Link prefetch={false}
                                     href={link.href}
                                     title={link.title}
                                     className={`flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[12.5px] xl:text-[13px] 2xl:text-[14px] font-semibold uppercase tracking-wide transition-all duration-200 cursor-pointer ${
@@ -263,7 +263,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                                 {activeGroup?.name}
                                                             </h4>
                                                         </div>
-                                                        <Link
+                                                        <Link prefetch={false}
                                                             href={getLocalizedHref(`/wholesale-of-moroccan-skincare?category=${activeGroup?.slug}`, lang)}
                                                             onClick={() => setOpenDropdown(null)}
                                                             className={`text-xs 2xl:text-sm font-semibold text-primary hover:text-primary/80 transition-colors flex items-center gap-1 ${isRTL ? 'flex-row-reverse' : ''}`}
@@ -276,7 +276,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                     {/* Products Grid directly (Clean & Simple) */}
                                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 2xl:gap-3.5">
                                                         {activeGroup?.allProducts.map((prod) => (
-                                                            <Link
+                                                            <Link prefetch={false}
                                                                 key={prod.slug}
                                                                 href={getLocalizedHref(prod.href, lang)}
                                                                 onClick={() => setOpenDropdown(null)}
@@ -311,7 +311,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                 <span>
                                                     {lang === 'ar' ? 'مستحضرات تجميل مغربية عضوية 100% معتمدة بالجملة' : lang === 'fr' ? 'Cosmétiques marocains 100% bio et certifiés pour la vente en gros' : '100% Certified organic Moroccan cosmetics available for wholesale & bulk'}
                                                 </span>
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}
                                                     onClick={() => setOpenDropdown(null)}
                                                     className="font-bold text-primary hover:underline flex items-center gap-1"
@@ -336,7 +336,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                         >
                                             <div className="grid grid-cols-2 gap-2">
                                                 {link.dropdownItems?.map((item) => (
-                                                    <Link
+                                                    <Link prefetch={false}
                                                         key={`${item.href}-${item.name}`}
                                                         href={item.href}
                                                         onClick={() => setOpenDropdown(null)}
@@ -360,7 +360,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                         <CartDrawer isRTL={isRTL} lang={lang} />
                         <div className="flex items-center gap-2">
                             {socialLinks.map((social) => (
-                                <Link
+                                <Link prefetch={false}
                                     key={social.href}
                                     href={social.href}
                                     target="_blank"
@@ -432,7 +432,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                                     {isCatOpen && (
                                                                         <div className={`space-y-1.5 py-2 ${isRTL ? 'pr-3' : 'pl-3'}`}>
                                                                             {group.allProducts.map((prod) => (
-                                                                                <Link
+                                                                                <Link prefetch={false}
                                                                                     key={prod.slug}
                                                                                     href={getLocalizedHref(prod.href, lang)}
                                                                                     onClick={() => setIsMenuOpen(false)}
@@ -441,7 +441,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                                                     {prod.name}
                                                                                 </Link>
                                                                             ))}
-                                                                            <Link
+                                                                            <Link prefetch={false}
                                                                                 href={getLocalizedHref(`/wholesale-of-moroccan-skincare?category=${group.slug}`, lang)}
                                                                                 onClick={() => setIsMenuOpen(false)}
                                                                                 className={`inline-flex items-center gap-1 text-[11px] font-semibold text-primary underline pt-1 ${isRTL ? 'flex-row-reverse' : ''}`}
@@ -455,7 +455,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                             );
                                                         })}
 
-                                                        <Link
+                                                        <Link prefetch={false}
                                                             href={getLocalizedHref('/wholesale-of-moroccan-skincare', lang)}
                                                             onClick={() => setIsMenuOpen(false)}
                                                             className="block text-center mt-3 py-2 px-3 rounded-md bg-primary/20 text-primary text-xs font-bold hover:bg-primary/30 transition-colors"
@@ -474,7 +474,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                                 >
                                                     <div className={`flex flex-col gap-1 py-2 ${isRTL ? 'pr-4' : 'pl-4'}`}>
                                                         {link.dropdownItems?.map((item) => (
-                                                            <Link
+                                                            <Link prefetch={false}
                                                                 key={`${item.href}-${item.name}`}
                                                                 href={item.href}
                                                                 className={`text-sm text-gray-400 hover:text-primary transition-colors duration-150 py-1.5 cursor-pointer ${isRTL ? 'text-right' : 'text-left'}`}
@@ -488,7 +488,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                             )}
                                         </div>
                                     ) : (
-                                        <Link
+                                        <Link prefetch={false}
                                             href={link.href}
                                             title={link.title}
                                             className={`flex items-center gap-1 text-sm font-medium text-white uppercase tracking-wide hover:text-primary transition-colors duration-200 py-2 cursor-pointer ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
@@ -507,7 +507,7 @@ const Header = ({ dict, lang, topProducts = [] }: HeaderProps) => {
                                 </div>
                                 <div className="flex items-center gap-3">
                                     {socialLinks.map((social) => (
-                                        <Link
+                                        <Link prefetch={false}
                                             key={social.href}
                                             href={social.href}
                                             target="_blank"

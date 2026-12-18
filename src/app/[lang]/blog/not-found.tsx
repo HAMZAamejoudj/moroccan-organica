@@ -65,7 +65,7 @@ export default function BlogNotFound() {
                         transition={{ duration: 0.6, delay: 0.5 }}
                         className="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4"
                     >
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/blog', lang)}
                             className="px-12 py-4 bg-forest text-white rounded-lg font-serif italic text-lg hover:bg-forest-dark transition-all shadow-xl group flex items-center gap-3"
                         >
@@ -73,7 +73,7 @@ export default function BlogNotFound() {
                             <ArrowLeft className={`size-5 transition-transform group-hover:-translate-x-1 ${isRTL ? 'rotate-180 group-hover:translate-x-1' : ''}`} />
                         </Link>
 
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/', lang)}
                             className="px-8 py-4 border-b-2 border-transparent hover:border-forest text-forest font-medium transition-all"
                         >

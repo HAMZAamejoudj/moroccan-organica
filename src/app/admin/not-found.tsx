@@ -59,7 +59,7 @@ export default function AdminNotFound() {
         </div>
 
         <div className="w-full flex flex-col gap-3">
-          <Link
+          <Link prefetch={false}
             href={`/${lang}/admin`}
             className="w-full py-4 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all flex items-center justify-center gap-3 shadow-xl"
           >
@@ -67,7 +67,7 @@ export default function AdminNotFound() {
             {isRTL ? 'لوحة التحكم الرئيسية' : 'Admin Dashboard'}
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href={`/${lang}`}
             className="w-full py-4 bg-white text-slate-600 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
           >

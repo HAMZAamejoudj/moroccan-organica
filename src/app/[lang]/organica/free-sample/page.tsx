@@ -259,7 +259,7 @@ export default async function FreeSamplePage({ params }: { params: Promise<{ lan
           <FreeSampleForm lang={lang} />
 
           <div className="text-center">
-            <Link
+            <Link prefetch={false}
               href={getLocalizedHref("/organica/quality-control", lang)}
               className="text-[#14332a] font-semibold underline underline-offset-4 hover:text-[#b87717] transition-colors"
             >

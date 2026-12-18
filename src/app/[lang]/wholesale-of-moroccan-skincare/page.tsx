@@ -47,7 +47,15 @@ export default async function WholesaleSkincarePage({ params }: { params: Promis
         lang === 'fr' ? "Produits les plus vendus" :
             "TOP SELLING PRODUCTS";
 
-    const items = wholesaleProducts.length > 0 ? wholesaleProducts : homePageData.productsSection.items.map((item, i) => ({
+    const slimWholesale = wholesaleProducts.map((p: any) => ({
+        ...p,
+        description: (p.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220),
+        descriptionEn: '',
+        descriptionAr: '',
+        gallery: [],
+    }));
+
+    const items = slimWholesale.length > 0 ? slimWholesale : homePageData.productsSection.items.map((item, i) => ({
         ...item,
         ...dict.productsSection.items?.[i] || {}
     }));

@@ -51,6 +51,11 @@ const ProductCard = ({
   const imageSrc = getValidImageUrl(
     typeof image === "string" ? image : (image as StaticImageData).src
   );
+  const seoAlt = lang === 'ar'
+    ? `${title} بالجملة - موروكان أورغانيكا`
+    : lang === 'fr'
+    ? `${title} en Gros - Moroccan Organica`
+    : `${title} Wholesale - Moroccan Organica`;
 
   const handleAddToCart = () => {
     if (!id || price === undefined) return;
@@ -78,14 +83,14 @@ const ProductCard = ({
       {/* Image - Aspect Ratio */}
       <div className="relative aspect-square rounded-xl overflow-hidden bg-muted/20">
         {slug ? (
-          <Link 
+          <Link prefetch={false} 
             href={getLocalizedHref(`/${basePath}/${slug}`, lang as string)} 
             className="absolute inset-0 z-0"
             aria-label={title}
           >
             <Image
               src={imageSrc}
-              alt={title}
+              alt={seoAlt}
               title={title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
@@ -122,7 +127,7 @@ const ProductCard = ({
       {/* Content */}
       <div className="p-6 flex flex-col grow relative z-10 bg-card">
         {slug ? (
-          <Link 
+          <Link prefetch={false} 
             href={getLocalizedHref(`/${basePath}/${slug}`, lang as string)}
             aria-label={title}
           >

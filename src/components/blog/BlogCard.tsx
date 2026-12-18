@@ -51,7 +51,7 @@ export function BlogCard({ post, lang, translations }: BlogCardProps) {
   return (
     <article className="group flex flex-col h-full bg-[#FAFAEF] rounded-2xl overflow-hidden border border-[#D5DFC1] shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)] hover:-translate-y-1 hover:border-[#91B66D] hover:shadow-[0_14px_30px_-10px_rgba(21,59,36,0.16)] transition-all duration-300">
       <div className="p-2.5 pb-0">
-        <Link
+        <Link prefetch={false}
           href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}
           className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EEF3DF]"
         >
@@ -67,7 +67,7 @@ export function BlogCard({ post, lang, translations }: BlogCardProps) {
       </div>
 
       <div className={`flex flex-col flex-1 p-5 pt-4 ${isArabic ? 'text-right' : ''}`} dir={isArabic ? 'rtl' : 'ltr'}>
-        <Link href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}>
+        <Link prefetch={false} href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}>
           <h2 className="text-lg sm:text-xl font-playfair font-bold text-[#153B24] mb-2.5 group-hover:text-[#2E6A41] transition-colors line-clamp-2 min-h-[52px]">
             {title}
           </h2>
@@ -78,7 +78,7 @@ export function BlogCard({ post, lang, translations }: BlogCardProps) {
         </p>
 
         <div className="mt-auto flex items-center justify-end pt-3.5 border-t border-[#E6EDD9]">
-          <Link
+          <Link prefetch={false}
             href={getLocalizedHref(`/blog-details/${post.slug}`, lang)}
             className="text-[#153B24] group-hover:text-[#2E6A41] text-sm font-semibold flex items-center gap-1.5 transition-colors"
           >

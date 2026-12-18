@@ -13,6 +13,11 @@ import { ArrowLeft } from 'lucide-react';
 import type { BlogPostFull } from "@/types/blog";
 import { getValidImageUrl, getLocalizedHref } from '@/lib/utils';
 import { BlogCard } from '@/components/blog/BlogCard';
+import {
+    HERO_BOTANICAL_BG_STYLE,
+    HERO_IMAGE_CARD_CLASS,
+    SplitHeroBackdrop,
+} from '@/components/common/SplitHeroBackdrop';
 import { articleSchema, breadcrumbSchema, faqPageSchema, extractFaqsFromHtml, renderSchemas } from '@/lib/seo/schemas';
 import { buildAlternates } from '@/lib/seo/alternates';
 import { supabase } from '@/lib/supabase';
@@ -163,57 +168,75 @@ export default async function BlogPostPage({ params }: PageProps) {
                 }}
             />
             {/* Post Header */}
-            <div className="relative min-h-[460px] md:min-h-[540px] w-full flex items-end pt-28 md:pt-36 pb-14 md:pb-20">
-                <BlogHeaderImage
-                    src={featuredImageUrl}
-                    alt={title}
-                    defaultImage="/images/placeholder.svg"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/30" />
-                <div className="relative z-10 w-full">
-                    <div className="container mx-auto px-4">
-                        <div className="max-w-4xl mx-auto text-center">
-                            <nav aria-label="Breadcrumb" className="mb-5 flex justify-center">
-                                <ol className={`inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-white/85 ${isArabic ? 'flex-row-reverse' : ''}`}>
+            <section
+                dir={isArabic ? 'rtl' : 'ltr'}
+                className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden"
+                style={HERO_BOTANICAL_BG_STYLE}
+            >
+                <SplitHeroBackdrop />
+                <div className="relative z-10 container mx-auto max-w-[1440px] px-4 sm:px-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <div className="lg:col-span-6 space-y-5 text-start">
+                            <nav aria-label="Breadcrumb">
+                                <ol className="inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-[#2A4C35]/80">
                                     <li>
-                                        <Link href={getLocalizedHref('/', lang)} className="hover:text-[#F9E28B] transition-colors">
+                                        <Link prefetch={false} href={getLocalizedHref('/', lang)} className="hover:text-[#153B24] transition-colors">
                                             {isArabic ? 'الصفحة الرئيسية' : (isFrench ? 'Accueil' : 'Home')}
                                         </Link>
                                     </li>
                                     <li aria-hidden="true">/</li>
                                     <li>
-                                        <Link href={getLocalizedHref('/blog', lang)} className="hover:text-[#F9E28B] transition-colors">
+                                        <Link prefetch={false} href={getLocalizedHref('/blog', lang)} className="hover:text-[#153B24] transition-colors">
                                             {isArabic ? 'مقالات' : 'Blog'}
                                         </Link>
                                     </li>
                                     <li aria-hidden="true">/</li>
-                                    <li className="text-[#F9E28B] font-medium line-clamp-1 max-w-[260px] sm:max-w-md" aria-current="page">
+                                    <li className="text-[#426621] font-semibold line-clamp-1 max-w-[240px] sm:max-w-md" aria-current="page">
                                         {title}
                                     </li>
                                 </ol>
                             </nav>
-                            <Link
-                                href={getLocalizedHref('/blog', lang)}
-                                className={`inline-flex items-center gap-2 text-white/90 hover:text-white mb-6 transition-colors bg-white/15 backdrop-blur-md px-4 py-2 rounded-full text-sm ${isArabic ? 'flex-row-reverse' : ''}`}
-                            >
-                                <ArrowLeft className={`h-4 w-4 ${isArabic ? 'rotate-180' : ''}`} />
-                                {dict.backToBlog as string}
-                            </Link>
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-white mb-8 leading-tight text-center drop-shadow-sm" dir={isArabic ? 'rtl' : 'ltr'}>
+
+                            <div>
+                                <Link
+                                    prefetch={false}
+                                    href={getLocalizedHref('/blog', lang)}
+                                    className="inline-flex items-center gap-2 text-[#153B24] hover:text-[#426621] transition-colors bg-[#E4EDC7]/90 border border-[#C5D9A3] px-4 py-2 rounded-full text-sm font-semibold shadow-xs"
+                                >
+                                    <ArrowLeft className={`h-4 w-4 ${isArabic ? 'rotate-180' : ''}`} />
+                                    {dict.backToBlog as string}
+                                </Link>
+                            </div>
+
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-playfair font-bold text-[#153B24] leading-tight">
                                 {title}
                             </h1>
-                            <div className="flex justify-center mt-4">
+
+                            <div className="w-16 h-[2px] bg-[#C59A19] rounded-full" />
+
+                            <div className="pt-1">
                                 <Link
+                                    prefetch={false}
                                     href={getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang)}
-                                    className="bg-[#F9E28B] text-[#114232] font-bold py-3 px-8 rounded-xl text-base sm:text-lg hover:scale-105 transition-all duration-300 uppercase tracking-wide shadow-xl"
+                                    className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#E6B84C] to-[#D4A032] text-[#153B24] font-bold py-3.5 px-7 text-sm sm:text-base hover:brightness-105 transition-all duration-300 uppercase tracking-wide shadow-md"
                                 >
                                     {(dict.banner as any)?.button || "Explore Wholesale"}
                                 </Link>
                             </div>
                         </div>
+
+                        <div className="lg:col-span-6">
+                            <div className={HERO_IMAGE_CARD_CLASS}>
+                                <BlogHeaderImage
+                                    src={featuredImageUrl}
+                                    alt={title}
+                                    defaultImage="/images/placeholder.svg"
+                                />
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <div className="container mx-auto px-4 py-20">
                 <div className="flex flex-col xl:flex-row gap-16 justify-center">
@@ -256,7 +279,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                             <h2 className="text-2xl md:text-3xl font-playfair font-bold text-slate-900" dir={isArabic ? 'rtl' : 'ltr'}>
                                 {(dict.relatedPosts as string) || 'Related Posts'}
                             </h2>
-                            <Link href={getLocalizedHref('/blog', lang)} className="text-[#BC6C25] font-semibold text-sm hover:underline">
+                            <Link prefetch={false} href={getLocalizedHref('/blog', lang)} className="text-[#BC6C25] font-semibold text-sm hover:underline">
                                 {dict.backToBlog as string}
                             </Link>
                         </div>

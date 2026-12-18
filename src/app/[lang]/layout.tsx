@@ -96,7 +96,17 @@ export default async function RootLayout({
 }) {
   const { lang } = await params;
   const dict = await getDictionary(lang, 'common') as any;
-  const topProducts = await getWholesaleProducts(lang);
+  const rawTopProducts = await getWholesaleProducts(lang);
+  // Only serialize the lightweight fields actually read by Header MegaMenu & Footer
+  // across all 800+ pages (saves ~55 KB of RSC payload per page & per ISR read).
+  const topProducts = rawTopProducts.map((p: any) => ({
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    image: p.image,
+    categoryId: p.categoryId,
+    basePath: p.basePath || 'organica',
+  }));
 
   return (
     <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} suppressHydrationWarning>

@@ -83,10 +83,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     }))
   };
 
+  const slimTopSaleProducts = topSaleProducts.map((p: any) => ({
+    ...p,
+    description: (p.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220),
+    descriptionEn: '',
+    descriptionAr: '',
+    gallery: [],
+  }));
+
   const productsData = {
     ...homePageData.productsSection,
     ...dict.productsSection,
-    items: topSaleProducts.length > 0 ? topSaleProducts : homePageData.productsSection.items.map((item, i) => ({
+    items: slimTopSaleProducts.length > 0 ? slimTopSaleProducts : homePageData.productsSection.items.map((item, i) => ({
       ...item,
       ...dict.productsSection.items[i]
     }))

@@ -74,14 +74,14 @@ export default function ShopNotFound() {
                         transition={{ duration: 0.6, delay: 0.4 }}
                         className="flex flex-col sm:flex-row items-center justify-center gap-5"
                     >
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/shop', lang)}
                             className="btn-primary px-12 py-4 rounded-full text-lg font-medium group transition-all"
                         >
                             {isRTL ? 'العودة للمتجر' : isFR ? 'Voir tous les produits' : 'Browse All Products'}
                         </Link>
 
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/contact', lang)}
                             className="px-12 py-4 rounded-full bg-white border border-emerald-100 text-forest font-semibold hover:shadow-lg transition-all"
                         >

@@ -1063,7 +1063,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                                 {t.ctaDesc}
                             </p>
                             <div className="pt-4">
-                                <Link
+                                <Link prefetch={false}
                                     href={`/${lang}/contact`}
                                     className="inline-flex items-center gap-2 btn-accent hover:scale-105 transition-all text-white font-bold py-3.5 px-8 rounded-full shadow-lg text-sm uppercase tracking-wider"
                                 >

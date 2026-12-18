@@ -294,7 +294,7 @@ export default function FaqClient({ lang, dict }: FaqClientProps) {
               <p className="text-sm md:text-base text-gray-300 mb-8 leading-relaxed italic">
                 {dict.cta.description}
               </p>
-              <Link
+              <Link prefetch={false}
                 href={`/${lang}/contact`}
                 className="inline-block btn-accent hover:scale-105 transition-all text-white font-bold py-3.5 px-8 rounded-full shadow-lg text-sm uppercase tracking-wider"
               >

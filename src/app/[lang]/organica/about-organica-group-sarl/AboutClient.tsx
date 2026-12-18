@@ -8,6 +8,12 @@ import Image from "next/image";
 import Link from "next/link";
 import CertificationSlider from "@/components/common/CertificationSlider";
 import JourneyStickyGrid from "@/components/sections/JourneyStickyGrid";
+import { OrganicSectionTransition } from "@/components/common/OrganicSectionTransition";
+import {
+    HERO_BOTANICAL_BG_STYLE,
+    HERO_IMAGE_CARD_CLASS,
+    SplitHeroBackdrop,
+} from "@/components/common/SplitHeroBackdrop";
 
 interface Principle {
     title: string;
@@ -239,58 +245,99 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
     };
 
     return (
-        <div className="min-h-screen bg-background">
+        <div
+            className="min-h-screen overflow-x-clip"
+            style={{
+                background: `
+                    radial-gradient(ellipse at 10% 10%, rgba(165, 196, 126, 0.28), transparent 40%),
+                    radial-gradient(ellipse at 90% 30%, rgba(190, 215, 150, 0.22), transparent 40%),
+                    linear-gradient(180deg, #F7F8EC 0%, #FAFBF0 50%, #EEF3DF 100%)
+                `,
+            }}
+        >
             {/* Section A: Hero & Intro */}
-            <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0">
-                    <Image
-                        src={content.hero.bgImage || "/images/about/hero-logistics.webp"}
-                        alt="Hero background"
-                        fill
-                        className="object-cover object-center"
-                        priority
-                    />
-                    <div className="absolute inset-0 bg-linear-to-r from-secondary/55 via-secondary/35 to-secondary/15" />
-                </div>
+            <section
+                className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden"
+                style={HERO_BOTANICAL_BG_STYLE}
+            >
+                <SplitHeroBackdrop />
 
-                <div className="container-main relative z-10 py-14 md:py-20">
-                    <motion.div
-                        className="text-center max-w-4xl mx-auto"
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                            {content.hero.title}
-                        </h1>
-                    </motion.div>
+                <div className="container-main relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <motion.div
+                            className="lg:col-span-6 space-y-5 text-start"
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7 }}
+                        >
+                            {content.hero.subtitle && (
+                                <span className="inline-block px-4 py-1.5 rounded-full bg-[#E4EDC7]/90 border border-[#C5D9A3] text-[#153B24] font-semibold text-xs uppercase tracking-wider shadow-xs">
+                                    {content.hero.subtitle}
+                                </span>
+                            )}
+                            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold text-[#153B24] leading-tight">
+                                {content.hero.title}
+                            </h1>
+                            <div className="w-16 h-[2px] bg-[#C59A19] rounded-full" />
+                            {content.hero.description && (
+                                <p className="text-base sm:text-lg text-[#2A4C35] max-w-xl leading-relaxed font-medium">
+                                    {content.hero.description}
+                                </p>
+                            )}
+                        </motion.div>
+
+                        <motion.div
+                            className="lg:col-span-6"
+                            initial={{ opacity: 0, scale: 0.96 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.7, delay: 0.1 }}
+                        >
+                            <div className={HERO_IMAGE_CARD_CLASS}>
+                                <Image
+                                    src={content.hero.bgImage || "/images/about/moroccanorganica-dhl-global-export-marrakech.webp"}
+                                    alt={content.hero.title}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 50vw"
+                                    className="object-cover object-center"
+                                    priority
+                                />
+                            </div>
+                        </motion.div>
+                    </div>
                 </div>
             </section>
 
             {/* Section A2: Wholesale Statement */}
-            <section className="bg-white">
-                <div className="container-main py-3 md:py-4 text-center">
-                    <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-primary uppercase tracking-wide mb-3">
+            <section className="relative bg-[#FAFBF0]/95 border-b border-[#D5DFC1]/70">
+                <div className="container-main py-6 md:py-8 text-center">
+                    <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-[#153B24] uppercase tracking-wide mb-3">
                         {content.wholesale.title}
                     </h2>
-                    <p className="max-w-5xl mx-auto text-base md:text-xl text-muted-foreground leading-relaxed">
+                    <p className="max-w-5xl mx-auto text-base md:text-xl text-[#425B47] leading-relaxed">
                         {highlightPrivateLabel(content.wholesale.description)}
                     </p>
                 </div>
             </section>
 
             {/* Section B: Who We Are */}
-            <section className="py-10 md:py-14 lg:py-16 bg-card pt-6 md:pt-8">
-                <div className="container-main">
+            <section className="relative py-12 md:py-16 lg:py-20 bg-[#F7F8EC] overflow-x-clip">
+                <img
+                    src="/images/shop-botanical-top-left.webp"
+                    alt=""
+                    aria-hidden="true"
+                    style={{ width: 'clamp(80px, 12vw, 180px)' }}
+                    className="pointer-events-none select-none absolute top-2 -left-2 z-0 h-auto object-contain opacity-65"
+                />
+                <div className="container-main relative z-10">
                     <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                         <motion.div {...fadeInUp}>
-                            <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                            <span className="inline-block px-3.5 py-1 rounded-full bg-[#E4EDC7] border border-[#C5D9A3] text-[#2E6A41] font-semibold text-xs uppercase tracking-wider mb-3">
                                 {content.whoWeAre.label}
                             </span>
-                            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+                            <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-[#153B24] mb-6">
                                 {content.whoWeAre.title}
                             </h2>
-                            <p className="text-body text-muted-foreground leading-relaxed text-lg">
+                            <p className="text-body text-[#425B47] leading-relaxed text-lg">
                                 {highlightKeywords(content.whoWeAre.description, ["organic cosmetics products"])}
                             </p>
                         </motion.div>
@@ -302,7 +349,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                             viewport={{ once: true }}
                             transition={{ duration: 0.6 }}
                         >
-                            <div className="relative overflow-hidden rounded-t-[100px] rounded-b-2xl shadow-xl">
+                            <div className="relative overflow-hidden rounded-t-[100px] rounded-b-2xl shadow-xl border border-[#D5DFC1]">
                                 <Image
                                     src={content.whoWeAre.image || "/images/about/argan-oil.webp"}
                                     alt="Moroccan organic products"
@@ -311,24 +358,26 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                     className="w-full h-[400px] md:h-[500px] object-cover"
                                 />
                             </div>
-                            <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
-                            <div className="absolute -top-4 -right-4 w-32 h-32 bg-accent/10 rounded-full blur-2xl" />
+                            <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-[#91B66D]/30 rounded-full blur-2xl" />
+                            <div className="absolute -top-4 -right-4 w-32 h-32 bg-[#E6B84C]/20 rounded-full blur-2xl" />
                         </motion.div>
                     </div>
                 </div>
             </section>
 
+            <OrganicSectionTransition variant="A" />
+
             {/* Section C: Our Principles */}
-            <section className="py-10 md:py-14 lg:py-16 bg-background">
-                <div className="container-main">
+            <section className="relative py-12 md:py-16 lg:py-20 bg-[#EEF3DF]/70">
+                <div className="container-main relative z-10">
                     <motion.div className="text-center mb-12" {...fadeInUp}>
-                        <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                        <span className="inline-block px-3.5 py-1 rounded-full bg-[#E4EDC7] border border-[#C5D9A3] text-[#2E6A41] font-semibold text-xs uppercase tracking-wider mb-3">
                             {content.values.label}
                         </span>
-                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-[#153B24] mb-4">
                             {content.values.title}
                         </h2>
-                        <p className="text-body text-muted-foreground max-w-2xl mx-auto text-lg">
+                        <p className="text-body text-[#425B47] max-w-2xl mx-auto text-lg">
                             {content.values.description}
                         </p>
                     </motion.div>
@@ -339,19 +388,19 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                             return (
                                 <motion.div
                                     key={principle.title}
-                                    className="bg-card rounded-2xl p-8 text-center shadow-sm hover:shadow-lg transition-all duration-300 border border-border"
+                                    className="bg-[#FAFAEF]/95 rounded-2xl p-8 text-center shadow-[0_8px_24px_-10px_rgba(21,59,36,0.10)] hover:shadow-[0_14px_30px_-10px_rgba(21,59,36,0.16)] hover:-translate-y-1 hover:border-[#91B66D] transition-all duration-300 border border-[#D5DFC1]"
                                     initial={{ opacity: 0, y: 30 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.15, duration: 0.5 }}
                                 >
-                                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                                        <Icon className="w-8 h-8 text-primary" />
+                                    <div className="w-16 h-16 rounded-full bg-[#E4EDC7] border border-[#C5D9A3] flex items-center justify-center mx-auto mb-6">
+                                        <Icon className="w-8 h-8 text-[#2E6A41]" />
                                     </div>
-                                    <h3 className="font-serif text-2xl font-bold text-foreground mb-3">
+                                    <h3 className="font-serif text-2xl font-bold text-[#153B24] mb-3">
                                         {principle.title}
                                     </h3>
-                                    <p className="text-muted-foreground leading-relaxed">
+                                    <p className="text-[#425B47] leading-relaxed">
                                         {principle.description}
                                     </p>
                                 </motion.div>
@@ -372,27 +421,34 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
 
 
             {/* Section E2: Cooperatives & Fair Trade */}
-            <section className="section-padding bg-background">
-                <div className="container-main">
+            <section className="section-padding bg-[#F7F8EC] relative overflow-x-clip">
+                <img
+                    src="/images/shop-botanical-top-right.webp"
+                    alt=""
+                    aria-hidden="true"
+                    style={{ width: 'clamp(80px, 12vw, 180px)' }}
+                    className="pointer-events-none select-none absolute top-4 -right-2 z-0 h-auto object-contain opacity-65"
+                />
+                <div className="container-main relative z-10">
                     <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
                         <motion.div className="space-y-6" {...fadeInUp}>
                             <div>
-                                <h3 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">
+                                <h3 className="font-serif text-3xl md:text-4xl font-bold text-[#153B24] mb-4">
                                     {content.cooperatives.title}
                                 </h3>
-                                <p className="text-lg text-muted-foreground leading-relaxed">
+                                <p className="text-lg text-[#425B47] leading-relaxed">
                                     {content.cooperatives.description}
                                 </p>
                             </div>
 
-                            <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
-                                <h4 className="font-serif text-2xl font-semibold text-foreground mb-3">
+                            <div className="bg-[#FAFAEF]/95 border border-[#D5DFC1] rounded-2xl p-6 shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)]">
+                                <h4 className="font-serif text-2xl font-semibold text-[#153B24] mb-3">
                                     {content.cooperatives.fairTitle}
                                 </h4>
-                                <ul className="space-y-2 text-muted-foreground">
+                                <ul className="space-y-2 text-[#425B47]">
                                     {content.cooperatives.fairPrinciples.map((item) => (
                                         <li key={item} className="flex items-start gap-3">
-                                            <div className="mt-1 w-2 h-2 rounded-full bg-primary" />
+                                            <div className="mt-2 w-2 h-2 rounded-full bg-[#5D8A3E] shrink-0" />
                                             <span className="text-base leading-relaxed">{item}</span>
                                         </li>
                                     ))}
@@ -410,9 +466,9 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                             {content.cooperatives.paragraphs.map((paragraph, idx) => (
                                 <div
                                     key={idx}
-                                    className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
+                                    className="bg-[#FAFAEF]/95 border border-[#D5DFC1] rounded-2xl p-6 shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)] hover:border-[#91B66D] hover:shadow-md transition-all duration-300"
                                 >
-                                    <p className="text-base md:text-lg text-foreground leading-relaxed space-x-0">
+                                    <p className="text-base md:text-lg text-[#2A4C35] leading-relaxed space-x-0">
                                         {renderWithHighlights(paragraph)}
                                     </p>
                                 </div>
@@ -422,11 +478,13 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                 </div>
             </section>
 
+            <OrganicSectionTransition variant="B" />
+
             {/* Section F: Why Choose Us */}
-            <section className="py-10 md:py-14 lg:py-16 bg-card">
+            <section className="py-12 md:py-16 lg:py-20 bg-[#EEF3DF]/70">
                 <div className="container-main">
                     <motion.div className="text-center mb-12" {...fadeInUp}>
-                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+                        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-[#153B24]">
                             {content.promise.title}
                         </h2>
                     </motion.div>
@@ -438,9 +496,9 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                 <motion.div
                                     key={item.title}
                                     layout
-                                    className={`group rounded-2xl bg-background border transition-all duration-300 overflow-hidden cursor-pointer ${isOpen
-                                        ? "border-primary shadow-lg ring-1 ring-primary/20"
-                                        : "border-border hover:border-primary/50 hover:shadow-md"
+                                    className={`group rounded-2xl bg-[#FAFAEF] border transition-all duration-300 overflow-hidden cursor-pointer ${isOpen
+                                        ? "border-[#5D8A3E] shadow-lg ring-1 ring-[#91B66D]/30"
+                                        : "border-[#D5DFC1] hover:border-[#91B66D] hover:shadow-md"
                                         }`}
                                     onMouseEnter={() => setOpenPromise(item.title)}
                                     onMouseLeave={() => setOpenPromise(null)}
@@ -450,19 +508,19 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                     transition={{ delay: index * 0.1, duration: 0.4 }}
                                 >
                                     <div className="p-6 flex items-start gap-4">
-                                        <div className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${isOpen ? "bg-primary text-white" : "bg-primary/10 text-primary group-hover:bg-primary/20"
+                                        <div className={`shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-300 ${isOpen ? "bg-[#2E6A41] text-white" : "bg-[#E4EDC7] text-[#2E6A41] group-hover:bg-[#D5DFC1]"
                                             }`}>
                                             <StampCheckIcon className="w-6 h-6" />
                                         </div>
 
                                         <div className="flex-1 pt-1">
                                             <div className="flex items-center justify-between gap-4 mb-2">
-                                                <h3 className={`font-serif text-lg font-bold transition-colors duration-300 ${isOpen ? "text-primary" : "text-foreground group-hover:text-primary"
+                                                <h3 className={`font-serif text-lg font-bold transition-colors duration-300 ${isOpen ? "text-[#2E6A41]" : "text-[#153B24] group-hover:text-[#2E6A41]"
                                                     }`}>
                                                     {item.title}
                                                 </h3>
                                                 <ChevronDown
-                                                    className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180 text-primary" : ""
+                                                    className={`w-5 h-5 text-[#5D8A3E] transition-transform duration-300 ${isOpen ? "rotate-180 text-[#2E6A41]" : ""
                                                         }`}
                                                 />
                                             </div>
@@ -475,7 +533,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                                         exit={{ height: 0, opacity: 0 }}
                                                         transition={{ duration: 0.3, ease: "easeInOut" }}
                                                     >
-                                                        <p className="text-muted-foreground leading-relaxed pt-2 pb-1 border-t border-border/50 mt-3">
+                                                        <p className="text-[#425B47] leading-relaxed pt-2 pb-1 border-t border-[#E6EDD9] mt-3">
                                                             {item.description}
                                                         </p>
                                                     </motion.div>
@@ -491,16 +549,16 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
             </section>
 
             {/* Section G: Our Products */}
-            <section className="py-12 md:py-16 bg-background">
+            <section className="py-12 md:py-16 bg-[#F7F8EC]">
                 <div className="container-main">
                     <motion.div className="max-w-4xl mx-auto text-center" {...fadeInUp}>
-                        <span className="inline-block text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                        <span className="inline-block px-3.5 py-1 rounded-full bg-[#E4EDC7] border border-[#C5D9A3] text-[#2E6A41] font-semibold text-xs uppercase tracking-wider mb-3">
                             {content.offer.label}
                         </span>
-                        <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-6">
+                        <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#153B24] mb-6">
                             {content.offer.title}
                         </h2>
-                        <p className="text-body text-muted-foreground leading-relaxed text-lg">
+                        <p className="text-body text-[#425B47] leading-relaxed text-lg">
                             {highlightKeywords(content.offer.description, [
                                 "MoroccanOrganica",
                                 "Argan oil",
@@ -542,7 +600,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                                 {content.globalReach.ctaDescription}
                             </p>
                             <div className="pt-2">
-                                <Link
+                                <Link prefetch={false}
                                     href={`/${lang}/contact`}
                                     className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#14332a] hover:bg-[#0e241d] text-white font-semibold text-sm md:text-base transition-colors shadow-lg"
                                 >
@@ -692,7 +750,7 @@ export default function AboutClient({ data, dict, lang }: AboutClientProps) {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.98 }}
                         >
-                            <Link
+                            <Link prefetch={false}
                                 href={`/${lang}/contact`}
                                 className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-bronze text-white font-semibold text-lg shadow-lg hover:shadow-xl hover:bg-bronze-dark transition-all duration-300"
                             >

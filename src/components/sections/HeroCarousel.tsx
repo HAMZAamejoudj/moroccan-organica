@@ -539,7 +539,7 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                       "linear-gradient(135deg, #f0cf65 0%, #DDB64D 55%, #C59A19 100%)",
                   }}
                 >
-                  <Link href={getLocalizedHref("/organica/essential-oils-wholesale-suppliers", lang)}>
+                  <Link prefetch={false} href={getLocalizedHref("/organica/essential-oils-wholesale-suppliers", lang)}>
                     {cta.quote}
                     {isRtl ? (
                       <ArrowLeft className="ms-2 w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -553,7 +553,7 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                   variant="outline"
                   className="rounded-xl px-7 py-6 text-sm sm:text-base font-semibold border border-[#153B24]/25 text-[#153B24] bg-[#F1F5D9]/70 hover:bg-[#E3EDC1] hover:border-[#153B24]/45 hover:text-[#153B24] transition-all"
                 >
-                  <Link href={getLocalizedHref("/shop", lang)}>{cta.view}</Link>
+                  <Link prefetch={false} href={getLocalizedHref("/shop", lang)}>{cta.view}</Link>
                 </Button>
               </div>
 

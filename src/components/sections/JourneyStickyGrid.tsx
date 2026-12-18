@@ -35,8 +35,8 @@ const GRID_IMAGES = [
     alt: "Organica Group certified manufacturing facility",
   },
   {
-    src: "/images/about/hero-logistics.webp",
-    alt: "International export and freight logistics",
+    src: "/images/about/moroccanorganica-dhl-global-export-marrakech.webp",
+    alt: "MoroccanOrganica wholesale orders loaded for DHL international export from Marrakech, Morocco",
   },
   {
     src: "/images/service/bulk-processing-facility.webp",

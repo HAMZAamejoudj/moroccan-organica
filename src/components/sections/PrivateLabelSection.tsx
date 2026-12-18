@@ -237,7 +237,7 @@ const PrivateLabelSection = ({ data, lang = "en" }: PrivateLabelSectionProps) =>
                                 </div>
 
                                 <div className="pt-2">
-                                    <Link
+                                    <Link prefetch={false}
                                         href={getLocalizedHref("/shop", lang)}
                                         className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#398B16] hover:bg-[#2F7512] text-white font-semibold text-sm sm:text-base shadow-sm transition-all"
                                     >

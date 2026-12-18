@@ -23,6 +23,11 @@ export function ShopCard({ product, lang, translations }: ShopCardProps) {
   const isRTL = lang === 'ar';
   const localizedName = (lang === 'ar' ? product.nameAr : (lang === 'fr' ? product.nameFr : product.name)) || product.name;
   const localizedDescription = (lang === 'ar' ? product.descriptionAr : (lang === 'fr' ? product.descriptionFr : product.description)) || product.description;
+  const seoAlt = isRTL
+    ? `${localizedName} بالجملة - موروكان أورغانيكا`
+    : lang === 'fr'
+    ? `${localizedName} en Gros - Moroccan Organica`
+    : `${localizedName} Wholesale - Moroccan Organica`;
 
   const category = shopCategories.find((c: ShopCategory) => c.name === product.category);
   const categoryColor = category?.color || 'var(--primary)';
@@ -37,14 +42,14 @@ export function ShopCard({ product, lang, translations }: ShopCardProps) {
     <TiltCard maxRotateX={10} maxRotateY={5} className="h-full">
       <CursorSpotlight radiusClass="rounded-2xl" className="h-full">
         <article className="group flex flex-col h-full bg-[#FFFEF7] rounded-2xl overflow-hidden border border-[#DCE4CE] shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)] hover:border-[#91B66D] hover:shadow-[0_14px_30px_-10px_rgba(21,59,36,0.16)] transition-all duration-300">
-      <Link
+      <Link prefetch={false}
         href={getLocalizedHref(`/shop/${product.slug}`, lang)}
         className="relative h-64 sm:h-72 w-full overflow-hidden block bg-[#F5F7EC]"
         aria-label={localizedName}
       >
         <SafeImage
           src={getValidImageUrl(product.image)}
-          alt={localizedName}
+          alt={seoAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -75,7 +80,7 @@ export function ShopCard({ product, lang, translations }: ShopCardProps) {
           <span className="uppercase tracking-wider font-semibold">{product.category}</span>
         </div>
 
-        <Link
+        <Link prefetch={false}
           href={getLocalizedHref(`/shop/${product.slug}`, lang)}
           aria-label={localizedName}
         >
@@ -98,7 +103,7 @@ export function ShopCard({ product, lang, translations }: ShopCardProps) {
             </p>
           </div>
 
-          <Link
+          <Link prefetch={false}
             href={getLocalizedHref(`/shop/${product.slug}`, lang)}
             className="group/btn inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#E6B84C] to-[#D4A032] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#153B24] shadow-sm hover:brightness-105 transition-all shrink-0"
             aria-label={`${translations.viewDetails}: ${localizedName}`}

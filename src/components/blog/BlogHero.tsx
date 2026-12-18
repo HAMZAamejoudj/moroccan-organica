@@ -3,6 +3,11 @@ import { Leaf } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getLocalizedHref } from '@/lib/utils';
+import {
+  HERO_BOTANICAL_BG_STYLE,
+  HERO_IMAGE_CARD_CLASS,
+  SplitHeroBackdrop,
+} from '@/components/common/SplitHeroBackdrop';
 
 interface BlogHeroProps {
   title: string;
@@ -17,6 +22,7 @@ interface BlogHeroProps {
   };
   lang: string;
   backgroundImage?: string;
+  splitLayout?: boolean;
 }
 
 export function BlogHero({
@@ -25,8 +31,64 @@ export function BlogHero({
   banner,
   lang,
   backgroundImage = '/blog.webp',
+  splitLayout = false,
 }: BlogHeroProps) {
   const isRTL = lang === 'ar';
+
+  if (splitLayout) {
+    return (
+      <section
+        dir={isRTL ? 'rtl' : 'ltr'}
+        className="relative pt-24 pb-12 md:pt-32 md:pb-16 overflow-hidden"
+        style={HERO_BOTANICAL_BG_STYLE}
+      >
+        <SplitHeroBackdrop />
+        <div className="container mx-auto max-w-[1440px] px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-5 text-start">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E4EDC7]/90 border border-[#C5D9A3] text-[#153B24] text-xs font-bold uppercase tracking-wider shadow-xs">
+                <Leaf className="w-3.5 h-3.5 text-[#426621]" />
+                <span>{title}</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-serif font-bold leading-tight uppercase tracking-tight text-[#153B24]">
+                {banner?.title || title}
+              </h1>
+
+              <div className="w-16 h-[2px] bg-[#C59A19] rounded-full" />
+
+              <p className="text-base sm:text-lg text-[#2A4C35] max-w-xl font-medium leading-relaxed">
+                {banner?.subtitle || subtitle}
+              </p>
+
+              <div className="pt-1">
+                <Link
+                  prefetch={false}
+                  href={getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang)}
+                  className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#E6B84C] to-[#D4A032] px-7 py-3.5 text-sm sm:text-base font-bold uppercase tracking-wide text-[#153B24] shadow-md hover:brightness-105 transition-all"
+                >
+                  {banner?.button || "Shop Now"}
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className={HERO_IMAGE_CARD_CLASS}>
+                <Image
+                  src={backgroundImage}
+                  alt={banner?.title || title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -72,7 +134,7 @@ export function BlogHero({
           </p>
 
           <div className="flex items-center justify-center">
-            <Link
+            <Link prefetch={false}
               href={getLocalizedHref('/organica/essential-oils-wholesale-suppliers', lang)}
               className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#E6B84C] to-[#D4A032] px-7 py-3 text-sm sm:text-base font-bold uppercase tracking-wide text-[#153B24] shadow-sm hover:brightness-105 transition-all"
             >

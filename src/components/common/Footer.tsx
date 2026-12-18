@@ -211,7 +211,7 @@ const Footer = ({
                 <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-8 mb-8">
                     {/* Original MoroccanOrganica Logo + Vertical Golden Separator */}
                     <div className="flex items-center gap-5 shrink-0">
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref("/", lang)}
                             className="inline-flex items-center cursor-pointer"
                             aria-label="Moroccan Organica Home"
@@ -291,7 +291,7 @@ const Footer = ({
                     {/* Column 1: About Us & Contact Panel */}
                     <div className="text-center sm:text-left rtl:sm:text-right">
                         <h3 className="text-[#F7F8EF] font-serif text-base font-bold mb-4 uppercase tracking-wider relative inline-block">
-                            <Link
+                            <Link prefetch={false}
                                 href={getLocalizedHref("/organica/about-organica-group-sarl", lang)}
                                 className="hover:text-[#F2D78B] transition-colors"
                             >
@@ -372,7 +372,7 @@ const Footer = ({
                                         .filter((item: LinkItem) => item.href && item.href !== "#")
                                         .map((item: LinkItem, i: number) => (
                                             <li key={i}>
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={getLocalizedHref(item.href, lang)}
                                                     className="group text-xs text-[#DCE5D7]/85 hover:text-[#F2D78B] transition-colors duration-200 inline-flex items-start justify-center sm:justify-start gap-1.5 italic"
                                                 >
@@ -398,7 +398,7 @@ const Footer = ({
                                         .filter((item: LinkItem) => item.href && item.href !== "#")
                                         .map((item: LinkItem, i: number) => (
                                             <li key={i}>
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={getLocalizedHref(item.href, lang)}
                                                     className="group text-xs text-[#DCE5D7]/85 hover:text-[#F2D78B] transition-colors duration-200 inline-flex items-start justify-center sm:justify-start gap-1.5 italic"
                                                 >
@@ -422,7 +422,7 @@ const Footer = ({
                                 <ul className="space-y-2 mb-3">
                                     {displayedProducts.map((item: LinkItem, i: number) => (
                                         <li key={i}>
-                                            <Link
+                                            <Link prefetch={false}
                                                 href={getLocalizedHref(item.href, lang)}
                                                 className="group text-xs text-[#DCE5D7]/85 hover:text-[#F2D78B] transition-colors duration-200 inline-flex items-start justify-center sm:justify-start gap-1.5 italic"
                                             >
@@ -453,7 +453,7 @@ const Footer = ({
                                             )}
                                         </button>
 
-                                        <Link
+                                        <Link prefetch={false}
                                             href={getLocalizedHref("/wholesale-of-moroccan-skincare", lang)}
                                             className="text-[11px] text-[#DCE5D7]/80 hover:text-[#F2D78B] transition-colors underline-offset-2 hover:underline inline-flex items-center gap-1"
                                         >
@@ -542,7 +542,7 @@ const Footer = ({
                         </div>
 
                         {/* Google Play Section */}
-                        <Link
+                        <Link prefetch={false}
                             href="https://play.google.com/store/apps/details?id=com.moroccanorganica.argan.oil"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -574,7 +574,7 @@ const Footer = ({
 
                     <div className="flex items-center gap-2.5 flex-wrap justify-center">
                         {socialLinks.map((social, i) => (
-                            <Link
+                            <Link prefetch={false}
                                 key={i}
                                 href={social.href}
                                 target="_blank"

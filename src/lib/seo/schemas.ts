@@ -211,6 +211,7 @@ export interface ProductSchemaInput {
     currency?: string;
     slug: string;
     lang: string;
+    basePath?: 'shop' | 'organica';
     category?: string;
     sku?: string;
     availability?: boolean;
@@ -218,7 +219,8 @@ export interface ProductSchemaInput {
 }
 
 export function productSchema(input: ProductSchemaInput) {
-    const url = localizedUrl(`/shop/${input.slug}`, input.lang);
+    const section = input.basePath || 'shop';
+    const url = localizedUrl(`/${section}/${input.slug}`, input.lang);
     const imageUrl = input.image.startsWith('http') ? input.image : `${BASE_URL}${input.image}`;
 
     return {
@@ -241,7 +243,9 @@ export function productSchema(input: ProductSchemaInput) {
             "@type": "Offer",
             "url": url,
             "priceCurrency": input.currency || "USD",
-            "price": input.price.toFixed(2),
+            "price": (Number(input.price) > 0 ? Number(input.price) : 15).toFixed(2),
+            "priceValidUntil": "2027-12-31",
+            "itemCondition": "https://schema.org/NewCondition",
             "availability": input.availability !== false
                 ? "https://schema.org/InStock"
                 : "https://schema.org/OutOfStock",

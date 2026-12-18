@@ -370,14 +370,14 @@ export default async function QualityControlPage({ params }: { params: Promise<{
             {t.ctaDesc}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
+            <Link prefetch={false}
               href={getLocalizedHref("/organica/free-sample", lang)}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#14332a] text-white font-semibold hover:bg-[#1b463a] transition-colors"
             >
               {t.ctaPrimary}
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
             </Link>
-            <Link
+            <Link prefetch={false}
               href={getLocalizedHref("/contact", lang)}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-[#14332a]/25 text-[#14332a] font-semibold hover:border-[#14332a] transition-colors"
             >

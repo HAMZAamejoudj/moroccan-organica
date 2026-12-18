@@ -153,7 +153,7 @@ const CartDrawer = ({ isRTL = false, lang = "en" }: CartDrawerProps) => {
                                     <span>{isRTL ? "المجموع" : "Total"}</span>
                                     <span className="text-primary">${totalPrice.toFixed(2)}</span>
                                 </div>
-                                <Link
+                                <Link prefetch={false}
                                     href={getLocalizedHref('/checkout', currentLang)}
                                     className="block"
                                     onClick={() => setIsCartOpen(false)}
@@ -162,7 +162,7 @@ const CartDrawer = ({ isRTL = false, lang = "en" }: CartDrawerProps) => {
                                         {isRTL ? "إتمام الطلب" : "Checkout"}
                                     </Button>
                                 </Link>
-                                <Link
+                                <Link prefetch={false}
                                     href={getLocalizedHref('/shop', currentLang)}
                                     className="block"
                                     onClick={() => setIsCartOpen(false)}

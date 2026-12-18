@@ -30,7 +30,7 @@ const ProfessionalCTASection = ({ data }: { data?: ProfessionalCTAData }) => {
         <p className="text-xl md:text-2xl font-semibold tracking-wide uppercase mb-4">
           {data.title}
         </p>
-        <Link
+        <Link prefetch={false}
           href={data.href || "#contact"}
           className="inline-flex items-center justify-center px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-md shadow-md transition-colors"
         >

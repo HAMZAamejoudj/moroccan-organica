@@ -48,18 +48,6 @@ const nextConfig: NextConfig = {
         destination: '/organica/argan-oil-of-morocco',
         permanent: true,
       },
-      // Old site: /organica/delivery-Information (capital I) → correct lowercase route
-      {
-        source: '/organica/delivery-Information',
-        destination: '/organica/delivery-information',
-        permanent: true,
-      },
-      // Localized variants for delivery-Information
-      {
-        source: '/:lang(fr|ar)/organica/delivery-Information',
-        destination: '/:lang/organica/delivery-information',
-        permanent: true,
-      },
       // Old site: /organica/contact → new /contact page
       {
         source: '/organica/contact',

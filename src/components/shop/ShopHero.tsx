@@ -32,7 +32,7 @@ export function ShopHero({
         <nav aria-label="Breadcrumb" className="mb-3 flex justify-center">
           <ol className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#425B47]">
             <li>
-              <Link href={getLocalizedHref('/', lang)} className="hover:text-[#153B24] transition-colors">
+              <Link prefetch={false} href={getLocalizedHref('/', lang)} className="hover:text-[#153B24] transition-colors">
                 {homeLabel}
               </Link>
             </li>

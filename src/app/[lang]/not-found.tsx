@@ -61,7 +61,7 @@ export default function GeneralNotFound() {
                         transition={{ duration: 0.6, delay: 0.3 }}
                         className="pt-8 flex flex-wrap items-center justify-center gap-4"
                     >
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/', lang)}
                             className="btn-accent px-10 py-4 rounded-full flex items-center gap-3 group"
                         >
@@ -69,21 +69,21 @@ export default function GeneralNotFound() {
                             <span className="font-semibold">{isRTL ? 'العودة للرئيسية' : isFR ? "Retour à l'accueil" : 'Return Home'}</span>
                         </Link>
 
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/shop', lang)}
                             className="px-10 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
                         >
                             {isRTL ? 'تصفح المتجر' : isFR ? 'Visiter la boutique' : 'Visit Shop'}
                         </Link>
 
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/blog', lang)}
                             className="px-8 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
                         >
                             {isRTL ? 'المقالات' : 'Blog'}
                         </Link>
 
-                        <Link
+                        <Link prefetch={false}
                             href={getLocalizedHref('/contact', lang)}
                             className="px-8 py-4 rounded-full border border-forest/20 bg-white/50 backdrop-blur-sm text-forest font-semibold hover:border-forest hover:bg-white transition-all duration-300"
                         >

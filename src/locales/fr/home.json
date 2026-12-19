@@ -16,7 +16,7 @@
         "badge": "100% Bio",
         "heading": "Huile d’argan du",
         "highlight": "Maroc",
-        "description": "Huile d’argan pour les cheveux, l’or liquide pour votre peau, vos cheveux et vos ongles."
+        "description": "Huile d’argan pour les cheveux, l’or liquide pour votre peau, vos cheveux et vos ongles. Pressée à froid à partir des graines (amandons) de l’arganier. INCI : Argania Spinosa Kernel Oil."
       },
       {
         "badge": "Export mondial",
@@ -146,11 +146,11 @@
     "title": "Fabrication à",
     "highlight": "grande échelle",
     "warehouse": {
-      "title": "Entrepôt de pointe",
+      "title": "Emballage prêt pour l’export",
       "desc": "50 000 ft² de stockage climatisé"
     },
     "bulk": {
-      "title": "Capacité de traitement en vrac",
+      "title": "Expédition mondiale avec DHL",
       "desc": "500+ tonnes traitées par an"
     },
     "stats": [
@@ -215,6 +215,7 @@
     }
   },
   "pressFeature": {
+    "benefitsTitle": "Les bienfaits de l’huile d’argan",
     "date": "Journée internationale de l’Argania • 10 mai",
     "title": "L’huile d’argan et l’importance de l’arganier pour le Maroc",
     "subtitle": "Célébrée comme « l’or liquide » pour la peau, les cheveux et l’excellence culinaire",
@@ -275,6 +276,33 @@
     "cta": "SUIVRE SUR INSTAGRAM"
   },
   "videoSection": {
+    "processSteps": [
+      {
+        "image": "/images/argan-steps/argan-tree.webp",
+        "title": "L'Arganier",
+        "desc": "Argania spinosa pousse sur les terres arides du sud-ouest marocain."
+      },
+      {
+        "image": "/images/argan-steps/argan-fruit-branch.webp",
+        "title": "Le Fruit sur la Branche",
+        "desc": "Les fruits verts mûrissent lentement sur les branches, sous le soleil marocain."
+      },
+      {
+        "image": "/images/argan-steps/argan-dried-fruit.webp",
+        "title": "Récolte et Séchage",
+        "desc": "Les fruits mûrs sont ramassés puis séchés au soleil avant le dépulpage."
+      },
+      {
+        "image": "/images/argan-steps/seeds-sun-drying.webp",
+        "title": "Séchage des Graines",
+        "desc": "Les graines sont étalées à l’air libre et séchées naturellement au soleil avant le pressage."
+      },
+      {
+        "image": "/images/argan-steps/argan-nuts-kernels.webp",
+        "title": "Concassage et Amandons",
+        "desc": "Les noix sont concassées à la main pour libérer les amandons, prêts pour le pressage à froid."
+      }
+    ],
     "badge": "Huile d'Argan Pure du Maroc",
     "title": "Découvrez Notre Processus de Production & d'Exportation",
     "subtitle": "De la sélection manuelle des amandons au pressage mécanique à froid, à la filtration en laboratoire et à l'expédition certifiée dans le monde entier.",

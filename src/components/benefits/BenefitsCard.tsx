@@ -17,6 +17,7 @@ export function BenefitsCard({ post, lang, translations }: BenefitsCardProps) {
     const isFrench = lang === 'fr';
     const title = isArabic && post.title_ar ? post.title_ar : (isFrench && post.title_fr ? post.title_fr : post.title);
     const excerpt = isArabic && post.excerpt_ar ? post.excerpt_ar : (isFrench && post.excerpt_fr ? post.excerpt_fr : post.excerpt);
+    const imageAlt = (isArabic ? post.imageAlt_ar : isFrench ? post.imageAlt_fr : post.imageAlt) || title;
 
     return (
         <article className="group flex flex-col h-full bg-[#FAFAEF] rounded-2xl overflow-hidden border border-[#D5DFC1] shadow-[0_6px_20px_-8px_rgba(21,59,36,0.08)] hover:-translate-y-1 hover:border-[#91B66D] hover:shadow-[0_14px_30px_-10px_rgba(21,59,36,0.16)] transition-all duration-300">
@@ -29,7 +30,7 @@ export function BenefitsCard({ post, lang, translations }: BenefitsCardProps) {
                 >
                     <Image
                         src={post.image}
-                        alt={title}
+                        alt={imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 380px"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

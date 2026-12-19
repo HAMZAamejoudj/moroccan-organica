@@ -22,7 +22,7 @@
             "permanent": true
         },
         {
-            "source": "/:lang/blog/:slug",
+            "source": "/:lang(en|ar|fr)/blog/:slug",
             "destination": "/:lang/blog-details/:slug",
             "permanent": true
         },
@@ -32,7 +32,7 @@
             "permanent": true
         },
         {
-            "source": "/:lang/wholesale-of-moroccan-skincare/:slug",
+            "source": "/:lang(en|ar|fr)/wholesale-of-moroccan-skincare/:slug",
             "destination": "/:lang/blog-details/:slug",
             "permanent": true
         },

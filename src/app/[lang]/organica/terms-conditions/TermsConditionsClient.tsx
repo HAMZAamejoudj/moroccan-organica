@@ -67,7 +67,7 @@ export default function TermsConditionsClient({ lang }: TermsConditionsClientPro
                     <p>Please review our other policies, posted on this site. These policies also govern your visit to moroccanorganica .com. We reserve the right to make changes to our site, policies, and these Conditions of Use at any time. If any of these conditions shall be deemed invalid, void, or for any reason unenforceable, that condition shall be deemed severable and shall not affect the validity and enforceability of any remaining condition.</p>
 
                     <h4>QUESTIONS</h4>
-                    <p>Questions regarding our Conditions of Use, Privacy Policy, or other policy related material can be directed to our support staff by clicking on the "Contact Us" link in the Customer Service. Or you can email us at: info@moroccanorganica .com</p>
+                    <p>Questions regarding our Conditions of Use, Privacy Policy, or other policy related material can be directed to our support staff by clicking on the "Contact Us" link in the Customer Service. Or you can email us at: contact@moroccanorganica.com</p>
                 </>
             )
         },
@@ -157,7 +157,7 @@ export default function TermsConditionsClient({ lang }: TermsConditionsClientPro
                     <h4>POLITIQUES DU SITE, MODIFICATIONS</h4>
                     <p>Veuillez consulter les autres politiques publiées sur le site. Nous nous réservons le droit de modifier le site, les politiques et ces conditions à tout moment. Si une disposition est jugée invalide, elle sera réputée détachable sans affecter le reste.</p>
                     <h4>QUESTIONS</h4>
-                    <p>Pour toute question relative aux conditions d&apos;utilisation, à la politique de confidentialité ou à toute autre politique, contactez notre support via le lien « Contact » ou par e-mail : info@moroccanorganica.com</p>
+                    <p>Pour toute question relative aux conditions d&apos;utilisation, à la politique de confidentialité ou à toute autre politique, contactez notre support via le lien « Contact » ou par e-mail : contact@moroccanorganica.com</p>
                 </>
             )
         }

@@ -17,7 +17,7 @@ export const privateLabelData = {
         description1: "Moroccan organic beauty products are among the best options for standing out in the market. If you're looking for high-quality, skin- and hair-friendly products that draw their power from the Moroccan environment, our products are the ideal choice.",
         description2: "We offer you the opportunity to launch your own private label of natural Moroccan beauty products, distinguished by their effective formulas and 100% organic ingredients, making them suitable for all skin and hair types.",
         images: [
-            "/images/private-label-argan.webp"
+            "/images/private-label-serum-bottles.webp"
         ]
     },
     performanceSnapshot: {
@@ -69,7 +69,7 @@ export const privateLabelData = {
             "Suitable for All Skin Types, Including Sensitive Skin",
             "Customizable Packaging and Labels"
         ],
-        mainImage: "/images/moroccan-private-label-beauty-products.webp"
+        mainImage: "/images/private-label-dropper-batch.webp"
     },
     process: {
         label: "Simple Process",

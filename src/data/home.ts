@@ -13,8 +13,8 @@ export const homePageData = {
                 badge: "100% Organic",
                 heading: "ARGAN OIL OF ",
                 highlight: "Morocco",
-                description: "Argan oil for Hair, The Liquid Gold for your Skin, Hair, and Nails.",
-                image: "/images/slider/moroccan-argan-kernels-oil-wholesale.webp"
+                description: "Argan oil for Hair, The Liquid Gold for your Skin, Hair, and Nails. Cold-pressed from the seeds (kernels) of the argan tree. INCI: Argania Spinosa Kernel Oil.",
+                image: "/images/slider/argan-fruits-and-kernels.webp"
             },
             {
                 badge: "Global Export",
@@ -275,7 +275,7 @@ export const homePageData = {
                 title: "Culinary Argan Oil",
                 desc: "Toasted Argan oil with a nutty flavor. Rich in nutrients, perfect for salads, dips, and cooking.",
                 badge: "Gourmet",
-                image: "/images/blog/culinary-argan-oil-gourmet.webp"
+                image: "/images/benefits/culinary-argan-oil-bottles.webp"
             },
             {
                 title: "Aker Fassi Powder",
@@ -302,14 +302,14 @@ export const homePageData = {
         title: "Manufacturing at",
         highlight: "Scale",
         warehouse: {
-            title: "State-of-the-Art Warehouse",
+            title: "Export-Ready Packaging",
             desc: "50,000 sq ft of climate-controlled storage",
-            image: "/images/service/warehouse-logistics-storage.webp"
+            image: "/images/service/moroccan-organica-export-packaging.webp"
         },
         bulk: {
-            title: "Bulk Processing Capacity",
+            title: "Worldwide Shipping with DHL",
             desc: "500+ tons processed annually",
-            image: "/images/service/bulk-processing-facility.webp"
+            image: "/images/service/moroccan-organica-dhl-pickup-marrakech.webp"
         },
         stats: [
             {

@@ -1,10 +1,17 @@
 "use client";
 
 import { useState, useRef } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 
 export interface VideoFeature {
   step: string;
+  title: string;
+  desc: string;
+}
+
+export interface ProcessStep {
+  image: string;
   title: string;
   desc: string;
 }
@@ -18,6 +25,7 @@ export interface VideoSectionData {
   videoSrcWebm?: string;
   poster?: string;
   features?: VideoFeature[];
+  processSteps?: ProcessStep[];
 }
 
 interface ProductionVideoSectionProps {
@@ -151,6 +159,35 @@ const ProductionVideoSection = ({ data, lang = "en" }: ProductionVideoSectionPro
             ))}
           </div>
         </div>
+
+        {/* Process Steps: from tree to kernel */}
+        {data?.processSteps && data.processSteps.length > 0 && (
+          <ol className="flex flex-wrap justify-center gap-4 md:gap-6 mt-10 md:mt-14">
+            {data.processSteps.map((step, idx) => (
+              <li
+                key={step.image}
+                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(20%-1.2rem)] bg-card/70 border border-border/70 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-md hover:-translate-y-1"
+              >
+                <div className="relative aspect-square">
+                  <Image
+                    src={step.image}
+                    alt={step.title}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute top-3 start-3 w-10 h-10 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center shadow-md">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-semibold text-foreground text-base mb-1.5">{step.title}</h3>
+                  <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </section>
   );

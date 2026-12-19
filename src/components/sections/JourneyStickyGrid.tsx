@@ -27,8 +27,8 @@ const GRID_IMAGES = [
     alt: "Moroccan Organica women cooperative sourcing",
   },
   {
-    src: "/images/about/argan-oil.webp",
-    alt: "Pure organic Moroccan argan oil production",
+    src: "/images/argan-steps/argan-tree.webp",
+    alt: "Argan tree in southwestern Morocco",
   },
   {
     src: "/images/about/about-organic-manufacturing-facility.webp",
@@ -39,32 +39,32 @@ const GRID_IMAGES = [
     alt: "MoroccanOrganica wholesale orders loaded for DHL international export from Marrakech, Morocco",
   },
   {
-    src: "/images/service/bulk-processing-facility.webp",
-    alt: "Bulk organic oil processing and quality control",
+    src: "/images/about/argan-oil-ibc-tanks.webp",
+    alt: "Organica Group IBC tanks for bulk argan oil",
   },
   {
     src: "/images/about/argan-kernels-harvest.webp",
     alt: "Authentic cold-pressed Moroccan argan kernels",
   },
   {
-    src: "/images/slider/hero-premium-organic-products.webp",
-    alt: "Private label organic Moroccan skincare range",
+    src: "/images/about/argan-oil-200l-drum.webp",
+    alt: "200 L argan oil drum wrapped for export",
   },
   {
-    src: "/images/about/warehouse.webp",
-    alt: "Organica Group industrial warehouse Marrakech",
+    src: "/images/about/export-drums-warehouse.webp",
+    alt: "Palletised drums and cartons in a warehouse",
   },
   {
-    src: "/images/service/warehouse-logistics-storage.webp",
-    alt: "Export-ready bulk drums and storage",
+    src: "/images/about/export-pallets-ready.webp",
+    alt: "Moroccan Organica pallets ready for shipment",
   },
   {
-    src: "/images/slider/hero-moroccan-saffron-threads.webp",
-    alt: "Moroccan botanical raw ingredients",
+    src: "/images/about/export-cartons-wrapped.webp",
+    alt: "Wrapped Moroccan Organica export cartons",
   },
   {
-    src: "/images/slider/wholesale-hero.webp",
-    alt: "Wholesale Moroccan cosmetics supply",
+    src: "/images/about/argan-oil-1l-5l.webp",
+    alt: "Argan oil in 1 L and 5 L bottles",
   },
   {
     src: "/images/slider/slider.webp",
@@ -79,12 +79,12 @@ const GRID_IMAGES = [
     alt: "Traditional Moroccan black soap beldi production",
   },
   {
-    src: "/images/benefits/prickly-pear.webp",
-    alt: "Organic Moroccan prickly pear seed oil extraction",
+    src: "/images/argan-steps/argan-fruit-branch.webp",
+    alt: "Green argan fruits on the branch",
   },
   {
-    src: "/images/benefits/rose-water.webp",
-    alt: "Moroccan Damask rose water distillation",
+    src: "/images/about/dried-damask-rosebuds.webp",
+    alt: "Dried Moroccan Damask rosebuds",
   },
   {
     src: "/images/benefits/nila-powder.webp",

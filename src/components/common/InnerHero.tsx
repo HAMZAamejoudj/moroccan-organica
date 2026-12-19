@@ -20,6 +20,7 @@ interface InnerHeroProps {
     description?: string;
     badge?: string;
     backgroundImage: string;
+    imageAlt?: string;
     titleTag?: "h1" | "h2";
     breadcrumbs?: Breadcrumb[];
 }
@@ -29,6 +30,7 @@ export default function InnerHero({
     description,
     badge,
     backgroundImage,
+    imageAlt,
     titleTag = "h1",
     breadcrumbs
 }: InnerHeroProps) {
@@ -91,7 +93,7 @@ export default function InnerHero({
                         <div className={HERO_IMAGE_CARD_CLASS}>
                             <Image
                                 src={backgroundImage}
-                                alt={title}
+                                alt={imageAlt || title}
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="object-cover object-center"

@@ -32,6 +32,7 @@ export default function BenefitDetail({ post, lang }: BenefitDetailProps) {
             <InnerHero
                 title={title}
                 backgroundImage={post.image}
+                imageAlt={(isArabic ? post.imageAlt_ar : isFrench ? post.imageAlt_fr : post.imageAlt) || title}
                 titleTag="h1"
                 breadcrumbs={[
                     { label: lang === 'ar' ? 'الرئيسية' : 'Home', href: getLocalizedHref('/', lang) },

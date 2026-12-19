@@ -11,7 +11,7 @@
                 "badge": "100% Organic",
                 "heading": "Argan Oil of",
                 "highlight": "Morocco",
-                "description": "Argan oil for Hair, The Liquid Gold for your Skin, Hair, and Nails."
+                "description": "Argan oil for Hair, The Liquid Gold for your Skin, Hair, and Nails. Cold-pressed from the seeds (kernels) of the argan tree. INCI: Argania Spinosa Kernel Oil."
             },
             {
                 "badge": "Global Export",
@@ -141,11 +141,11 @@
         "title": "Manufacturing at",
         "highlight": "Scale",
         "warehouse": {
-            "title": "State-of-the-Art Warehouse",
+            "title": "Export-Ready Packaging",
             "desc": "50,000 sq ft of climate-controlled storage"
         },
         "bulk": {
-            "title": "Bulk Processing Capacity",
+            "title": "Worldwide Shipping with DHL",
             "desc": "500+ tons processed annually"
         },
         "stats": [
@@ -210,6 +210,7 @@
         }
     },
     "pressFeature": {
+        "benefitsTitle": "The benefits of argan oil",
         "date": "International Day of Argania • 10 May",
         "title": "Argan oil and the importance of the argan tree to Morocco",
         "subtitle": "Celebrated as \"Liquid Gold\" for Skin, Hair, and Culinary Excellence",
@@ -270,6 +271,33 @@
         "cta": "FOLLOW ON INSTAGRAM"
     },
     "videoSection": {
+        "processSteps": [
+          {
+            "image": "/images/argan-steps/argan-tree.webp",
+            "title": "The Argan Tree",
+            "desc": "Argania spinosa grows in the arid lands of southwestern Morocco."
+          },
+          {
+            "image": "/images/argan-steps/argan-fruit-branch.webp",
+            "title": "Fruit on the Branch",
+            "desc": "The green fruits slowly ripen on the branches under the Moroccan sun."
+          },
+          {
+            "image": "/images/argan-steps/argan-dried-fruit.webp",
+            "title": "Harvest & Drying",
+            "desc": "Ripe fruits are collected and dried in the sun before the pulp is removed."
+          },
+          {
+            "image": "/images/argan-steps/seeds-sun-drying.webp",
+            "title": "Sun-Drying the Seeds",
+            "desc": "Seeds are spread out in the open and dried naturally under the sun before pressing."
+          },
+          {
+            "image": "/images/argan-steps/argan-nuts-kernels.webp",
+            "title": "Cracking & Kernels",
+            "desc": "The nuts are cracked by hand to release the kernels, ready for cold-pressing."
+          }
+        ],
         "badge": "Pure Moroccan Argan Oil",
         "title": "Watch Our Production & Export Journey",
         "subtitle": "From traditional hand-sorting of argan kernels to mechanical cold-pressing, laboratory filtration, and certified worldwide bulk delivery.",

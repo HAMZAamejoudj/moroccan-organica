@@ -81,7 +81,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             statsItems: [
                 { label: "Steps to Market", val: "7" },
                 { label: "Quality Checks", val: "100%" },
-                { label: "Label Design Support", val: "Free" },
+                { label: "Label Design Support", val: "Paid" },
                 { label: "Photo Verification", val: "Pre-Ship" }
             ],
 
@@ -102,7 +102,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "Your label or brand name",
                         "Any specific formula, certification, or export requirement"
                     ],
-                    extra: "If you already have your label design, you can send it to us. If you do not have a designer, Organica Group can create a clean and professional label design for you free of charge. This is one of the things that makes our service different. We do not just supply products; we help your brand look ready for the market."
+                    extra: "If you already have your label design, you can send it to us. If you do not have a designer, Organica Group can create a clean and professional label design for you as a paid service. This is one of the things that makes our service different. We do not just supply products; we help your brand look ready for the market."
                 },
                 {
                     number: "02",
@@ -131,7 +131,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "Packaging-size adjustment",
                         "Print-ready label preparation"
                     ],
-                    extra: "If you already have a finished label file, our team checks it before printing to make sure it fits the selected packaging. If you do not have a designer, we can create a simple, professional label design for your product free of charge."
+                    extra: "If you already have a finished label file, our team checks it before printing to make sure it fits the selected packaging. If you do not have a designer, we can create a simple, professional label design for your product as a paid service."
                 },
                 {
                     number: "04",
@@ -187,7 +187,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             whyItems: [
                 { title: "Authentic Moroccan products", desc: "Pure argan oil, prickly pear seed oil, black soap, ghassoul clay, and more." },
                 { title: "Private label support", desc: "Full brand personalization with custom styling and packaging options." },
-                { title: "Free label design", desc: "Complete professional design support from scratch at no extra charge." },
+                { title: "Label design support", desc: "Complete professional design support from scratch, available as a paid service." },
                 { title: "Photo approval before shipping", desc: "See the exact real product leaving our facility before shipment." },
                 { title: "Flexible packaging options", desc: "Choose from bottles, jars, pouches, tubes, or wholesale bulk." },
                 { title: "International B2B experience", desc: "Proven logistics experience shipping to Europe, USA, Canada, and Middle East." }
@@ -231,7 +231,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
 
             // CTA
             ctaTitle: "Ready to Start Your Order?",
-            ctaDesc: "Send us your product list, quantity, and packaging preference. If you have your brand label, send it over. If not, our team can help you create one free of charge.",
+            ctaDesc: "Send us your product list, quantity, and packaging preference. If you have your brand label, send it over. If not, our team can help you create one as a paid service.",
             ctaBtn: "Contact Us to Start",
 
             // FAQ
@@ -239,7 +239,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             faqItems: [
                 { q: "How do I place an order with Organica Group?", a: "You can place an order by contacting us with the product name, quantity, packaging preference, and destination country. Our team will review your request and send you a quotation with the next steps." },
                 { q: "Can I order private label Moroccan beauty products?", a: "Yes. Organica Group offers private label services for Moroccan beauty products, including oils, powders, soaps, floral waters, clay, and hammam products." },
-                { q: "Do I need to have my own label design?", a: "No. If you do not have a designer, Organica Group can create a professional label design for your product free of charge." },
+                { q: "Do I need to have my own label design?", a: "No. If you do not have a designer, Organica Group can create a professional label design for your product as a paid service." },
                 { q: "Will I see the finished product before shipping?", a: "Yes. Before shipping, we send you a real photo of your finished product so you can see the label, packaging, and final ready-for-sale appearance." },
                 { q: "What products can I order?", a: "You can order Moroccan argan oil, prickly pear seed oil, black soap, ghassoul clay, rose water, orange blossom water, henna, blue nila, aker fassi, sidr powder, natural soaps, essential oils, and other Moroccan cosmetic products." },
                 { q: "Do you accept small private label orders?", a: "Yes, depending on the product and packaging type. Contact us with your product idea and quantity, and we will confirm the available options." },
@@ -266,7 +266,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             statsItems: [
                 { label: "Étapes vers le Marché", val: "7" },
                 { label: "Contrôles Qualité", val: "100%" },
-                { label: "Design d'Étiquette", val: "Gratuit" },
+                { label: "Design d'Étiquette", val: "Payant" },
                 { label: "Validation Photo", val: "Avant Envoi" }
             ],
 
@@ -287,7 +287,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "Votre étiquette ou nom de marque",
                         "Toute formule, certification ou exigence d'exportation spécifique"
                     ],
-                    extra: "Si vous avez déjà le design de votre étiquette, vous pouvez nous l'envoyer. Si vous n'avez pas de designer, Organica Group peut concevoir gratuitement pour vous une étiquette propre et professionnelle. C'est l'une des choses qui différencie notre service. Nous ne nous contentons pas de fournir des produits ; nous aidons votre marque à être prête pour le marché."
+                    extra: "Si vous avez déjà le design de votre étiquette, vous pouvez nous l'envoyer. Si vous n'avez pas de designer, Organica Group peut concevoir pour vous une étiquette propre et professionnelle, en tant que service payant. C'est l'une des choses qui différencie notre service. Nous ne nous contentons pas de fournir des produits ; nous aidons votre marque à être prête pour le marché."
                 },
                 {
                     number: "02",
@@ -316,7 +316,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "Ajustement à la taille de l'emballage",
                         "Préparation du fichier prêt pour l'impression"
                     ],
-                    extra: "Si vous possédez déjà un fichier d'étiquette finalisé, notre équipe le vérifie avant l'impression pour s'assurer qu'il s'adapte à l'emballage sélectionné. Si vous n'avez pas de designer, nous pouvons concevoir gratuitement pour vous une étiquette simple et professionnelle."
+                    extra: "Si vous possédez déjà un fichier d'étiquette finalisé, notre équipe le vérifie avant l'impression pour s'assurer qu'il s'adapte à l'emballage sélectionné. Si vous n'avez pas de designer, nous pouvons concevoir pour vous une étiquette simple et professionnelle, en tant que service payant."
                 },
                 {
                     number: "04",
@@ -372,7 +372,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             whyItems: [
                 { title: "Produits marocains authentiques", desc: "Huile d'argan pure, huile de pépins de figue de barbarie, savon noir, argile ghassoul, etc." },
                 { title: "Support pour marque privée", desc: "Personnalisation complète de la marque avec des styles et emballages sur mesure." },
-                { title: "Design d'étiquette gratuit", desc: "Assistance complète de conception professionnelle à partir de zéro, sans frais supplémentaires." },
+                { title: "Design d'étiquette", desc: "Assistance complète de conception professionnelle à partir de zéro, en tant que service payant." },
                 { title: "Photo avant expédition", desc: "Visualisez le produit fini exact qui quitte nos locaux avant son expédition." },
                 { title: "Emballages flexibles", desc: "Flacons, pots, sachets, tubes ou approvisionnement en vrac pour grossistes." },
                 { title: "Expérience internationale", desc: "Logistique éprouvée et livraisons régulières en Europe, USA, Canada et Moyen-Orient." }
@@ -416,7 +416,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
 
             // CTA
             ctaTitle: "Prêt à commencer votre commande ?",
-            ctaDesc: "Envoyez-nous votre liste de produits, la quantité et vos préférences d'emballage. Si vous possédez votre étiquette, partagez-la. Sinon, notre équipe peut vous aider à en concevoir une gratuitement.",
+            ctaDesc: "Envoyez-nous votre liste de produits, la quantité et vos préférences d'emballage. Si vous possédez votre étiquette, partagez-la. Sinon, notre équipe peut vous aider à en concevoir une, en tant que service payant.",
             ctaBtn: "Contactez-nous pour commencer",
 
             // FAQ
@@ -424,7 +424,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             faqItems: [
                 { q: "Comment puis-je passer commande auprès d'Organica Group ?", a: "Vous pouvez passer commande en nous contactant avec le nom du produit, la quantité, vos préférences d'emballage et le pays de destination. Notre équipe étudiera votre demande et vous enverra un devis détaillant les étapes suivantes." },
                 { q: "Puis-je commander des produits cosmétiques marocains en marque privée ?", a: "Oui. Organica Group propose des services de marque privée pour les produits de beauté marocains, notamment les huiles, poudres, savons, eaux florales, argiles et produits de hammam." },
-                { q: "Dois-je disposer de mon propre design d'étiquette ?", a: "Non. Si vous n'avez pas de designer, Organica Group peut créer gratuitement un design de qualité professionnelle pour votre produit." },
+                { q: "Dois-je disposer de mon propre design d'étiquette ?", a: "Non. Si vous n'avez pas de designer, Organica Group peut créer un design de qualité professionnelle pour votre produit, en tant que service payant." },
                 { q: "Verrai-je le produit fini avant l'expédition ?", a: "Oui. Avant l'expédition, nous vous envoyons une photo réelle de votre produit fini afin de valider l'étiquette, l'emballage et la présentation finale." },
                 { q: "Quels produits puis-je commander ?", a: "Vous pouvez commander de l'huile d'argan, de l'huile de pépins de figue de barbarie, du savon noir, de l'argile ghassoul, de l'eau de rose, de l'eau de fleur d'oranger, du henné, de la nila bleue, de l'aker fassi, de la poudre de sidr, des savons naturels, des huiles essentielles, etc." },
                 { q: "Acceptez-vous les petites commandes en marque privée ?", a: "Oui, selon le type de produit et de conditionnement. Contactez-nous avec votre idée de produit et la quantité souhaitée, et nous vous confirmerons les options disponibles." },
@@ -451,7 +451,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             statsItems: [
                 { label: "خطوات حتى السوق", val: "7" },
                 { label: "فحص الجودة", val: "100%" },
-                { label: "تصميم الملصقات", val: "مجاني" },
+                { label: "تصميم الملصقات", val: "مدفوع" },
                 { label: "الموافقة بالصورة", val: "قبل الشحن" }
             ],
 
@@ -472,7 +472,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "ملصقك أو اسم علامتك التجارية",
                         "أي تركيبة محددة، شهادة، أو متطلبات تصدير خاصة"
                     ],
-                    extra: "إذا كان لديك تصميم الملصق الخاص بك بالفعل، يمكنك إرساله إلينا. إذا لم يكن لديك مصمم، يمكن لمجموعة أورجانيكا إنشاء تصميم ملصق نظيف واحترافي لك مجانًا. هذا أحد الأشياء التي تجعل خدمتنا مختلفة. نحن لا نورد المنتجات فقط؛ بل نساعد علامتك التجارية لتبدو جاهزة للسوق."
+                    extra: "إذا كان لديك تصميم الملصق الخاص بك بالفعل، يمكنك إرساله إلينا. إذا لم يكن لديك مصمم، يمكن لمجموعة أورجانيكا إنشاء تصميم ملصق نظيف واحترافي لك كخدمة مدفوعة. هذا أحد الأشياء التي تجعل خدمتنا مختلفة. نحن لا نورد المنتجات فقط؛ بل نساعد علامتك التجارية لتبدو جاهزة للسوق."
                 },
                 {
                     number: "02",
@@ -501,7 +501,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
                         "ضبط مقاسات العبوة",
                         "إعداد ملف الملصق الجاهز للطباعة"
                     ],
-                    extra: "إذا كان لديك ملف ملصق جاهز بالفعل، يقوم فريقنا بمراجعته قبل الطباعة للتأكد من ملاءمته للتغليف المحدد. إذا لم يكن لديك مصمم، يمكننا إنشاء تصميم ملصق بسيط واحترافي لمنتجك مجانًا."
+                    extra: "إذا كان لديك ملف ملصق جاهز بالفعل، يقوم فريقنا بمراجعته قبل الطباعة للتأكد من ملاءمته للتغليف المحدد. إذا لم يكن لديك مصمم، يمكننا إنشاء تصميم ملصق بسيط واحترافي لمنتجك كخدمة مدفوعة."
                 },
                 {
                     number: "04",
@@ -557,7 +557,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             whyItems: [
                 { title: "منتجات مغربية أصلية", desc: "زيت أركان نقي، زيت بذور التين الشوكي، الصابون البلدي، طين الغاسول، وغيرها." },
                 { title: "دعم الماركة الخاصة", desc: "تخصيص كامل للعلامة التجارية مع خيارات تصميم وتغليف مخصصة." },
-                { title: "تصميم مجاني للملصقات", desc: "دعم كامل ومحترف لتصميم الملصقات من الصفر دون تكاليف إضافية." },
+                { title: "تصميم الملصقات", desc: "دعم كامل ومحترف لتصميم الملصقات من الصفر كخدمة مدفوعة." },
                 { title: "صورة للمنتج قبل الشحن", desc: "شاهد المنتج النهائي الحقيقي تمامًا قبل مغادرته لمنشأتنا." },
                 { title: "خيارات تعبئة مرنة", desc: "اختر من بين الزجاجات، المرطبانات، الأكياس، الأنابيب، أو التوريد بالجملة." },
                 { title: "خبرة دولية في B2B", desc: "خدمات لوجستية مجربة وشحن موثوق إلى أوروبا، أمريكا، كندا، والشرق الأوسط." }
@@ -601,7 +601,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
 
             // CTA
             ctaTitle: "جاهز لبدء طلبك؟",
-            ctaDesc: "أرسل لنا قائمة المنتجات، الكمية، والتغليف المفضل لديك. إذا كان لديك ملصق علامتك التجارية بالفعل، أرسله إلينا. وإلا، يمكن لفريقنا مساعدتك في إنشاء ملصق مجانًا.",
+            ctaDesc: "أرسل لنا قائمة المنتجات، الكمية، والتغليف المفضل لديك. إذا كان لديك ملصق علامتك التجارية بالفعل، أرسله إلينا. وإلا، يمكن لفريقنا مساعدتك في إنشاء ملصق كخدمة مدفوعة.",
             ctaBtn: "اتصل بنا لبدء الطلب",
 
             // FAQ
@@ -609,7 +609,7 @@ export default function HowToOrderPayClient({ lang }: HowToOrderPayClientProps) 
             faqItems: [
                 { q: "كيف يمكنني تقديم طلب مع مجموعة أورجانيكا؟", a: "يمكنك تقديم طلب عن طريق الاتصال بنا وتحديد اسم المنتج، الكمية، التغليف المفضل، والبلد المستهدف. سيقوم فريقنا بمراجعة طلبك وإرسال عرض سعر بالخطوات التالية." },
                 { q: "هل يمكنني طلب منتجات التجميل المغربية بالماركة الخاصة؟", a: "نعم. تقدم مجموعة أورجانيكا خدمات الماركة الخاصة لمنتجات التجميل المغربية بما في ذلك الزيوت، المساحيق، الصابون، المياه المقطرة، الطين، ومنتجات الحمام المغربي." },
-                { q: "هل أحتاج إلى تصميم ملصق خاص بي؟", a: "لا. إذا لم يكن لديك مصمم، يمكن لمجموعة أورجانيكا إنشاء تصميم ملصق احترافي لمنتجك مجانًا." },
+                { q: "هل أحتاج إلى تصميم ملصق خاص بي؟", a: "لا. إذا لم يكن لديك مصمم، يمكن لمجموعة أورجانيكا إنشاء تصميم ملصق احترافي لمنتجك كخدمة مدفوعة." },
                 { q: "هل سأرى المنتج النهائي قبل شحنه؟", a: "نعم. قبل الشحن، نرسل لك صورة حقيقية لمنتجك النهائي لكي تتحقق من الملصق، التغليف، والمظهر النهائي الجاهز للبيع." },
                 { q: "ما هي المنتجات التي يمكنني طلبها؟", a: "يمكنك طلب زيت الأركان المغربي، زيت بذور التين الشوكي، الصابون البلدي، طين الغاسول، ماء الورد، ماء زهر البرتقال، الحناء، النيلة الزرقاء، العكر الفاسي، بودرة السدر، الصابون الطبيعي، الزيوت الأساسية، وغيرها." },
                 { q: "هل تقبلون طلبات الماركة الخاصة الصغيرة؟", a: "نعم، وذلك يعتمد على نوع المنتج والتغليف. اتصل بنا مع توضيح فكرة منتجك والكمية، وسنؤكد لك الخيارات المتاحة." },

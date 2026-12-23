@@ -466,12 +466,16 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
         src="/images/hero-botanical-top-left.webp"
         alt=""
         aria-hidden="true"
+        decoding="async"
+        fetchPriority="low"
         className="hero-botanical-float pointer-events-none select-none absolute top-14 sm:top-16 lg:top-20 left-0 z-[1] w-[150px] sm:w-[200px] lg:w-[clamp(200px,22vw,340px)] h-auto object-contain"
       />
       <img
         src="/images/hero-botanical-bottom-right.webp"
         alt=""
         aria-hidden="true"
+        decoding="async"
+        fetchPriority="low"
         className="hero-botanical-float-alt pointer-events-none select-none absolute bottom-6 sm:bottom-4 lg:bottom-3 right-0 z-[1] w-[125px] sm:w-[250px] lg:w-[clamp(240px,27vw,440px)] h-auto object-contain"
       />
 
@@ -594,6 +598,8 @@ const HeroCarousel = ({ slides, trust, cta, lang }: HeroCarouselProps) => {
                     sizes="(max-width: 1024px) 100vw, 48vw"
                     className="object-cover object-center"
                     priority={imgState.base === 0}
+                    loading={imgState.base === 0 ? "eager" : "lazy"}
+                    fetchPriority={imgState.base === 0 ? "high" : "auto"}
                   />
                 </div>
 

@@ -40,6 +40,19 @@ const nextConfig: NextConfig = {
       allowedOrigins: ['moroccanorganica.com', 'www.moroccanorganica.com', 'localhost:3000'],
     },
   },
+  async headers() {
+    return [
+      {
+        source: '/images/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Old site: /organica/argan-oil → new argan oil page

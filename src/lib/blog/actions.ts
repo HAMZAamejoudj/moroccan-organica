@@ -416,12 +416,18 @@ export async function getBlogPostById(id: string): Promise<BlogPostFull | null> 
 
 // GET SINGLE PUBLISHED POST BY SLUG
 export async function getPublishedPostBySlug(slug: string): Promise<BlogPostFull | null> {
+  let decodedSlug = slug.trim();
+  try {
+    decodedSlug = decodeURIComponent(slug).trim();
+  } catch {
+    decodedSlug = slug.trim();
+  }
   const getFromDb = async () => {
     try {
       const { data: post, error } = await supabaseAdmin
         .from('BlogPost')
         .select('*, author:User(id, name, image), category:BlogCategory(*), media:BlogMedia(url, mediaType)')
-        .eq('slug', slug)
+        .eq('slug', decodedSlug)
         .eq('status', 'published')
         .single();
 

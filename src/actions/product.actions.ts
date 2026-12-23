@@ -208,15 +208,35 @@ export async function getProducts(options?: {
 }
 
 
+function safeDecodeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug).trim();
+  } catch {
+    return slug.trim();
+  }
+}
+
 export async function getProductBySlug(slug: string, lang: LanguageCode = 'en'): Promise<ShopProductDB | null> {
+  const decodedSlug = safeDecodeSlug(slug);
   const getFromDb = async () => {
     try {
       // 1. Find the product ID that has this slug in any language
-      const { data: translation, error } = await supabase
+      let { data: translation, error } = await supabase
         .from('ProductTranslation')
         .select('productId')
-        .eq('slug', slug)
+        .eq('slug', decodedSlug)
         .maybeSingle();
+
+      // Fallback to raw slug if stored encoded in DB
+      if (!translation && decodedSlug !== slug) {
+        const rawRes = await supabase
+          .from('ProductTranslation')
+          .select('productId')
+          .eq('slug', slug)
+          .maybeSingle();
+        translation = rawRes.data;
+        error = rawRes.error;
+      }
 
       if (error || !translation) return null;
 
@@ -243,8 +263,8 @@ export async function getProductBySlug(slug: string, lang: LanguageCode = 'en'):
 
   const cachedResult = await unstable_cache(
     getFromDb,
-    ['product-by-slug-v10', slug, lang],
-    { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${slug}`], revalidate: 2592000 }
+    ['product-by-slug-v11', decodedSlug, lang],
+    { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${decodedSlug}`], revalidate: 2592000 }
   )();
 
   // If cache returned null, fallback to DB directly to ensure we don't serve a stale "not found"

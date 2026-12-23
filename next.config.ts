@@ -66,6 +66,47 @@ const nextConfig: NextConfig = {
         destination: '/shop',
         permanent: true,
       },
+      // Legacy PHP root & concatenated path 301 redirects
+      {
+        source: '/index.php',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/index.php/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/contact.php',
+        destination: '/contact',
+        permanent: true,
+      },
+      {
+        source: '/contact.php/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/about-support.php',
+        destination: '/organica/about-organica-group-sarl',
+        permanent: true,
+      },
+      {
+        source: '/about-support.php/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/product_details.php',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/product_details.php/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
       // Localized variants for argan-oil redirect
       {
         source: '/:lang(fr|ar)/organica/argan-oil',

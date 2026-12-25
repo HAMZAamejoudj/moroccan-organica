@@ -26,6 +26,24 @@ export function ShopPageClient({
     const [currentPage, setCurrentPage] = useState(1);
     const productsPerPage = 9;
 
+    // Sync initial & browser-history ?page=N query parameter on direct navigation
+    React.useEffect(() => {
+        const syncPageFromUrl = () => {
+            if (typeof window === 'undefined') return;
+            const raw = new URLSearchParams(window.location.search).get('page');
+            const parsed = raw ? parseInt(raw, 10) : 1;
+            const maxPages = Math.max(1, Math.ceil(initialProducts.length / productsPerPage));
+            if (Number.isFinite(parsed) && parsed >= 1) {
+                setCurrentPage(Math.min(parsed, maxPages));
+            } else {
+                setCurrentPage(1);
+            }
+        };
+        syncPageFromUrl();
+        window.addEventListener('popstate', syncPageFromUrl);
+        return () => window.removeEventListener('popstate', syncPageFromUrl);
+    }, [initialProducts.length, productsPerPage]);
+
     // Calculate max price from products
     const calculatedMaxPrice = useMemo(() => {
         if (initialProducts.length === 0) return 1000;

@@ -134,7 +134,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     if (product) {
         const name = lang === 'ar' ? (product.nameAr || product.name) : (lang === 'fr' ? (product.nameFr || product.name) : product.name);
         const rawDescription = lang === 'ar' ? (product.descriptionAr || product.description) : (lang === 'fr' ? (product.descriptionFr || product.description) : product.description);
-        const cleanDesc = (product.metaDesc || rawDescription || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const cleanMetaDesc = (product.metaDesc || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const cleanFallbackDesc = (rawDescription || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const trimmedFallback = cleanFallbackDesc.length > 160
+            ? cleanFallbackDesc.slice(0, 160).replace(/\s+\S*$/, '').trim()
+            : cleanFallbackDesc;
+        const finalMetaDesc = cleanMetaDesc || trimmedFallback;
         const fallbackTitle = lang === 'ar'
             ? `${name} بالجملة | أورغانيكا`
             : lang === 'fr'
@@ -143,11 +148,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
         return {
             title: product.metaTitle || fallbackTitle,
-            description: cleanDesc.substring(0, 160),
+            description: finalMetaDesc,
             keywords: product.keywords || undefined,
             openGraph: {
                 title: product.metaTitle || fallbackTitle,
-                description: cleanDesc.substring(0, 160),
+                description: finalMetaDesc,
                 images: product.ogImage ? [product.ogImage] : (product.image ? [product.image] : (globalSeo?.ogImage ? [globalSeo.ogImage] : [])),
                 url: `https://www.moroccanorganica.com${getLocalizedHref(`/organica/${slug}`, lang)}`,
             },

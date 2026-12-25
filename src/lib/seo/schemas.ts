@@ -459,6 +459,7 @@ export function collectionPageSchema(
     url: string,
     products: CollectionProduct[]
 ) {
+    const listedProducts = products.slice(0, 30);
     return {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -467,8 +468,8 @@ export function collectionPageSchema(
         "url": url,
         "mainEntity": {
             "@type": "ItemList",
-            "numberOfItems": products.length,
-            "itemListElement": products.slice(0, 30).map((product, index) => ({
+            "numberOfItems": listedProducts.length,
+            "itemListElement": listedProducts.map((product, index) => ({
                 "@type": "ListItem",
                 "position": index + 1,
                 "name": product.name,

@@ -679,8 +679,27 @@ function WholesaleCatalogInner({
 }
 
 export default function WholesaleCatalogClient(props: WholesaleCatalogProps) {
+  const { heroTitle, sectionTitle, items } = props;
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <main className="products-catalog-page min-h-screen pt-28 pb-16 px-4 container mx-auto max-w-[1440px]">
+          <h1 className="text-3xl md:text-4xl font-bold text-[#153B24] mb-3 text-center">
+            {heroTitle}
+          </h1>
+          <h2 className="text-xl font-semibold text-[#24442F] mb-6 text-center">
+            {sectionTitle}
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-[#153B24]">
+            {items.slice(0, 12).map((item, idx) => (
+              <li key={item.slug || idx} className="rounded-xl border border-[#D5DFC1] bg-[#FAFAEF] p-4">
+                {item.name || item.title}
+              </li>
+            ))}
+          </ul>
+        </main>
+      }
+    >
       <WholesaleCatalogInner {...props} />
     </Suspense>
   );

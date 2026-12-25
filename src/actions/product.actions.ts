@@ -336,6 +336,38 @@ export async function getProductById(id: string, lang: LanguageCode = 'en'): Pro
 }
 
 
+// Targeted cache invalidation helper for product mutations.
+// Invalidates all localized slugs, listing pages, sitemap, and product tags
+// without wiping the entire site's ISR cache via revalidatePath('/', 'layout').
+function invalidateProductCaches(productId: string, product?: ShopProductDB | null) {
+  revalidateTag(CACHE_TAGS.PRODUCTS, 'default');
+  revalidateTag(CACHE_TAGS.PRODUCT(productId), 'default');
+
+  const slugs = new Set<string>();
+  if (product?.slug) slugs.add(product.slug);
+  if (product?.slugs?.en) slugs.add(product.slugs.en);
+  if (product?.slugs?.fr) slugs.add(product.slugs.fr);
+  if (product?.slugs?.ar) slugs.add(product.slugs.ar);
+
+  const section = product?.placement === 'shop' ? 'shop' : 'organica';
+  for (const s of slugs) {
+    revalidateTag(CACHE_TAGS.PRODUCT(s), 'default');
+    revalidateTag(`product-slug-${s}`, 'default');
+    revalidatePath(`/en/${section}/${s}`);
+    revalidatePath(`/fr/${section}/${s}`);
+    revalidatePath(`/ar/${section}/${s}`);
+  }
+
+  revalidatePath('/en/shop');
+  revalidatePath('/fr/shop');
+  revalidatePath('/ar/shop');
+  revalidatePath('/en/wholesale-of-moroccan-skincare');
+  revalidatePath('/fr/wholesale-of-moroccan-skincare');
+  revalidatePath('/ar/wholesale-of-moroccan-skincare');
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/admin/products');
+}
+
 // CREATE PRODUCT
 export async function createProduct(input: CreateProductInput): Promise<{ success: boolean; product?: ShopProductDB; error?: string }> {
   try {
@@ -423,14 +455,7 @@ export async function createProduct(input: CreateProductInput): Promise<{ succes
     // Fetch complete
     const completeProduct = await getProductById(product.id);
 
-    // Invalidate all product list caches (shop, home featured/topsale, admin)
-    // Invalidate all product list caches
-    revalidateTag(CACHE_TAGS.PRODUCTS, 'default');
-    // Invalidate this specific product's detail page cache
-    if (completeProduct?.slug) revalidateTag(CACHE_TAGS.PRODUCT(completeProduct.slug), 'default');
-    if (completeProduct?.id) revalidateTag(CACHE_TAGS.PRODUCT(completeProduct.id), 'default');
-    revalidatePath('/', 'layout');
-    revalidatePath('/admin/products');
+    invalidateProductCaches(product.id, completeProduct);
 
     return { success: true, product: completeProduct || undefined };
   } catch (error: any) {
@@ -530,13 +555,7 @@ export async function updateProduct(
 
     const updated = await getProductById(id);
 
-    // Invalidate all product list caches
-    revalidateTag(CACHE_TAGS.PRODUCTS, 'default');
-    // Invalidate this specific product's detail page cache
-    revalidateTag(CACHE_TAGS.PRODUCT(id), 'default');
-    if (updated?.slug) revalidateTag(CACHE_TAGS.PRODUCT(updated.slug), 'default');
-    revalidatePath('/', 'layout');
-    revalidatePath('/admin/products');
+    invalidateProductCaches(id, updated);
 
     return { success: true, product: updated || undefined };
   } catch (error: any) {
@@ -564,11 +583,7 @@ export async function deleteProduct(id: string): Promise<{ success: boolean; err
       }
     }
 
-    // Invalidate all product list caches and the specific product cache
-    revalidateTag(CACHE_TAGS.PRODUCTS, 'default');
-    revalidateTag(CACHE_TAGS.PRODUCT(id), 'default');
-    revalidatePath('/', 'layout');
-    revalidatePath('/admin/products');
+    invalidateProductCaches(id);
 
     return { success: true };
   } catch (error: any) {
@@ -590,11 +605,7 @@ export async function toggleProductStatus(
 
     if (error) throw error;
 
-    // Invalidate all product lists (availability change affects all list pages)
-    revalidateTag(CACHE_TAGS.PRODUCTS, 'default');
-    revalidateTag(CACHE_TAGS.PRODUCT(id), 'default');
-    revalidatePath('/', 'layout');
-    revalidatePath('/admin/products');
+    invalidateProductCaches(id);
 
     return { success: true };
   } catch (error: any) {

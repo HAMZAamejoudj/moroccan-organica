@@ -132,16 +132,22 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const product = await getProductBySlug(slug, lang as any);
 
     if (product) {
-        const name = lang === 'ar' ? product.nameAr : product.name;
-        const description = lang === 'ar' ? product.descriptionAr : product.description;
+        const name = lang === 'ar' ? (product.nameAr || product.name) : (lang === 'fr' ? (product.nameFr || product.name) : product.name);
+        const rawDescription = lang === 'ar' ? (product.descriptionAr || product.description) : (lang === 'fr' ? (product.descriptionFr || product.description) : product.description);
+        const cleanDesc = (product.metaDesc || rawDescription || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const fallbackTitle = lang === 'ar'
+            ? `${name} بالجملة | أورغانيكا`
+            : lang === 'fr'
+            ? `${name} en Gros | Organica`
+            : `${name} | Organica`;
 
         return {
-            title: product.metaTitle || `${name} | Organica`,
-            description: product.metaDesc || description?.substring(0, 160),
+            title: product.metaTitle || fallbackTitle,
+            description: cleanDesc.substring(0, 160),
             keywords: product.keywords || undefined,
             openGraph: {
-                title: product.metaTitle || name,
-                description: product.metaDesc || description?.substring(0, 160),
+                title: product.metaTitle || fallbackTitle,
+                description: cleanDesc.substring(0, 160),
                 images: product.ogImage ? [product.ogImage] : (product.image ? [product.image] : (globalSeo?.ogImage ? [globalSeo.ogImage] : [])),
                 url: `https://www.moroccanorganica.com${getLocalizedHref(`/organica/${slug}`, lang)}`,
             },
@@ -239,9 +245,9 @@ export default async function CatalogueDetailPage({ params }: { params: Params }
     const isRTL = lang === "ar";
     const t = copy[lang === "ar" ? "ar" : lang === "fr" ? "fr" : "en"];
 
-    const localizedName = isRTL ? product.nameAr : product.name;
+    const localizedName = isRTL ? (product.nameAr || product.name) : (lang === 'fr' ? (product.nameFr || product.name) : product.name);
     const localizedH1 = isRTL ? product.h1Ar : (lang === 'fr' ? product.h1Fr : product.h1);
-    const localizedDescription = isRTL ? product.descriptionAr : product.description;
+    const localizedDescription = isRTL ? (product.descriptionAr || product.description) : (lang === 'fr' ? (product.descriptionFr || product.description) : product.description);
     const localizedDetails = isRTL ? product.detailsAr : (lang === 'fr' ? product.detailsFr : product.details);
 
     const galleryImages = [product.image, ...product.gallery].filter(Boolean);

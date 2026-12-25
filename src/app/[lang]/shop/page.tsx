@@ -141,27 +141,34 @@ export default async function ShopPage({ params }: { params: Params }) {
         }));
     }
 
-    // Strip heavy detail/SEO fields not rendered on the shop listing grid
-    // to shrink the SSR/ISR HTML & RSC payload from ~1.35 MB down to ~150 KB.
-    const slimProducts: ShopProductDB[] = products.map((p) => ({
-        ...p,
-        gallery: [],
-        variants: [],
-        details: '',
-        detailsAr: '',
-        detailsFr: '',
-        h1: '',
-        h1Ar: '',
-        h1Fr: '',
-        metaTitle: '',
-        metaDesc: '',
-        keywords: '',
-        ogImage: undefined,
-        canonical: undefined,
-        description: p.description ? p.description.slice(0, 260) : '',
-        descriptionAr: p.descriptionAr ? p.descriptionAr.slice(0, 260) : '',
-        descriptionFr: p.descriptionFr ? p.descriptionFr.slice(0, 260) : '',
-    }));
+    // Strip heavy detail/SEO fields AND unused locale strings not rendered on the active locale
+    // to shrink the SSR/ISR HTML & RSC payload significantly on /shop, /fr/shop, and /ar/shop.
+    const slimProducts: ShopProductDB[] = products.map((p) => {
+        const activeName = lang === 'ar' ? (p.nameAr || p.name) : lang === 'fr' ? (p.nameFr || p.name) : p.name;
+        const activeDesc = (lang === 'ar' ? (p.descriptionAr || p.description) : lang === 'fr' ? (p.descriptionFr || p.description) : p.description) || '';
+        return {
+            ...p,
+            gallery: [],
+            variants: [],
+            details: '',
+            detailsAr: '',
+            detailsFr: '',
+            h1: '',
+            h1Ar: '',
+            h1Fr: '',
+            metaTitle: '',
+            metaDesc: '',
+            keywords: '',
+            ogImage: undefined,
+            canonical: undefined,
+            name: activeName,
+            nameAr: lang === 'ar' ? activeName : '',
+            nameFr: lang === 'fr' ? activeName : '',
+            description: activeDesc.slice(0, 260),
+            descriptionAr: lang === 'ar' ? activeDesc.slice(0, 260) : '',
+            descriptionFr: lang === 'fr' ? activeDesc.slice(0, 260) : '',
+        };
+    });
 
     const shopDefaults = SHOP_META_DEFAULTS[(lang as keyof typeof SHOP_META_DEFAULTS)] || SHOP_META_DEFAULTS.en;
     const shopUrl = `https://www.moroccanorganica.com${getLocalizedHref('/shop', lang)}`;

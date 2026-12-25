@@ -221,7 +221,19 @@ export function ShopPageClient({
                                             variant="botanical"
                                             currentPage={currentPage}
                                             totalPages={totalPages}
-                                            onPageChange={setCurrentPage}
+                                            onPageChange={(page) => {
+                                                setCurrentPage(page);
+                                                if (typeof window !== 'undefined') {
+                                                    const url = new URL(window.location.href);
+                                                    if (page === 1) url.searchParams.delete('page');
+                                                    else url.searchParams.set('page', String(page));
+                                                    window.history.replaceState({}, '', url.toString());
+                                                }
+                                            }}
+                                            getPageHref={(page) => {
+                                                const base = lang === 'en' ? '/shop' : `/${lang}/shop`;
+                                                return page === 1 ? base : `${base}?page=${page}`;
+                                            }}
                                         />
                                     </div>
                                 )}

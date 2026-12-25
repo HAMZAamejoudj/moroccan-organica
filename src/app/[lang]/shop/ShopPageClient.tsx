@@ -13,20 +13,22 @@ interface ShopPageClientProps {
     initialProducts: ShopProductDB[];
     categories: CategoryDB[];
     dict: Record<string, unknown>;
+    initialPage?: number;
 }
 
 export function ShopPageClient({
     lang,
     initialProducts,
     categories,
-    dict
+    dict,
+    initialPage = 1,
 }: ShopPageClientProps) {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(initialPage);
     const productsPerPage = 9;
 
-    // Sync initial & browser-history ?page=N query parameter on direct navigation
+    // Sync ?page=N query parameter on client navigation & browser history changes
     React.useEffect(() => {
         const syncPageFromUrl = () => {
             if (typeof window === 'undefined') return;
@@ -71,8 +73,19 @@ export function ShopPageClient({
                 (product.descriptionFr || '').toLowerCase().includes(term) ||
                 (product.sku || '').toLowerCase().includes(term);
 
-            const matchesCategory = !selectedCategory || product.id === selectedCategory ||
-                categories.find(c => c.id === selectedCategory)?.name === product.category;
+            const selectedCatObj = selectedCategory
+                ? categories.find(c => c.id === selectedCategory)
+                : undefined;
+            const matchesCategory = !selectedCategory ||
+                product.categoryId === selectedCategory ||
+                product.id === selectedCategory ||
+                Boolean(
+                    selectedCatObj && (
+                        selectedCatObj.name === product.category ||
+                        selectedCatObj.nameFr === product.category ||
+                        selectedCatObj.nameAr === product.category
+                    )
+                );
             const productPrice = product.price || 0;
             const matchesPrice = productPrice >= minPrice && productPrice <= maxPrice;
             return matchesSearch && matchesCategory && matchesPrice;

@@ -323,7 +323,7 @@ export function CheckoutClient({ dict, lang }: CheckoutClientProps) {
 
     if (items.length === 0) {
         return (
-            <div className="container mx-auto px-4 py-16 min-h-screen flex items-center justify-center">
+            <div className="container mx-auto px-4 pt-28 pb-16 min-h-screen flex items-center justify-center">
                 <Card className="w-full max-w-md">
                     <CardContent className="pt-6 text-center">
                         <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
@@ -346,7 +346,7 @@ export function CheckoutClient({ dict, lang }: CheckoutClientProps) {
     }
 
     return (
-        <div className="container mx-auto px-4 py-8 min-h-screen">
+        <div className="container mx-auto px-4 pt-28 md:pt-32 pb-12 min-h-screen">
             <div className="max-w-7xl mx-auto">
                 <h1 className="text-3xl font-bold mb-8">
                     {dict.title || "Checkout"}

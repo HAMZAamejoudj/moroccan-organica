@@ -50,7 +50,11 @@ export function ShopHero({
             className="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-[#C59A19]/65"
           />
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#A87F12]">
-            Organic · Fair Trade · Made in Morocco
+            {isRTL
+              ? 'البيع بالجملة · العلامة الخاصة · صنع في المغرب'
+              : lang === 'fr'
+              ? 'Vente en Gros · Marque Blanche · Fabriqué au Maroc'
+              : 'Wholesale · Private Label · Made in Morocco'}
           </p>
           <span
             aria-hidden="true"

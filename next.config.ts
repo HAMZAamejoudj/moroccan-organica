@@ -244,6 +244,17 @@ const nextConfig: NextConfig = {
           source: '/:lang(en|ar|fr)/api/auth/:path*',
           destination: '/api/auth/:path*',
         },
+        // Rewrite paginated Shop URLs (?page=2..20) to static SSG route at the Edge CDN (0ms Fluid CPU).
+        {
+          source: '/shop',
+          has: [{ type: 'query', key: 'page', value: '(?<page>[2-9]|1[0-9]|20)' }],
+          destination: '/en/shop/page/:page',
+        },
+        {
+          source: '/:lang(en|ar|fr)/shop',
+          has: [{ type: 'query', key: 'page', value: '(?<page>[2-9]|1[0-9]|20)' }],
+          destination: '/:lang/shop/page/:page',
+        },
         // Rewrite default English root path at the Edge CDN (0ms Fluid CPU).
         // Runs in beforeFiles so Vercel resolves App Router RSC payloads
         // (/en.rsc & segment prefetches) before filesystem checks.

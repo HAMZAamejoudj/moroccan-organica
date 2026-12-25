@@ -282,14 +282,7 @@ export function productSchema(input: ProductSchemaInput) {
                     }
                 }
             }
-        },
-        "additionalProperty": [
-            {
-                "@type": "PropertyValue",
-                "name": "Certification",
-                "value": "ISO 22716 · ECOCERT · USDA Organic. COA.SDS."
-            }
-        ]
+        }
     };
 }
 

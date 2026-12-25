@@ -202,7 +202,7 @@ export async function getProducts(options?: {
 
   return unstable_cache(
     fetchProducts,
-    ['all-products-v4', options ? JSON.stringify(options) : 'default'],
+    ['all-products-v5', options ? JSON.stringify(options) : 'default'],
     { tags: [CACHE_TAGS.PRODUCTS], revalidate: 2592000 }
   )();
 }
@@ -263,7 +263,7 @@ export async function getProductBySlug(slug: string, lang: LanguageCode = 'en'):
 
   const cachedResult = await unstable_cache(
     getFromDb,
-    ['product-by-slug-v11', decodedSlug, lang],
+    ['product-by-slug-v12', decodedSlug, lang],
     { tags: [CACHE_TAGS.PRODUCTS, `product-slug-${decodedSlug}`], revalidate: 2592000 }
   )();
 
@@ -325,7 +325,7 @@ export async function getProductById(id: string, lang: LanguageCode = 'en'): Pro
 
   const cachedResult = await unstable_cache(
     getFromDb,
-    ['product-by-id', id, lang],
+    ['product-by-id-v2', id, lang],
     { tags: [CACHE_TAGS.PRODUCTS, CACHE_TAGS.PRODUCT(id)], revalidate: 2592000 }
   )();
 
@@ -361,6 +361,7 @@ function invalidateProductCaches(productId: string, product?: ShopProductDB | nu
   revalidatePath('/en/shop');
   revalidatePath('/fr/shop');
   revalidatePath('/ar/shop');
+  revalidatePath('/[lang]/shop/page/[page]', 'page');
   revalidatePath('/en/wholesale-of-moroccan-skincare');
   revalidatePath('/fr/wholesale-of-moroccan-skincare');
   revalidatePath('/ar/wholesale-of-moroccan-skincare');
@@ -657,7 +658,7 @@ export async function getRelatedProducts(
         return [];
       }
     },
-    ['related-products', productId, categoryId || 'all', String(limit), lang, placement || 'all'],
+    ['related-products-v2', productId, categoryId || 'all', String(limit), lang, placement || 'all'],
     { tags: [CACHE_TAGS.PRODUCTS, `related-${productId}`], revalidate: 2592000 }
   )();
 }
@@ -689,7 +690,7 @@ export async function getFeaturedProducts(limit: number = 8, lang: LanguageCode 
         return [];
       }
     },
-    ['featured-products', String(limit), lang],
+    ['featured-products-v2', String(limit), lang],
     { tags: [CACHE_TAGS.PRODUCTS, 'featured'], revalidate: 2592000 }
   )();
 }
